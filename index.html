@@ -968,7 +968,7 @@
         const desc    = document.getElementById('sbfDesc').value.trim();
 
         if (!name || !contact || !desc) {
-          alert('Por favor preencha o nome, contacto e descrição da anomalia.');
+          alert(t('Por favor preencha o nome, contacto e descrição da anomalia.'));
           return;
         }
 
@@ -979,7 +979,7 @@
         window.location.href = `mailto:artico.clim@gmail.com?subject=${subject}&body=${body}`;
 
         document.getElementById('sbfSuccess').style.display = 'block';
-        form.querySelectorAll('input, select, textarea').forEach(el => { el.value = ''; });
+        form.querySelectorAll('input:not([type="radio"]), select, textarea').forEach(el => { el.value = ''; });
         document.querySelector('input[name="sbfType"][value="Monosplit"]').checked = true;
       });
     })();

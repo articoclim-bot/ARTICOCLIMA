@@ -277,14 +277,14 @@
         type: 'slider',
         key: 'hours',
         min: 1, max: 16, def: 8, step: 1,
-        fmt: function(v) { return v + ' h/dia'; }
+        fmt: function(v) { return v + ' <span>h/dia</span>'; }
       },
       {
         q: 'E quantos meses por ano costuma usar o AC?',
         type: 'slider',
         key: 'months',
         min: 1, max: 12, def: 6, step: 1,
-        fmt: function(v) { return v + (v == 1 ? ' mês/ano' : ' meses/ano'); }
+        fmt: function(v) { return v + ' <span>' + (v == 1 ? 'mês/ano' : 'meses/ano') + '</span>'; }
       },
       {
         q: 'Quase pronto! Qual é a sua tarifa de eletricidade? O valor típico em Portugal é 0,22 €/kWh.',
@@ -397,7 +397,7 @@
         var rng  = document.getElementById('rng' + i);
         var disp = document.getElementById('disp' + i);
         rng.addEventListener('input', function() {
-          disp.textContent = s.fmt(parseInt(this.value));
+          disp.innerHTML = s.fmt(parseInt(this.value));
           scrollDown();
         });
         document.getElementById('cnf' + i).addEventListener('click', function() {
@@ -437,18 +437,18 @@
         '<div class="r-card">' +
           '<div class="r-row">' +
             '<div class="r-lbl">Custo anual atual estimado</div>' +
-            '<div class="r-val">' + fmt(costCurrent) + ' €/ano</div>' +
-            '<div class="r-sub">' + fmt(kwCurrent) + ' kWh/ano consumidos</div>' +
+            '<div class="r-val">' + fmt(costCurrent) + ' <span>€/ano</span></div>' +
+            '<div class="r-sub">' + fmt(kwCurrent) + ' <span>kWh/ano consumidos</span></div>' +
           '</div>' +
           '<div class="r-row">' +
             '<div class="r-lbl">Custo anual com AC novo A+++</div>' +
-            '<div class="r-val">' + fmt(costNew) + ' €/ano</div>' +
+            '<div class="r-val">' + fmt(costNew) + ' <span>€/ano</span></div>' +
           '</div>' +
           '<hr class="r-div">' +
           '<div class="r-row">' +
             '<div class="r-lbl">Poupança anual estimada</div>' +
-            '<div class="r-val r-val--accent">' + fmt(savings) + ' €/ano</div>' +
-            '<div class="r-sub">≈ ' + fmt(savings / 12) + ' € por mês</div>' +
+            '<div class="r-val r-val--accent">' + fmt(savings) + ' <span>€/ano</span></div>' +
+            '<div class="r-sub">≈ ' + fmt(savings / 12) + ' <span>€ por mês</span></div>' +
           '</div>' +
           '<div class="r-badge">Pode reduzir o consumo em <strong>' + pct + '%</strong>. Em 10 anos, poupança acumulada de <strong>' + fmt(savings * 10) + ' €</strong>.</div>' +
           '<a href="index.html#contacto" class="btn btn--primary">Solicitar Orçamento Personalizado →</a>' +

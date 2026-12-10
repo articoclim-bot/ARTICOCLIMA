@@ -411,7 +411,7 @@ function configHasOptionalWifi() {
 function newRoom(id) {
   return {
     id,
-    name: `Divisão ${id}`,
+    name: `${t('Divisão')} ${id}`,
     type: 'quarto',
     areaM2: '',
     heightM: 2.7,

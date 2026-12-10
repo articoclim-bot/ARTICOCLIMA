@@ -600,7 +600,7 @@ function seriesCardHTML(group) {
     ? first.colors.map(c => `<span class="color-dot" style="background:${c.hex}" title="${c.name}"></span>`).join('')
     : '';
 
-  const tagline = first.tech.join(' · ');
+  const tagline = first.tech.map(x => `<span>${x}</span>`).join(' · ');
 
   return `
     <article class="series-card" data-brand="${first.brand}" data-btus="${group.map(p => p.btu).join(',')}" data-sk="${sk}">
@@ -835,7 +835,7 @@ function modalHTML(p) {
     bar.innerHTML = `<div class="cbar__inner container">
       <div class="cbar__thumbs">${thumbs}</div>
       <div class="cbar__actions">
-        <span class="cbar__count">${count}/4 selecionados</span>
+        <span class="cbar__count">${count}/4 <span>selecionados</span></span>
         <button class="btn btn--primary btn--sm" id="openCmpBtn"${count < 2 ? ' disabled' : ''}>Comparar →</button>
         <button class="cbar__clear">Limpar</button>
       </div>
@@ -898,7 +898,7 @@ function modalHTML(p) {
       { label: 'Ruído interior',        fn: p => `${p.noiseIn} dB(A)` },
       { label: 'Ruído exterior',        fn: p => `${p.noiseOut} dB(A)` },
       { label: 'Tecnologia',            fn: p => p.tech.join('<br>') },
-      { label: 'Características',       fn: p => p.features.map(f => `• ${f}`).join('<br>') },
+      { label: 'Características',       fn: p => p.features.map(f => `• <span>${f}</span>`).join('<br>') },
     ];
 
     const rows = specRows.map(row => {

@@ -169,6 +169,37 @@
       border-top:1px solid var(--border); padding-top:12px;
     }
     .tipo-divider:first-child { border-top:none; padding-top:0; margin-top:0; }
+
+    /* ── Árvore multi-split ── */
+    .ms-tree { grid-column: 1 / -1; display:flex; flex-direction:column; gap:6px; }
+    .ms-serie-block { border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+    .ms-serie-header {
+      display:flex; align-items:center; gap:10px; padding:10px 14px; cursor:pointer;
+      background:var(--card-bg); user-select:none;
+      transition:background .15s;
+    }
+    .ms-serie-header:hover { background:var(--orange-light); }
+    .ms-toggle { font-size:.75rem; color:var(--orange); width:12px; flex-shrink:0; }
+    .ms-serie-thumb { width:44px; height:34px; object-fit:contain; flex-shrink:0; }
+    .ms-serie-info { display:flex; align-items:center; gap:6px; flex:1; min-width:0; flex-wrap:wrap; }
+    .ms-serie-info strong { font-size:.88rem; }
+    .ms-serie-count { font-size:.72rem; color:var(--muted); }
+    .ms-serie-range { font-size:.82rem; font-weight:600; color:var(--orange); flex-shrink:0; white-space:nowrap; }
+    .ms-serie-items { border-top:1px solid var(--border); }
+    .ms-kit-row {
+      display:flex; align-items:center; gap:10px; padding:8px 14px 8px 36px;
+      border-bottom:1px solid var(--border); cursor:pointer; transition:background .12s;
+      flex-wrap:wrap;
+    }
+    .ms-kit-row:last-child { border-bottom:none; }
+    .ms-kit-row:hover { background:var(--orange-light); }
+    .ms-kit-row.selected { background:var(--orange-light); border-left:3px solid var(--orange); }
+    .ms-kit-thumb { width:36px; height:28px; object-fit:contain; flex-shrink:0; }
+    .ms-kit-name { flex:1; min-width:120px; font-size:.83rem; font-weight:600; }
+    .ms-kit-specs { font-size:.75rem; color:var(--muted); white-space:nowrap; }
+    .ms-kit-price { font-size:.88rem; font-weight:700; color:var(--orange); white-space:nowrap; }
+    .ms-kit-btn { padding:4px 10px; font-size:.75rem; white-space:nowrap; }
+    .ms-wifi-chk { font-size:.72rem; display:flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap; }
     .selected-items-list { display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
     .selected-item-row {
       background:var(--orange-light); border:1px solid #fbd0b5; padding:10px 14px;
@@ -321,6 +352,15 @@
     .ms-total-row { display:flex; justify-content:space-between; padding:4px 0; font-size:.84rem; border-bottom:1px solid var(--border); }
     .ms-total-row:last-child { border-bottom:none; }
     .ms-total-final { font-weight:700; font-size:.93rem; }
+
+    /* ── Catalog de imagens (modal manual) ── */
+    .mm-catalog { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+    .mm-catalog-item { display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px; border:2px solid var(--border); cursor:pointer; border-radius:6px; transition:border-color .12s, background .12s; min-width:70px; }
+    .mm-catalog-item:hover { border-color:var(--orange); background:var(--orange-light); }
+    .mm-catalog-item.selected { border-color:var(--orange); background:var(--orange-light); }
+    .mm-catalog-item img { width:64px; height:48px; object-fit:contain; }
+    .mm-catalog-label { font-size:.68rem; color:var(--muted); text-align:center; max-width:72px; line-height:1.2; }
+    .mm-no-img { justify-content:center; height:72px; }
 
     /* ── Manual mode start ── */
     .manual-start { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:32px 20px; background:#fff; border:1.5px dashed var(--border); margin-bottom:16px; }
@@ -977,6 +1017,16 @@
     <div class="form-group">
       <label>P.V.P. (€ c/IVA)</label>
       <input type="number" id="mm-pvp" placeholder="Ex: 1250" min="0" step="1">
+    </div>
+    <div class="form-group">
+      <label>Imagem do equipamento <span style="font-size:.72rem;color:var(--muted)">opcional</span></label>
+      <div class="mm-catalog" id="mm-catalog">
+        <div class="mm-catalog-item mm-no-img" id="mm-img-none" onclick="selectCatalogImg('')" title="Sem imagem">
+          <span style="font-size:1.3rem">🚫</span>
+          <span class="mm-catalog-label">Nenhuma</span>
+        </div>
+      </div>
+      <input type="hidden" id="mm-imagem" value="">
     </div>
     <div class="modal-btns">
       <button class="btn btn-ghost" onclick="closeManualModal()">Cancelar</button>
@@ -2572,7 +2622,9 @@ function buildDescricaoAC() {
    AC — PITCHES & FEATURES MULTILÍNGUES
 ═══════════════════════════════════════════ */
 const PITCH_LANGS = {
-  'ARTIC':         {pt:'Melhor relação qualidade/preço do mercado. WiFi incluído de série, A+++ aquecimento e 5 filtros de alta eficiência — tecnologia muito acima do preço.',en:'Best value for money on the market. Built-in WiFi, A+++ heating and 5 high-efficiency filters — technology well above its price.',fr:'Meilleur rapport qualité/prix du marché. WiFi intégré, A+++ chauffage et 5 filtres haute efficacité — technologie bien au-dessus de son prix.',de:'Bestes Preis-Leistungs-Verhältnis. WLAN, A+++ Heizung und 5 Hochleistungsfilter — Technologie weit über dem Preis.',es:'La mejor relación calidad/precio. WiFi de serie, A+++ calefacción y 5 filtros de alta eficiencia — tecnología muy por encima del precio.',it:'Il miglior rapporto qualità/prezzo. WiFi integrato, A+++ riscaldamento e 5 filtri ad alta efficienza — tecnologia ben al di sopra del prezzo.',nl:'Beste prijs-kwaliteit. WiFi, A+++ verwarming en 5 hoogrendementfilters — technologie ver boven de prijs.'},
+  'ARTIC':         {pt:'Melhor relação qualidade/preço do mercado. WiFi incluído de série, A+++ aquecimento e controlo por voz — tecnologia muito acima do preço.',en:'Best value for money on the market. Built-in WiFi, A+++ heating and voice control — technology well above its price.',fr:'Meilleur rapport qualité/prix du marché. WiFi intégré, A+++ chauffage et contrôle vocal — technologie bien au-dessus de son prix.',de:'Bestes Preis-Leistungs-Verhältnis. WLAN, A+++ Heizung und Sprachsteuerung — Technologie weit über dem Preis.',es:'La mejor relación calidad/precio. WiFi de serie, A+++ calefacción y control por voz — tecnología muy por encima del precio.',it:'Il miglior rapporto qualità/prezzo. WiFi integrato, A+++ riscaldamento e controllo vocale — tecnologia ben al di sopra del prezzo.',nl:'Beste prijs-kwaliteit. WiFi, A+++ verwarming en stembesturing — technologie ver boven de prijs.'},
+  'ARTIC Lite':    {pt:'Entrada económica Daitsu com WiFi integrado, sensor I Feel e controlo por voz. A++ Frio / A+++ Quente a um preço muito acessível.',en:'Economical Daitsu entry model with built-in WiFi, I Feel sensor and voice control. A++ cooling / A+++ heating at a very accessible price.',fr:'Entrée économique Daitsu avec WiFi intégré, capteur I Feel et contrôle vocal. A++ froid / A+++ chaud à prix très accessible.',de:'Wirtschaftliches Daitsu Einstiegsmodell mit WLAN, I-Feel-Sensor und Sprachsteuerung. A++ Kühlung / A+++ Heizung zu sehr günstigem Preis.',es:'Entrada económica Daitsu con WiFi integrado, sensor I Feel y control por voz. A++ frío / A+++ calefacción a un precio muy accesible.',it:'Entry economica Daitsu con WiFi integrato, sensore I Feel e controllo vocale. A++ raffreddamento / A+++ riscaldamento a prezzo accessibile.',nl:'Economisch Daitsu instapmodel met ingebouwde WiFi, I Feel sensor en stembesturing. A++ koeling / A+++ verwarming voor een zeer toegankelijke prijs.'},
+  'ARTIC Plus':    {pt:'Daitsu premium com 5 filtros, Gentle Air sem correntes de ar e auto-limpeza do evaporador a 56°C. WiFi integrado, classe A+++ Frio e qualidade de ar superior.',en:'Premium Daitsu with 5 filters, Gentle Air without cold draughts and evaporator self-cleaning at 56°C. Built-in WiFi, A+++ cooling and superior air quality.',fr:'Daitsu premium avec 5 filtres, Gentle Air sans courants d\'air et auto-nettoyage de l\'évaporateur à 56°C. WiFi intégré, classe A+++ froid.',de:'Premium Daitsu mit 5 Filtern, Gentle Air ohne Kältezüge und Verdampfer-Selbstreinigung bei 56°C. WLAN, A+++ Kühlung.',es:'Daitsu premium con 5 filtros, Gentle Air sin corrientes y autolimpieza del evaporador a 56°C. WiFi integrado, clase A+++ frío.',it:'Daitsu premium con 5 filtri, Gentle Air senza correnti d\'aria e autopulizia dell\'evaporatore a 56°C. WiFi integrato, classe A+++ raffreddamento.',nl:'Premium Daitsu met 5 filters, Gentle Air zonder tochtvlagen en zelfreiniging verdamper bij 56°C. WiFi, A+++ koeling.'},
   'FREE MAX ARTIC':{pt:'Solução multi-split económica para várias divisões com uma única unidade exterior. Menos obra, menos custo de instalação e WiFi incluído.',en:'Economical multi-split solution for multiple rooms with a single outdoor unit. Less installation work, lower cost and built-in WiFi.',fr:'Solution multi-split économique pour plusieurs pièces avec une seule unité extérieure. Moins de travaux, coût réduit et WiFi intégré.',de:'Wirtschaftliche Multi-Split-Lösung für mehrere Räume mit einer Außeneinheit. Weniger Aufwand, geringere Kosten und WLAN.',es:'Solución multi-split económica para varias habitaciones con una sola unidad exterior. Menos obra, menor coste y WiFi incluido.',it:'Soluzione multi-split economica per più ambienti con un\'unica unità esterna. Meno lavori, costo ridotto e WiFi integrato.',nl:'Economische multi-split voor meerdere kamers met één buitenunit. Minder installatiewerk, lagere kosten en WiFi.'},
   'Climate 3200i': {pt:'Auto-limpeza iClean a 56°C, filtro catalítico e revestimento Golden Fin anticorrosivo. Fiabilidade Bosch com custo controlado. Prémio German Design 2026.',en:'iClean self-cleaning at 56°C, catalytic filter and Golden Fin anti-corrosion coating. Bosch reliability at a controlled cost. German Design Award 2026.',fr:'Auto-nettoyage iClean à 56°C, filtre catalytique et revêtement Golden Fin anticorrosion. Fiabilité Bosch à coût maîtrisé. German Design Award 2026.',de:'iClean Selbstreinigung bei 56°C, Katalysatorfilter und Golden Fin Korrosionsschutz. Bosch-Zuverlässigkeit zum kontrollierten Preis. German Design Award 2026.',es:'Autolimpieza iClean a 56°C, filtro catalítico y revestimiento Golden Fin. Fiabilidad Bosch a coste controlado. German Design Award 2026.',it:'Autopulizia iClean a 56°C, filtro catalitico e rivestimento Golden Fin. Affidabilità Bosch a costo contenuto. German Design Award 2026.',nl:'iClean zelfreiniging bij 56°C, katalytisch filter en Golden Fin. Bosch betrouwbaarheid voor een beheerste prijs. German Design Award 2026.'},
   'Multi 3200i':   {pt:'Kit multi-split Bosch com interiores Climate 3200i — auto-limpeza iClean a 56°C, filtro catalítico e revestimento Golden Fin. Uma unidade exterior para várias divisões, instalação mais limpa e económica.',en:'Bosch multi-split kit with Climate 3200i indoor units — iClean self-cleaning at 56°C, catalytic filter and Golden Fin coating. One outdoor unit for multiple rooms, cleaner and more economical installation.',fr:'Kit multi-split Bosch avec intérieurs Climate 3200i — auto-nettoyage iClean à 56°C, filtre catalytique et revêtement Golden Fin. Une unité extérieure pour plusieurs pièces.',de:'Bosch Multi-Split-Kit mit Climate 3200i Innengeräten — iClean Selbstreinigung bei 56°C, Katalysatorfilter und Golden Fin. Eine Außeneinheit für mehrere Räume.',es:'Kit multi-split Bosch con interiores Climate 3200i — autolimpieza iClean a 56°C, filtro catalítico y Golden Fin. Una unidad exterior para varias habitaciones.',it:'Kit multi-split Bosch con unità interne Climate 3200i — autopulizia iClean a 56°C, filtro catalitico e Golden Fin. Un\'unità esterna per più ambienti.',nl:'Bosch multi-split kit met Climate 3200i binnenunits — iClean zelfreiniging bij 56°C, katalytisch filter en Golden Fin. Één buitenunit voor meerdere kamers.'},
@@ -2604,7 +2656,9 @@ const PITCH_LANGS = {
 };
 
 const FEATURES_LANGS = {
-  'ARTIC':         {pt:['✓ WiFi integrado — controlo via app My Daitsu','✓ Classe A++ Frio / A+++ Quente','✓ 5 filtros de alta eficiência (PM2.5, carvão, catecol, vitamina C, HEPA)','✓ Controlo de voz compatível (Google, Alexa, Siri)','✓ Tecnologia AI+ — aprende os seus hábitos'],en:['✓ Built-in WiFi — control via My Daitsu app','✓ A++ cooling / A+++ heating','✓ 5 high-efficiency filters (PM2.5, carbon, catechol, vitamin C, HEPA)','✓ Voice control compatible (Google, Alexa, Siri)','✓ AI+ technology — learns your habits'],fr:['✓ WiFi intégré — contrôle via app My Daitsu','✓ Classe A++ froid / A+++ chaud','✓ 5 filtres haute efficacité (PM2.5, carbone, catéchol, vitamine C, HEPA)','✓ Contrôle vocal compatible (Google, Alexa, Siri)','✓ Technologie AI+ — apprend vos habitudes'],de:['✓ Integriertes WLAN — Steuerung per My Daitsu App','✓ A++ Kühlung / A+++ Heizung','✓ 5 Hochleistungsfilter (PM2,5, Kohle, Catechol, Vitamin C, HEPA)','✓ Sprachsteuerung kompatibel (Google, Alexa, Siri)','✓ AI+ Technologie — lernt Ihre Gewohnheiten'],es:['✓ WiFi integrado — control via app My Daitsu','✓ Clase A++ frío / A+++ calefacción','✓ 5 filtros de alta eficiencia (PM2.5, carbón, catecol, vitamina C, HEPA)','✓ Control por voz compatible (Google, Alexa, Siri)','✓ Tecnología AI+ — aprende sus hábitos'],it:['✓ WiFi integrato — controllo via app My Daitsu','✓ Classe A++ raffreddamento / A+++ riscaldamento','✓ 5 filtri ad alta efficienza (PM2.5, carbone, catecolo, vitamina C, HEPA)','✓ Controllo vocale compatibile (Google, Alexa, Siri)','✓ Tecnologia AI+ — apprende le abitudini'],nl:['✓ Ingebouwde WiFi — bediening via My Daitsu app','✓ A++ koeling / A+++ verwarming','✓ 5 hoogrendementfilters (PM2,5, kool, catechol, vitamine C, HEPA)','✓ Stembesturing compatibel (Google, Alexa, Siri)','✓ AI+ technologie — leert uw gewoonten']},
+  'ARTIC':         {pt:['✓ WiFi integrado — controlo via app My Daitsu','✓ Classe A++ Frio / A+++ Quente','✓ Controlo de voz compatível (Google, Alexa, Siri)'],en:['✓ Built-in WiFi — control via My Daitsu app','✓ A++ cooling / A+++ heating','✓ Voice control compatible (Google, Alexa, Siri)'],fr:['✓ WiFi intégré — contrôle via app My Daitsu','✓ Classe A++ froid / A+++ chaud','✓ Contrôle vocal compatible (Google, Alexa, Siri)'],de:['✓ Integriertes WLAN — Steuerung per My Daitsu App','✓ A++ Kühlung / A+++ Heizung','✓ Sprachsteuerung kompatibel (Google, Alexa, Siri)'],es:['✓ WiFi integrado — control via app My Daitsu','✓ Clase A++ frío / A+++ calefacción','✓ Control por voz compatible (Google, Alexa, Siri)'],it:['✓ WiFi integrato — controllo via app My Daitsu','✓ Classe A++ raffreddamento / A+++ riscaldamento','✓ Controllo vocale compatibile (Google, Alexa, Siri)'],nl:['✓ Ingebouwde WiFi — bediening via My Daitsu app','✓ A++ koeling / A+++ verwarming','✓ Stembesturing compatibel (Google, Alexa, Siri)']},
+  'ARTIC Lite':    {pt:['✓ WiFi integrado — controlo via app My Daitsu','✓ Classe A++ Frio / A+++ Quente','✓ Controlo de voz (Google, Alexa, Siri)','✓ Sensor I Feel — temperatura medida onde está o utilizador','✓ Modo noite silencioso integrado'],en:['✓ Built-in WiFi — control via My Daitsu app','✓ A++ cooling / A+++ heating','✓ Voice control (Google, Alexa, Siri)','✓ I Feel sensor — temperature measured at user position','✓ Integrated silent night mode'],fr:['✓ WiFi intégré — contrôle via app My Daitsu','✓ Classe A++ froid / A+++ chaud','✓ Contrôle vocal (Google, Alexa, Siri)','✓ Capteur I Feel — température mesurée à la position de l\'utilisateur','✓ Mode nuit silencieux intégré'],de:['✓ Integriertes WLAN — Steuerung per My Daitsu App','✓ A++ Kühlung / A+++ Heizung','✓ Sprachsteuerung (Google, Alexa, Siri)','✓ I-Feel-Sensor — Temperatur an der Nutzerposition gemessen','✓ Integrierter Leise-Nachtmodus'],es:['✓ WiFi integrado — control via app My Daitsu','✓ Clase A++ frío / A+++ calefacción','✓ Control por voz (Google, Alexa, Siri)','✓ Sensor I Feel — temperatura medida en la posición del usuario','✓ Modo noche silencioso integrado'],it:['✓ WiFi integrato — controllo via app My Daitsu','✓ Classe A++ raffreddamento / A+++ riscaldamento','✓ Controllo vocale (Google, Alexa, Siri)','✓ Sensore I Feel — temperatura misurata nella posizione dell\'utente','✓ Modalità notte silenziosa integrata'],nl:['✓ Ingebouwde WiFi — bediening via My Daitsu app','✓ A++ koeling / A+++ verwarming','✓ Stembesturing (Google, Alexa, Siri)','✓ I Feel sensor — temperatuur gemeten op gebruikerspositie','✓ Geïntegreerde stille nachtmodus']},
+  'ARTIC Plus':    {pt:['✓ 5 filtros: Pó · Iões de prata · Catequina · Carvão ativo · Vitamina C','✓ Classe A+++ Frio / A++ Quente — eficiência máxima','✓ Gentle Air — 14 lâminas com 1.106 micro-furos, brisa suave sem correntes','✓ Auto-limpeza do evaporador a 56°C — elimina bactérias e vírus','✓ WiFi integrado — controlo via app Smart Life'],en:['✓ 5 filters: Dust · Silver ions · Catechin · Activated carbon · Vitamin C','✓ A+++ cooling / A++ heating — maximum efficiency','✓ Gentle Air — 14 vanes with 1,106 micro-holes, soft breeze without draughts','✓ Evaporator self-cleaning at 56°C — eliminates bacteria and viruses','✓ Built-in WiFi — control via Smart Life app'],fr:['✓ 5 filtres : Poussière · Ions d\'argent · Catéchine · Charbon actif · Vitamine C','✓ Classe A+++ froid / A++ chaud — efficacité maximale','✓ Gentle Air — 14 lames avec 1 106 micro-trous, brise douce sans courants','✓ Auto-nettoyage de l\'évaporateur à 56°C — élimine bactéries et virus','✓ WiFi intégré — contrôle via app Smart Life'],de:['✓ 5 Filter: Staub · Silberionen · Catechin · Aktivkohle · Vitamin C','✓ A+++ Kühlung / A++ Heizung — maximale Effizienz','✓ Gentle Air — 14 Lamellen mit 1.106 Mikroöffnungen, sanfte Brise ohne Zugluft','✓ Verdampfer-Selbstreinigung bei 56°C — eliminiert Bakterien und Viren','✓ Integriertes WLAN — Steuerung per Smart Life App'],es:['✓ 5 filtros: Polvo · Iones de plata · Catequina · Carbón activo · Vitamina C','✓ Clase A+++ frío / A++ calefacción — eficiencia máxima','✓ Gentle Air — 14 lamas con 1.106 micro-orificios, brisa suave sin corrientes','✓ Autolimpieza del evaporador a 56°C — elimina bacterias y virus','✓ WiFi integrado — control via app Smart Life'],it:['✓ 5 filtri: Polvere · Ioni d\'argento · Catechina · Carbone attivo · Vitamina C','✓ Classe A+++ raffreddamento / A++ riscaldamento — efficienza massima','✓ Gentle Air — 14 lame con 1.106 micro-fori, brezza dolce senza correnti','✓ Autopulizia dell\'evaporatore a 56°C — elimina batteri e virus','✓ WiFi integrato — controllo via app Smart Life'],nl:['✓ 5 filters: Stof · Zilveren ionen · Catechine · Actieve kool · Vitamine C','✓ A+++ koeling / A++ verwarming — maximale efficiëntie','✓ Gentle Air — 14 lamellen met 1.106 micro-gaatjes, zachte bries zonder tochtvlagen','✓ Zelfreiniging verdamper bij 56°C — elimineert bacteriën en virussen','✓ Ingebouwde WiFi — bediening via Smart Life app']},
   'FREE MAX ARTIC':{pt:['✓ Kit completo — uma unidade exterior para várias divisões','✓ Classe A++ Frio / A+++ Quente','✓ WiFi integrado em cada unidade interior','✓ Menor obra e custo de instalação vs. mono-splits individuais','✓ Controlo independente de temperatura por divisão'],en:['✓ Complete kit — one outdoor unit for multiple rooms','✓ A++ cooling / A+++ heating','✓ Built-in WiFi in each indoor unit','✓ Less installation work and cost vs. individual mono-splits','✓ Independent temperature control per room'],fr:['✓ Kit complet — une unité extérieure pour plusieurs pièces','✓ Classe A++ froid / A+++ chaud','✓ WiFi intégré dans chaque unité intérieure','✓ Moins de travaux et coût vs. mono-splits individuels','✓ Contrôle de température indépendant par pièce'],de:['✓ Komplettpaket — eine Außeneinheit für mehrere Räume','✓ A++ Kühlung / A+++ Heizung','✓ Integriertes WLAN in jedem Innengerät','✓ Weniger Aufwand und Kosten vs. einzelne Mono-Splits','✓ Unabhängige Temperatursteuerung pro Zimmer'],es:['✓ Kit completo — una unidad exterior para varias habitaciones','✓ Clase A++ frío / A+++ calefacción','✓ WiFi integrado en cada unidad interior','✓ Menos obra y coste vs. mono-splits individuales','✓ Control independiente de temperatura por habitación'],it:['✓ Kit completo — un\'unità esterna per più ambienti','✓ Classe A++ raffreddamento / A+++ riscaldamento','✓ WiFi integrato in ogni unità interna','✓ Meno lavori e costi vs. mono-split individuali','✓ Controllo indipendente della temperatura per ambiente'],nl:['✓ Compleet pakket — één buitenunit voor meerdere kamers','✓ A++ koeling / A+++ verwarming','✓ Ingebouwde WiFi in elke binnenunit','✓ Minder installatiewerk en kosten vs. mono-splits','✓ Onafhankelijke temperatuurregeling per kamer']},
   'Climate 3200i': {pt:['✓ Auto-limpeza iClean a 56°C — elimina bactérias e fungos','✓ Filtro catalítico e revestimento Golden Fin anticorrosivo','✓ Classe A++ Frio / A+++ Quente','✓ Modo Turbo para arrefecimento/aquecimento rápido','✓ Prémio German Design Award 2026'],en:['✓ iClean self-cleaning at 56°C — eliminates bacteria and mould','✓ Catalytic filter and Golden Fin anti-corrosion coating','✓ A++ cooling / A+++ heating','✓ Turbo mode for rapid cooling/heating','✓ German Design Award 2026'],fr:['✓ Auto-nettoyage iClean à 56°C — élimine bactéries et moisissures','✓ Filtre catalytique et revêtement Golden Fin anticorrosion','✓ Classe A++ froid / A+++ chaud','✓ Mode Turbo pour refroidissement/chauffage rapide','✓ German Design Award 2026'],de:['✓ iClean Selbstreinigung bei 56°C — eliminiert Bakterien und Schimmel','✓ Katalysatorfilter und Golden Fin Korrosionsschutz','✓ A++ Kühlung / A+++ Heizung','✓ Turbo-Modus für schnelles Kühlen/Heizen','✓ German Design Award 2026'],es:['✓ Autolimpieza iClean a 56°C — elimina bacterias y hongos','✓ Filtro catalítico y revestimiento Golden Fin anticorrosivo','✓ Clase A++ frío / A+++ calefacción','✓ Modo Turbo para refrigeración/calefacción rápida','✓ German Design Award 2026'],it:['✓ Autopulizia iClean a 56°C — elimina batteri e muffe','✓ Filtro catalitico e rivestimento Golden Fin anticorrosione','✓ Classe A++ raffreddamento / A+++ riscaldamento','✓ Modalità Turbo per raffreddamento/riscaldamento rapido','✓ German Design Award 2026'],nl:['✓ iClean zelfreiniging bij 56°C — elimineert bacteriën en schimmels','✓ Katalytisch filter en Golden Fin anti-corrosiebekleding','✓ A++ koeling / A+++ verwarming','✓ Turbomodus voor snel koelen/verwarmen','✓ German Design Award 2026']},
   'Multi 3200i':   {pt:['✓ Kit multi-split — uma unidade exterior, várias divisões','✓ Interiores Climate 3200i com auto-limpeza iClean a 56°C','✓ Filtro catalítico e revestimento Golden Fin anticorrosivo','✓ Classe A++ Frio / A+++ Quente — instalação limpa e económica','✓ Controlo independente de temperatura por divisão'],en:['✓ Multi-split kit — one outdoor unit, multiple rooms','✓ Climate 3200i indoor units with iClean self-cleaning at 56°C','✓ Catalytic filter and Golden Fin anti-corrosion coating','✓ A++ cooling / A+++ heating — cleaner and more economical installation','✓ Independent temperature control per room'],fr:['✓ Kit multi-split — une unité extérieure, plusieurs pièces','✓ Intérieurs Climate 3200i avec auto-nettoyage iClean à 56°C','✓ Filtre catalytique et revêtement Golden Fin anticorrosion','✓ Classe A++ froid / A+++ chaud — installation plus propre et économique','✓ Contrôle de température indépendant par pièce'],de:['✓ Multi-Split-Kit — eine Außeneinheit, mehrere Räume','✓ Climate 3200i Innengeräte mit iClean Selbstreinigung bei 56°C','✓ Katalysatorfilter und Golden Fin Korrosionsschutz','✓ A++ Kühlung / A+++ Heizung — sauberere und wirtschaftlichere Installation','✓ Unabhängige Temperatursteuerung pro Zimmer'],es:['✓ Kit multi-split — una unidad exterior, varias habitaciones','✓ Interiores Climate 3200i con autolimpieza iClean a 56°C','✓ Filtro catalítico y revestimiento Golden Fin anticorrosivo','✓ Clase A++ frío / A+++ calefacción — instalación más limpia y económica','✓ Control independiente de temperatura por habitación'],it:['✓ Kit multi-split — un\'unità esterna, più ambienti','✓ Unità interne Climate 3200i con autopulizia iClean a 56°C','✓ Filtro catalitico e rivestimento Golden Fin anticorrosione','✓ Classe A++ raffreddamento / A+++ riscaldamento — installazione più pulita ed economica','✓ Controllo indipendente della temperatura per ambiente'],nl:['✓ Multi-split kit — één buitenunit, meerdere kamers','✓ Climate 3200i binnenunits met iClean zelfreiniging bij 56°C','✓ Katalytisch filter en Golden Fin anti-corrosiebekleding','✓ A++ koeling / A+++ verwarming — schonere en goedkopere installatie','✓ Onafhankelijke temperatuurregeling per kamer']},
@@ -2839,7 +2893,7 @@ function renderCatalogo() {
   }
   if (multi.length > 0) {
     html += '<div class="tipo-divider">🔀 Multi-split — uma unidade exterior, várias interiores</div>';
-    html += multi.map(p => renderCard(p)).join('');
+    html += renderMultiTree(multi);
   }
   if (!html) html = '<p style="color:var(--muted);padding:16px;grid-column:1/-1">Nenhum produto encontrado.</p>';
 
@@ -2989,6 +3043,63 @@ function renderCard(p) {
   </div>`;
 }
 
+function renderMultiTree(multi) {
+  // Agrupar por configuração (nº de slots)
+  const cfgMap = {};
+  multi.forEach(p => {
+    const slots = p.slots || 2;
+    if (!cfgMap[slots]) cfgMap[slots] = [];
+    cfgMap[slots].push(p);
+  });
+  let html = '<div class="ms-tree">';
+  for (const slots of Object.keys(cfgMap).sort((a,b) => a-b)) {
+    const items = cfgMap[slots];
+    const sid = 'ms-cfg-' + slots;
+    const label = slots + '×1';
+    const minP = Math.min(...items.map(p => p.pvp));
+    const maxP = Math.max(...items.map(p => p.pvp));
+    const range = minP === maxP ? fmt(minP) : `${fmt(minP)} – ${fmt(maxP)}`;
+    html += `
+    <div class="ms-serie-block" id="${sid}">
+      <div class="ms-serie-header" onclick="toggleMsSerie('${sid}')">
+        <span class="ms-toggle">▶</span>
+        <div class="ms-serie-info">
+          <strong>${label} — ${slots} divisões</strong>
+          <span class="ms-serie-count">${items.length} kit${items.length > 1 ? 's' : ''}</span>
+        </div>
+        <span class="ms-serie-range">${range}</span>
+      </div>
+      <div class="ms-serie-items" style="display:none">`;
+    items.sort((a,b) => a.pvp - b.pvp).forEach(p => {
+      const pid = p.id;
+      const wifiBosch = p.brand === 'Bosch' ? `<label onclick="event.stopPropagation()" class="ms-wifi-chk"><input type="checkbox" onclick="event.stopPropagation()" onchange="_cardWifi['${pid}']=this.checked" style="accent-color:var(--orange);">WiFi +111€</label>` : '';
+      html += `
+        <div class="ms-kit-row" id="opcao-card-${pid}" onclick="addToActiveGroup('${pid}')">
+          <img class="ms-kit-thumb" src="${p.img}" alt="" onerror="this.style.display='none'">
+          <span class="ms-kit-name">${p.series} <span style="font-weight:400;color:var(--muted)">${p.model}</span></span>
+          <span class="ms-kit-specs">${p.btu ? p.btu.toLocaleString('pt-PT') + ' BTU' : ''} · ${p.kw} kW</span>
+          <span class="badge badge-classe" style="flex-shrink:0">${p.classe}</span>
+          ${wifiBosch}
+          <span class="ms-kit-price">${fmt(p.pvp)}</span>
+          <button class="btn btn-primary btn-sm ms-kit-btn" id="btn-select-${pid}">+ Selecionar</button>
+        </div>`;
+    });
+    html += `</div></div>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function toggleMsSerie(sid) {
+  const block = document.getElementById(sid);
+  if (!block) return;
+  const items = block.querySelector('.ms-serie-items');
+  const toggle = block.querySelector('.ms-toggle');
+  const open = items.style.display !== 'none';
+  items.style.display = open ? 'none' : '';
+  toggle.textContent = open ? '▶' : '▼';
+}
+
 function renderOpcoes(produtos) {
   const grid = document.getElementById('opcoes-grid');
   if (!produtos.length) {
@@ -3007,7 +3118,7 @@ function renderOpcoes(produtos) {
   }
   if (multi.length > 0) {
     html += '<div class="tipo-divider">🔀 Multi-split — uma unidade exterior, várias interiores</div>';
-    html += multi.map(p => renderCard(p)).join('');
+    html += renderMultiTree(multi);
   }
 
   grid.innerHTML = html;
@@ -3021,7 +3132,7 @@ function createGroup() {
   if (opcaoGroups.length >= 6) { showToast('Máximo de 6 opções', true); return null; }
   const id = ++groupCounter;
   const letra = String.fromCharCode(64 + opcaoGroups.length + 1);
-  opcaoGroups.push({ id, letra, items: [], materiais: [], desconto: 0, notas: '' });
+  opcaoGroups.push({ id, letra, items: [], materiais: [], desconto: 0, notas: '', imagem: '' });
   activeGroupId = id;
   updateFormAC();
   updateCardStates();
@@ -3140,6 +3251,10 @@ function changeGroupRec(groupId, val) {
   const g = opcaoGroups.find(g => g.id === groupId);
   if (g) g.rec = val;
 }
+function setGroupImage(groupId, src) {
+  const g = opcaoGroups.find(g => g.id === groupId);
+  if (g) { g.imagem = src; updateFormAC(); }
+}
 
 function changeItemQty(groupId, itemIdx, val) {
   const g = opcaoGroups.find(g => g.id === groupId);
@@ -3157,15 +3272,68 @@ function changeItemPvp(groupId, itemIdx, val) {
   }
 }
 
+const CATALOG_IMAGES = [
+  { id: 'conduta',      label: 'Conduta',        src: '../assets/catalog/conduta.webp' },
+  { id: 'consola-piso', label: 'Consola / Piso', src: '../assets/catalog/consola-piso.png' },
+  { id: 'fancoil',      label: 'Fancoil',        src: '../assets/catalog/fancoil.jpg' },
+];
+
+function buildCatalog(selectedSrc) {
+  const c = document.getElementById('mm-catalog');
+  // Mantém o botão "Nenhuma" e recria os restantes
+  c.innerHTML = `<div class="mm-catalog-item mm-no-img${!selectedSrc ? ' selected' : ''}" id="mm-img-none" onclick="selectCatalogImg('')" title="Sem imagem"><span style="font-size:1.3rem">🚫</span><span class="mm-catalog-label">Nenhuma</span></div>`;
+  CATALOG_IMAGES.forEach(img => {
+    const sel = selectedSrc === img.src ? ' selected' : '';
+    c.innerHTML += `<div class="mm-catalog-item${sel}" id="mm-cat-${img.id}" onclick="selectCatalogImg('${img.src}')"><img src="${img.src}" alt="${img.label}" onerror="this.parentElement.style.display='none'"><span class="mm-catalog-label">${img.label}</span></div>`;
+  });
+}
+
+function selectCatalogImg(src) {
+  document.getElementById('mm-imagem').value = src;
+  document.querySelectorAll('.mm-catalog-item').forEach(el => el.classList.remove('selected'));
+  if (!src) {
+    document.getElementById('mm-img-none')?.classList.add('selected');
+  } else {
+    const id = CATALOG_IMAGES.find(i => i.src === src)?.id;
+    if (id) document.getElementById('mm-cat-' + id)?.classList.add('selected');
+  }
+}
+
+// Edição de item manual existente
+let _editingManualItem = null; // { groupId, itemIdx }
+
+function openEditManualModal(groupId, itemIdx) {
+  const g = opcaoGroups.find(g => g.id === groupId);
+  if (!g || !g.items[itemIdx]) return;
+  const it = g.items[itemIdx].opcao;
+  _editingManualItem = { groupId, itemIdx };
+  document.getElementById('mm-modelo').value = it.modelo || it.titulo || '';
+  document.getElementById('mm-kw').value = it.kw || '';
+  document.getElementById('mm-btu').value = it.btu || '';
+  document.getElementById('mm-pvp').value = it.pvp_unitario || '';
+  document.getElementById('mm-marca-custom').style.display = 'none';
+  const marcaEl = document.getElementById('mm-marca');
+  const known = [...marcaEl.options].map(o => o.value);
+  if (known.includes(it.marca)) { marcaEl.value = it.marca; }
+  else { marcaEl.value = 'Outra'; document.getElementById('mm-marca-custom').value = it.marca; document.getElementById('mm-marca-custom').style.display = ''; }
+  buildCatalog(it.imagem || '');
+  document.getElementById('mm-imagem').value = it.imagem || '';
+  document.getElementById('manual-modal').style.display = 'flex';
+  setTimeout(() => document.getElementById('mm-modelo').focus(), 50);
+}
+
 function openManualModal() {
   if (opcaoGroups.length === 0) createGroup();
   if (!activeGroupId) return;
+  _editingManualItem = null;
   document.getElementById('mm-modelo').value = '';
   document.getElementById('mm-kw').value = '';
   document.getElementById('mm-btu').value = '';
   document.getElementById('mm-pvp').value = '';
   document.getElementById('mm-marca-custom').style.display = 'none';
   document.getElementById('mm-marca').value = 'Daikin';
+  buildCatalog('');
+  document.getElementById('mm-imagem').value = '';
   document.getElementById('manual-modal').style.display = 'flex';
   setTimeout(() => document.getElementById('mm-modelo').focus(), 50);
 }
@@ -3192,9 +3360,26 @@ function confirmManualItem() {
   const kw = parseFloat(document.getElementById('mm-kw').value) || 0;
   const btu = parseInt(document.getElementById('mm-btu').value) || null;
   const pvp = parseFloat(document.getElementById('mm-pvp').value) || 0;
+  const imagem = document.getElementById('mm-imagem').value || '';
 
   if (!modelo) { document.getElementById('mm-modelo').focus(); showToast('Preenche o modelo', true); return; }
   if (!pvp) { document.getElementById('mm-pvp').focus(); showToast('Preenche o preço', true); return; }
+
+  // Edição de item existente
+  if (_editingManualItem) {
+    const { groupId, itemIdx } = _editingManualItem;
+    const g = opcaoGroups.find(g => g.id === groupId);
+    if (g && g.items[itemIdx]) {
+      const it = g.items[itemIdx].opcao;
+      it.marca = marca; it.modelo = modelo; it.titulo = `${marca} ${modelo}`;
+      it.kw = kw; it.btu = btu; it.pvp_unitario = pvp; it.pvp_original = pvp;
+      it.imagem = imagem;
+    }
+    _editingManualItem = null;
+    closeManualModal();
+    updateFormAC();
+    return;
+  }
 
   if (opcaoGroups.length === 0) createGroup();
   const group = opcaoGroups.find(g => g.id === activeGroupId);
@@ -3209,7 +3394,7 @@ function confirmManualItem() {
       marca, produto_id: pid, modelo, series: 'Manual',
       tipo: 'mono_split', kw, btu,
       classe: '', pvp_unitario: pvp, pvp_original: pvp,
-      imagem: '', justificacao: '',
+      imagem, justificacao: '',
     },
   });
 
@@ -3858,6 +4043,7 @@ function updateFormAC() {
                 ).join('') || '<div style="padding:8px 14px;font-size:.8rem;color:var(--muted)">Sem outras opções</div>'}
               </div>
             </div>
+            ${it.opcao.series === 'Manual' ? `<button class="grupo-item-remove" style="background:var(--surface2);color:var(--muted);" title="Editar item" onclick="openEditManualModal(${g.id},${idx})">✏️</button>` : ''}
             <button class="grupo-item-remove" onclick="removeItemFromGroup(${g.id},${idx})">✕</button>
           </div>`;
         }).join('');
@@ -3900,6 +4086,28 @@ function updateFormAC() {
         ${matRows || '<div style="font-size:.78rem;color:var(--muted);padding:2px 0;">Nenhum material adicionado</div>'}
       </div>`;
 
+    const catalogImgHtml = CATALOG_IMAGES.map(img => {
+      const sel = g.imagem === img.src ? 'border-color:var(--orange);background:var(--orange-light);' : '';
+      return `<div onclick="setGroupImage(${g.id},'${img.src}')" title="${img.label}"
+        style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px;border:2px solid var(--border);border-radius:6px;cursor:pointer;min-width:62px;${sel}transition:border-color .12s;">
+        <img src="${img.src}" style="width:56px;height:40px;object-fit:contain;" onerror="this.parentElement.style.display='none'">
+        <span style="font-size:.64rem;color:var(--muted);text-align:center;line-height:1.2;">${img.label}</span>
+      </div>`;
+    }).join('');
+    const noImgSel = !g.imagem ? 'border-color:var(--orange);background:var(--orange-light);' : '';
+    const imagemOpcaoHtml = `
+      <div style="padding:8px 0 4px;">
+        <label style="font-size:.74rem;color:var(--muted);font-weight:600;display:block;margin-bottom:6px;">Imagem desta opção no PDF</label>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:flex-start;">
+          <div onclick="setGroupImage(${g.id},'')" title="Sem imagem"
+            style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px;border:2px solid var(--border);border-radius:6px;cursor:pointer;min-width:62px;height:72px;justify-content:center;${noImgSel}transition:border-color .12s;">
+            <span style="font-size:1.2rem;">🚫</span>
+            <span style="font-size:.64rem;color:var(--muted);">Nenhuma</span>
+          </div>
+          ${catalogImgHtml}
+        </div>
+      </div>`;
+
     const descontoHtml = `
       <div class="grupo-desconto-row">
         <label style="font-size:.74rem;color:var(--muted);font-weight:600;margin:0;">Desconto desta opção (%)</label>
@@ -3930,11 +4138,23 @@ function updateFormAC() {
     return `<div class="grupo-card ${g.id === activeGroupId ? 'is-active' : ''}">
       <div class="grupo-card-header" onclick="setActiveGroup(${g.id})">
         <div class="grupo-card-letra">${g.letra}</div>
-        <div class="grupo-card-title">${g.items.length === 0 ? 'Sem produtos' : g.items.map(it => `${it.qty > 1 ? it.qty + '× ' : ''}${it.opcao.titulo}`).join(' + ')}</div>
+        <div class="grupo-card-title">${(()=>{
+          if (g.items.length === 0) return 'Sem produtos';
+          const equip = g.items.filter(it => it.opcao.tipo !== 'acessorio' && (it.opcao.kw > 0 || it.opcao.btu > 0));
+          if (equip.length === 0) return g.items.map(it => (it.qty > 1 ? it.qty+'× ':'')+it.opcao.titulo).join(' + ');
+          const brands = [...new Set(equip.map(it => it.opcao.marca))];
+          const series = [...new Set(equip.map(it => it.opcao.series).filter(s => s && s !== 'Manual' && s !== 'Acessório'))];
+          const interiores = equip.filter(it => it.opcao.tipo !== 'exterior');
+          const potencias = interiores.flatMap(it => Array(it.qty).fill(it.opcao.btu ? Math.round(it.opcao.btu/1000)+'K' : it.opcao.kw+'kW'));
+          const potLabel = potencias.join(' + ');
+          if (brands.length === 1 && series.length === 1) return brands[0]+' '+series[0]+' — '+potLabel;
+          if (brands.length === 1 && series.length === 0) return brands[0]+' — '+potLabel;
+          return equip.map(it => (it.qty>1?it.qty+'× ':'')+it.opcao.modelo).join(' + ');
+        })()}</div>
         <div class="grupo-card-subtotal">${fmt(totalComInst)}</div>
         <button class="grupo-card-del" onclick="event.stopPropagation();removeGroup(${g.id})">Remover</button>
       </div>
-      <div class="grupo-card-body">${itemsHtml}${materiaisHtml}${descontoHtml}</div>
+      <div class="grupo-card-body">${itemsHtml}${imagemOpcaoHtml}${materiaisHtml}${descontoHtml}</div>
     </div>`;
   }).join('');
 
@@ -4055,12 +4275,12 @@ async function gerarOrcamentoAC() {
     const desc   = itens.reduce((s, i) => s + i.pvp_total, 0) * desconto / 100;
     const total  = Math.round((sub - desc + install + deslocacao) * 100) / 100;
     const rep    = g.items[0].opcao;
-    // One image per interior unit (respects qty), fall back to rep image
+    // Imagem da opção: prioridade para imagem definida no grupo, senão usa imagem dos interiores
     const interiorItems = g.items.filter(it => it.opcao.tipo === 'interior');
     const interiorImagens = interiorItems.flatMap(it =>
       it.opcao.imagem ? Array(it.qty).fill(it.opcao.imagem) : []
     );
-    const repImagem = interiorImagens.length ? interiorImagens[0] : rep.imagem;
+    const repImagem = g.imagem || (interiorImagens.length ? interiorImagens[0] : rep.imagem);
 
     // Título compacto da opção
     let titulo;
@@ -4070,11 +4290,29 @@ async function gerarOrcamentoAC() {
     } else {
       const brands = [...new Set(g.items.map(it => it.opcao.marca))];
       const series = [...new Set(g.items.map(it => it.opcao.series))];
-      if (brands.length === 1 && series.length === 1) {
-        const powers = g.items.filter(it => it.opcao.tipo !== 'exterior').flatMap(it =>
+      // Só equipamentos com potência real (exclui acessórios e kw=0)
+      const equipItems = g.items.filter(it => it.opcao.tipo !== 'acessorio' && (it.opcao.kw > 0 || it.opcao.btu > 0));
+      const equipSeries = [...new Set(equipItems.map(it => it.opcao.series).filter(s => s && s !== 'Manual' && s !== 'Acessório'))];
+      const equipBrands = [...new Set(equipItems.map(it => it.opcao.marca))];
+      if (equipItems.length > 0 && equipBrands.length === 1 && equipSeries.length <= 2) {
+        const interiores = equipItems.filter(it => it.opcao.tipo !== 'exterior');
+        const exteriores = equipItems.filter(it => it.opcao.tipo === 'exterior');
+        const intLabel = interiores.flatMap(it =>
           Array(it.qty).fill(it.opcao.btu ? Math.round(it.opcao.btu / 1000) + 'K' : it.opcao.kw + 'kW')
-        );
-        titulo = `${brands[0]} ${series[0]} — ${powers.join(' + ')}`;
+        ).join(' + ');
+        const extLabel = exteriores.map(it => {
+          const nome = it.opcao.modelo || (it.opcao.kw + 'kW');
+          return it.qty > 1 ? `${it.qty}× ${nome}` : nome;
+        }).join(' + ');
+        const serieLabel = equipSeries.length ? equipSeries.join(' / ') : '';
+        const prefixo = serieLabel ? `${equipBrands[0]} ${serieLabel}` : equipBrands[0];
+        titulo = extLabel
+          ? `${prefixo} — ${intLabel} (ext: ${extLabel})`
+          : `${prefixo} — ${intLabel}`;
+      } else if (equipItems.length > 0) {
+        titulo = equipItems.map(it =>
+          (it.qty > 1 ? it.qty + '× ' : '') + (it.opcao.modelo || it.opcao.titulo)
+        ).join(' + ');
       } else {
         titulo = g.items.map(it =>
           (it.qty > 1 ? it.qty + '× ' : '') + it.opcao.titulo
@@ -4093,6 +4331,7 @@ async function gerarOrcamentoAC() {
       itens: todosItens, instalacao: install || null, deslocacao: deslocacao || null, desconto, total_com_iva: totalComSvc,
       notas_opcao: g.notas || null,
       recomendacao: g.rec || null,
+      imagem_opcao: g.imagem || null,
     };
   });
 
@@ -4645,7 +4884,7 @@ function preencherPrintArea(orc) {
   const lang = orc.lang || currentLang;
   const T = I18N[lang] || I18N.pt;
   const semIva = !!orc.sem_iva;
-  const semAdjud = !!orc.sem_adjud;
+  const semAdjud = orc.sem_adjud !== false;
   const adjudTexto = orc.adjud_texto || null;
   const adjudPct = orc.adjud_pct || 80;
   const adjudFactor = adjudPct / 100;
@@ -4970,7 +5209,6 @@ async function loadHistorico() {
         <td style="display:flex;gap:6px;align-items:center;">
           <button class="btn btn-ghost btn-sm" onclick='reimprimir(${JSON.stringify(orc)})'>Imprimir</button>
           <button class="btn btn-ghost btn-sm" style="color:var(--orange);border-color:var(--orange-dim);" onclick="recuperarOrcamento(${orc.numero})">Recuperar</button>
-          <button class="btn btn-ghost btn-sm" style="color:#2563eb;border-color:#93c5fd;" onclick="copiarOrcamento(${orc.numero})" title="Copia as propostas para um novo orçamento com cliente em branco">Copiar</button>
         </td>
       </tr>`;
     }).join('');
@@ -5015,6 +5253,7 @@ function recuperarOrcamento(numero) {
           id, letra: g.letra || String.fromCharCode(65 + i),
           desconto: g.desconto || 0,
           notas: g.notas || null, rec: g.rec || null,
+          imagem: g.imagem || '',
           materiais: (g.materiais || []).map(m => ({...m})),
           items: g.items.map(it => ({ productId: it.productId, qty: it.qty, opcao: it.opcao })),
         });
@@ -5060,8 +5299,8 @@ function recuperarOrcamento(numero) {
     document.getElementById('ac-deslocacao').value  = orc.deslocacao ?? orc.opcoes?.[0]?.deslocacao ?? '';
     document.getElementById('ac-notas').value    = orc.notas || '';
     const semIvaEl2 = document.getElementById('ac-sem-iva'); if (semIvaEl2) semIvaEl2.checked = !!orc.sem_iva;
-    const adjudEl2 = document.getElementById('ac-mostrar-adjud'); if (adjudEl2) adjudEl2.checked = !orc.sem_adjud;
-    const adjudWrap2 = document.getElementById('ac-adjud-wrap'); if (adjudWrap2) adjudWrap2.style.display = orc.sem_adjud ? 'none' : '';
+    const adjudEl2 = document.getElementById('ac-mostrar-adjud'); if (adjudEl2) adjudEl2.checked = orc.sem_adjud === false;
+    const adjudWrap2 = document.getElementById('ac-adjud-wrap'); if (adjudWrap2) adjudWrap2.style.display = orc.sem_adjud === false ? '' : 'none';
     const adjudPctEl2 = document.getElementById('ac-adjud-pct'); if (adjudPctEl2) adjudPctEl2.value = orc.adjud_pct || 80;
     const adjudTextoEl2 = document.getElementById('ac-adjud-texto'); if (adjudTextoEl2) adjudTextoEl2.value = orc.adjud_texto || '';
     document.getElementById('ac-instalacao').dispatchEvent(new Event('input'));

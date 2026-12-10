@@ -164,7 +164,7 @@ const TRANSLATIONS = {
     '25+ anos de vida útil': '25+ year lifespan',
     'Tecnologia durável com retorno do investimento garantido': 'Durable technology with guaranteed return on investment',
     '☀️ Ver Sistemas Solares →': '☀️ View Solar Systems →',
-    '⚡ Ver Retorno Solar →': '⚡ View Solar Return →',
+    '⚡ Ver Retorno Solar →': '⚡ See Solar Savings →',
 
     // ── CONTACT ──
     'Fale Connosco': 'Contact Us',
@@ -514,8 +514,8 @@ const TRANSLATIONS = {
     'Sistemas certificados aumentam o valor da habitação em 5–8%': 'Les systèmes certifiés augmentent la valeur du bien de 5 à 8 %',
     '25+ anos de vida útil': 'Durée de vie 25+ ans',
     'Tecnologia durável com retorno do investimento garantido': 'Technologie durable avec retour sur investissement garanti',
-    '☀️ Ver Sistemas Solares →': '☀️ Voir les Systèmes Solaires →',
-    '⚡ Ver Retorno Solar →': '⚡ Voir le Retour Solaire →',
+    '☀️ Ver Sistemas Solares →': '☀️ Voir les systèmes solaires →',
+    '⚡ Ver Retorno Solar →': '⚡ Voir les économies solaires →',
 
     // ── CONTACT ──
     'Fale Connosco': 'Nous Contacter',
@@ -863,8 +863,8 @@ const TRANSLATIONS = {
     'Sistemas certificados aumentam o valor da habitação em 5–8%': 'Los sistemas certificados aumentan el valor de la vivienda en un 5–8%',
     '25+ anos de vida útil': 'Más de 25 años de vida útil',
     'Tecnologia durável com retorno do investimento garantido': 'Tecnología duradera con retorno de la inversión garantizado',
-    '☀️ Ver Sistemas Solares →': '☀️ Ver Sistemas Solares →',
-    '⚡ Ver Retorno Solar →': '⚡ Ver Retorno Solar →',
+    '☀️ Ver Sistemas Solares →': '☀️ Ver sistemas solares →',
+    '⚡ Ver Retorno Solar →': '⚡ Ver el ahorro solar →',
 
     // ── CONTACT ──
     'Fale Connosco': 'Contáctenos',
@@ -1212,8 +1212,8 @@ const TRANSLATIONS = {
     'Sistemas certificados aumentam o valor da habitação em 5–8%': 'Zertifizierte Systeme steigern den Immobilienwert um 5–8%',
     '25+ anos de vida útil': 'Über 25 Jahre Nutzungsdauer',
     'Tecnologia durável com retorno do investimento garantido': 'Langlebige Technologie mit garantiertem Return on Investment',
-    '☀️ Ver Sistemas Solares →': '☀️ Solarsysteme Ansehen →',
-    '⚡ Ver Retorno Solar →': '⚡ Solar-Rendite Ansehen →',
+    '☀️ Ver Sistemas Solares →': '☀️ Solarsysteme ansehen →',
+    '⚡ Ver Retorno Solar →': '⚡ Solar-Ersparnis ansehen →',
 
     // ── CONTACT ──
     'Fale Connosco': 'Kontakt',
