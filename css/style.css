@@ -525,11 +525,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  filter: grayscale(100%);
   flex: 1 1 80px;
   min-width: 0;
   overflow: hidden;
-  transition: flex-basis .6s cubic-bezier(.4,0,.2,1), filter .6s ease, border-color .6s ease;
+  transition: flex-basis .6s cubic-bezier(.4,0,.2,1), border-color .6s ease;
 }
 /* Sem a elevação genérica do .service-card:hover, que faria o acordeão saltar */
 .service-card--bg-img:hover {
@@ -585,8 +584,32 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .service-card--bg-img.is-active,
 .service-card--bg-img:hover {
   flex-basis: 500px;
-  filter: grayscale(0%);
   border-color: var(--primary);
+}
+/* Acordeão (computador e tablet): nos cartões fechados o título fica na vertical,
+   de baixo para cima, para nunca ficar cortado; no cartão aberto volta à horizontal. */
+@media (min-width: 721px) {
+  .service-card.service-card--bg-img:not(.is-active) h3 {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: 28px;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+    white-space: nowrap;
+    font-size: 1.1rem;
+    letter-spacing: .03em;
+    max-height: calc(100% - 56px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .service-card.service-card--bg-img.is-active h3 {
+    animation: serviceTitleIn .35s ease .25s both;
+  }
+}
+@keyframes serviceTitleIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
 }
 /* Quando há um card activo, os outros encolhem suavemente */
 .services__grid:has(.is-active) .service-card--bg-img:not(.is-active),
@@ -2090,11 +2113,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  filter: grayscale(100%);
-  transition: filter .6s ease;
-}
-.series-card:hover .series-card__img {
-  filter: grayscale(0%);
 }
 .series-card__photo {
   position: absolute;
@@ -2682,7 +2700,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     flex-basis: 82vw !important;
     scroll-snap-align: start;
     min-height: 320px;
-    filter: grayscale(0%);
   }
   /* Anular o colapso do acordeão desktop no mobile */
   .services__grid:has(.is-active) .service-card--bg-img:not(.is-active),
@@ -2713,9 +2730,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   }
   .series-card:not(.is-tapped) .series-card__img-overlay {
     pointer-events: none;
-  }
-  .series-card .series-card__img {
-    filter: grayscale(0%);
   }
   .series-card.is-tapped .series-card__img-overlay {
     opacity: 1;
