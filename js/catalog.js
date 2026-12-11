@@ -1357,15 +1357,17 @@ function nuosSplit(cap, inst, cop, tempo, agua, perfil, dims, imgs) {
 }
 
 /* Daitsu Heatank V4.1 — página do produto Daitsu (sem ficha técnica por modelo: faltam COP, dimensões e perfil) */
-const HEATANK_IMG = ['assets/products/daitsu-bomba-calor.png'];
+const HEATANK_IMG_MURAL = ['assets/products/daitsu-bomba-calor.png'];
+const HEATANK_IMG_CHAO  = ['assets/products/daitsu-heatank-chao-1.png', 'assets/products/daitsu-heatank-chao-2.jpg', 'assets/products/daitsu-heatank-chao-3.jpg'];
 
 function heatank(model, cap, inst, solar) {
   const chao = inst === 'Chão';
+  const imgs = chao ? HEATANK_IMG_CHAO : HEATANK_IMG_MURAL;
   return {
     id: 'daitsu-' + model.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     brand: 'daitsu', series: solar ? 'Heatank V4.1 Solar' : 'Heatank V4.1', model,
     capacity: cap, energyClass: 'A++',
-    image: HEATANK_IMG[0], images: HEATANK_IMG,
+    image: imgs[0], images: imgs,
     colors: [{ name: 'Branco', hex: '#EFEFEF' }],
     tagline: solar ? 'Bomba de calor AQS · Versão solar' : 'Bomba de calor AQS · Monobloco',
     features: [
@@ -1480,16 +1482,23 @@ function solarModalHTML(p) {
     `Podiam dar-me mais informações e disponibilidade?`
   );
 
+  const gallery = (p.images && p.images.length) ? p.images : [p.image];
+  const thumbsHTML = gallery.map((src, i) => `
+    <button class="modal__thumb${i === 0 ? ' active' : ''}" data-idx="${i}" aria-label="Foto ${i + 1}">
+      <img src="${src}" alt="Foto ${i + 1}" loading="lazy">
+    </button>`).join('');
+
   return `
     <div class="modal__layout">
       <div class="modal__img-col">
         <div class="modal__img-wrap brand-bg--solar" id="modalImgWrap">
-          <img src="${p.image}" alt="${BRAND_LABEL[p.brand]} ${p.series}" id="modalImg" onerror="this.style.display='none'" style="cursor:zoom-in">
+          <img src="${gallery[0]}" alt="${BRAND_LABEL[p.brand]} ${p.series}" id="modalImg" onerror="this.style.display='none'" style="cursor:zoom-in">
           <div class="product-card__fallback modal__fallback">${SOLAR_ICON}</div>
           <button class="modal__zoom-btn" id="modalZoomBtn" aria-label="Ampliar imagem">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
           </button>
         </div>
+        ${gallery.length > 1 ? `<div class="modal__thumbs" id="modalThumbs">${thumbsHTML}</div>` : ''}
       </div>
       <div class="modal__info-col">
         <p class="modal__brand-name">${BRAND_LABEL[p.brand]}</p>
@@ -1608,28 +1617,58 @@ function initAqsCatalog(gridId, products) {
     document.body.style.overflow = 'hidden';
     modalBody.querySelector('.modal-close-trigger')?.addEventListener('click', closeSolarModal);
 
-    /* lightbox */
     const gallery = (p.images && p.images.length) ? p.images : [p.image];
+    const modalImg = document.getElementById('modalImg');
+    const modalThumbs = document.getElementById('modalThumbs');
+    let currentIdx = 0;
+
+    function switchToIdx(idx) {
+      currentIdx = idx;
+      modalImg.src = gallery[idx];
+      modalImg.style.display = '';
+      modalThumbs?.querySelectorAll('.modal__thumb').forEach((t, i) => t.classList.toggle('active', i === idx));
+    }
+    modalThumbs?.querySelectorAll('.modal__thumb').forEach(t =>
+      t.addEventListener('click', () => switchToIdx(parseInt(t.dataset.idx, 10)))
+    );
+
+    /* lightbox */
     function openLightbox() {
+      let lbIdx = currentIdx;
       const lb = document.createElement('div');
       lb.className = 'gal-lb-overlay';
       lb.innerHTML = `
         <button class="gal-lb-close" aria-label="Fechar">✕</button>
-        <button class="gal-lb-prev" style="display:none"></button>
-        <img class="gal-lb-img" src="${gallery[0]}" alt="">
-        <button class="gal-lb-next" style="display:none"></button>
-        <span class="gal-lb-counter" style="display:none"></span>`;
+        <button class="gal-lb-prev" aria-label="Anterior">&#8249;</button>
+        <img class="gal-lb-img" src="${gallery[lbIdx]}" alt="">
+        <button class="gal-lb-next" aria-label="Seguinte">&#8250;</button>
+        <span class="gal-lb-counter">${lbIdx + 1} / ${gallery.length}</span>`;
       document.body.appendChild(lb);
+
+      const lbImg   = lb.querySelector('.gal-lb-img');
+      const counter = lb.querySelector('.gal-lb-counter');
+      function goTo(idx) {
+        lbIdx = (idx + gallery.length) % gallery.length;
+        lbImg.src = gallery[lbIdx];
+        counter.textContent = `${lbIdx + 1} / ${gallery.length}`;
+      }
+      if (gallery.length <= 1) {
+        ['.gal-lb-prev', '.gal-lb-next', '.gal-lb-counter'].forEach(s => { lb.querySelector(s).style.display = 'none'; });
+      }
+
       lb.querySelector('.gal-lb-close').addEventListener('click', () => lb.remove());
+      lb.querySelector('.gal-lb-prev').addEventListener('click', e => { e.stopPropagation(); goTo(lbIdx - 1); });
+      lb.querySelector('.gal-lb-next').addEventListener('click', e => { e.stopPropagation(); goTo(lbIdx + 1); });
       lb.addEventListener('click', e => { if (e.target === lb) lb.remove(); });
       function lbKey(e) {
         if (!document.body.contains(lb)) { document.removeEventListener('keydown', lbKey); return; }
-        if (e.key === 'Escape') { lb.remove(); document.removeEventListener('keydown', lbKey); }
+        if (e.key === 'ArrowLeft') goTo(lbIdx - 1);
+        else if (e.key === 'ArrowRight') goTo(lbIdx + 1);
+        else if (e.key === 'Escape') { lb.remove(); document.removeEventListener('keydown', lbKey); }
       }
       document.addEventListener('keydown', lbKey);
     }
-    const zoomBtn  = document.getElementById('modalZoomBtn');
-    const modalImg = document.getElementById('modalImg');
+    const zoomBtn = document.getElementById('modalZoomBtn');
     if (zoomBtn)  zoomBtn.addEventListener('click', openLightbox);
     if (modalImg) modalImg.addEventListener('click', openLightbox);
   }
