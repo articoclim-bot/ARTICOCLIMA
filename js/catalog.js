@@ -1411,7 +1411,7 @@ function heatank(model, cap, inst, solar) {
   return {
     id: 'daitsu-' + model.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     brand: 'daitsu', series: solar ? 'Heatank V4.1 Solar' : 'Heatank V4.1', model,
-    capacity: cap, energyClass: 'A++',
+    capacity: cap, energyClass: 'A+',   /* A+ por decisão do Fabio (etiqueta oficial do 100 L e Leroy Merlin dizem A+) */
     image: imgs[0], images: imgs,
     colors: [{ name: 'Branco', hex: '#EFEFEF' }],
     tagline: solar ? 'Bomba de calor AQS · Versão solar' : 'Bomba de calor AQS · Monobloco',
