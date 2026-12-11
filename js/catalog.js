@@ -1281,32 +1281,43 @@ const SOLAR_PRODUCTS = [
   kairosGR2(300),
 ];
 
-/* Ariston Kairos GR2 — fotos das páginas Leroy Merlin escolhidas pelo Fabio.
-   Classe energética e restantes dados técnicos por confirmar com a ficha técnica
-   (a Leroy Merlin tem dados contraditórios), por isso ainda sem selo de eficiência. */
+/* Ariston Kairos Thermo GR-2 — fotos das páginas Leroy Merlin escolhidas pelo Fabio.
+   Dados: página oficial Ariston (ariston.com/en-sa, Kairos Thermo GR-2: modelos 200-1 e 300-2;
+   o 150 L não aparece lá). Classe energética por confirmar → ainda sem selo de eficiência
+   (a Leroy Merlin tem dados contraditórios: A+ nas versões TI, C nas TP de 200/300 L).
+   Nota: é chamada dentro de SOLAR_PRODUCTS (antes desta linha), por isso não pode usar
+   constantes de fora declaradas aqui em baixo — tudo fica dentro da função. */
 function kairosGR2(cap) {
+  const KAIROS_AREA = { 200: '2,04 m²', 300: '4,08 m²' };   /* área bruta total dos coletores (oficial) */
   const dois = cap >= 300;
   const imgs = dois
     ? ['assets/products/ariston-solar-2-paineis.jpg']
     : ['assets/products/ariston-solar-1-painel.jpg', 'assets/products/ariston-solar-1-painel-2.jpg'];
+  const specs = [
+    { label: 'Volume', val: cap + ' L' },
+    { label: 'Coletores', val: dois ? '2 painéis planos' : '1 painel plano' },
+  ];
+  if (KAIROS_AREA[cap]) specs.push({ label: 'Área captação', val: KAIROS_AREA[cap] });
+  specs.push(
+    { label: 'Instalação', val: 'Telhado plano ou inclinado' },
+    { label: 'Circulação', val: 'Natural (termossifão)' },
+  );
   return {
     id: 'ariston-kairos-gr2-' + cap,
-    brand: 'ariston', series: 'Kairos GR2', model: 'Kairos GR2 ' + cap,
+    brand: 'ariston', series: 'Kairos Thermo GR-2', model: 'Kairos Thermo GR-2 ' + cap,
     capacity: cap,
     image: imgs[0], images: imgs,
     tagline: 'Coletor plano · Termossifão',
     features: [
       'Circulação natural (termossifão): funciona sem bomba nem controlador',
       dois ? '2 coletores planos' : '1 coletor plano',
+      'Sistema indireto: o circuito solar é fechado e separado da água da casa',
+      'Absorvedor com tratamento seletivo: 95% de absorção',
+      'Certificação Solar Keymark do sistema completo',
       'Depósito horizontal montado por cima do coletor',
       'Versões para telhado plano (TP) e telhado inclinado (TI)',
     ],
-    specs: [
-      { label: 'Volume', val: cap + ' L' },
-      { label: 'Coletores', val: dois ? '2 painéis planos' : '1 painel plano' },
-      { label: 'Instalação', val: 'Telhado plano ou inclinado' },
-      { label: 'Circulação', val: 'Natural (termossifão)' },
-    ],
+    specs,
   };
 }
 
