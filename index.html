@@ -156,12 +156,12 @@
         <div class="hero__stats">
           <!-- EDITAR estes valores conforme a realidade da empresa -->
           <div class="stat">
-            <span class="stat__num">800<span class="stat__plus">+</span></span>
+            <span class="stat__num">876<span class="stat__plus">+</span></span>
             <span class="stat__label">Clientes</span>
           </div>
           <div class="stat__divider"></div>
           <div class="stat">
-            <span class="stat__num">24<span class="stat__plus">+</span></span>
+            <span class="stat__num">25<span class="stat__plus">+</span></span>
             <span class="stat__label">Anos de Experiência</span>
           </div>
           <div class="stat__divider"></div>
@@ -549,7 +549,7 @@
         <div class="about__content">
           <span class="section__tag">Sobre Nós</span>
           <h2 class="about__title">Onde o Conforto<br><span class="text-accent">Ganha Vida</span></h2>
-          <p class="about__text">Na Ártico Climatização, não vendemos apenas soluções térmicas — entregamos experiências de conforto absoluto. Somos uma empresa recente, mas com uma alma profundamente experiente: a nossa equipa acumula mais de <strong>24 anos de prática</strong> no setor da climatização, com técnicos altamente qualificados e certificados.</p>
+          <p class="about__text">Na Ártico Climatização, não vendemos apenas soluções térmicas — entregamos experiências de conforto absoluto. Somos uma empresa recente, mas com uma alma profundamente experiente: a nossa equipa acumula mais de <strong>25 anos de prática</strong> no setor da climatização, com técnicos altamente qualificados e certificados.</p>
           <p class="about__text">Começámos com o propósito de fazer melhor — mais próximos, mais honestos e mais eficientes. Cada projeto é tratado com rigor, dedicação e um compromisso inabalável com a excelência.</p>
           <div class="about__cert">
             <div class="about__cert-badge">
@@ -913,10 +913,11 @@
       document.getElementById('recruit-thanks').style.display = 'none';
       document.getElementById('recruit-apply').style.display = 'block';
 
-      var subject = isSpont ? 'Candidatura Espontânea' : 'Candidatura — ' + position;
+      var posT = t(position);
+      var subject = isSpont ? t('Candidatura Espontânea') : t('Candidatura') + ' — ' + posT;
       var bodyLines = isSpont
-        ? ['Olá,', '', 'Envio a minha candidatura espontânea à Artico Climatização.', '', 'Nome: ', 'Contacto telefónico: ', 'Área de interesse: ', '', 'Em anexo envio o meu CV atualizado.', '', 'Com os melhores cumprimentos']
-        : ['Olá,', '', 'Venho por este meio candidatar-me à vaga de ' + position + '.', '', 'Nome: ', 'Contacto telefónico: ', '', 'Em anexo envio o meu CV atualizado.', '', 'Com os melhores cumprimentos'];
+        ? [t('Olá,'), '', t('Envio a minha candidatura espontânea à Artico Climatização.'), '', t('Nome:') + ' ', t('Contacto telefónico:') + ' ', t('Área de interesse:') + ' ', '', t('Em anexo envio o meu CV atualizado.'), '', t('Com os melhores cumprimentos')]
+        : [t('Olá,'), '', t('Venho por este meio candidatar-me à vaga de') + ' ' + posT + '.', '', t('Nome:') + ' ', t('Contacto telefónico:') + ' ', '', t('Em anexo envio o meu CV atualizado.'), '', t('Com os melhores cumprimentos')];
       var mailto = 'mailto:artico.clim@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyLines.join('\n'));
 
       document.getElementById('recruit-apply-content').innerHTML =
@@ -996,9 +997,9 @@
           return;
         }
 
-        const subject = encodeURIComponent('Pedido de Assistência Técnica — ARTICOCLIMA');
+        const subject = encodeURIComponent(t('Pedido de Assistência Técnica — ARTICOCLIMA'));
         const body    = encodeURIComponent(
-          `Nome: ${name}\nContacto: ${contact}\nMarca: ${brand || 'Não indicada'}\nTipo: ${type}\n\nDescrição:\n${desc}`
+          `${t('Nome:')} ${name}\n${t('Contacto:')} ${contact}\n${t('Marca:')} ${brand || t('Não indicada')}\n${t('Tipo:')} ${type}\n\n${t('Descrição:')}\n${desc}`
         );
         window.location.href = `mailto:artico.clim@gmail.com?subject=${subject}&body=${body}`;
 

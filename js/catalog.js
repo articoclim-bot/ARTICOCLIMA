@@ -7,6 +7,9 @@
    e atualize o campo "image" de cada produto.
    ============================================= */
 
+/* tradução de textos gerados aqui (mensagens WhatsApp) — t() vem do js/i18n.js */
+const tr = s => (typeof t === 'function' ? t(s) : s);
+
 /* imagens partilhadas por série (3 fotos reais por modelo) */
 const IMG = {
   sensira:         ['assets/products/daikin-sensira-1.jpg','assets/products/daikin-sensira-2.jpg','assets/products/daikin-sensira-3.jpg'],
@@ -636,9 +639,9 @@ function modalHTML(p) {
   const techTags = p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('');
 
   const waMsg = encodeURIComponent(
-    `Olá ARTICOCLIMA! 👋\n` +
-    `Tenho interesse no modelo ${BRAND_LABEL[p.brand]} ${p.series} ${p.model} (${formatBtu(p.btu)}).\n` +
-    `Podiam dar-me mais informações e disponibilidade?`
+    `${tr('Olá ARTICOCLIMA! 👋')}\n` +
+    `${tr('Tenho interesse no modelo')} ${BRAND_LABEL[p.brand]} ${p.series} ${p.model} (${formatBtu(p.btu)}).\n` +
+    tr('Podiam dar-me mais informações e disponibilidade?')
   );
 
   return `
@@ -1522,9 +1525,9 @@ function solarModalHTML(p) {
     </div>`).join('');
 
   const waMsg = encodeURIComponent(
-    `Olá ARTICOCLIMA! 👋\n` +
-    `Tenho interesse no ${BRAND_LABEL[p.brand]} ${p.series} — ${p.model} (${p.capacity}L).\n` +
-    `Podiam dar-me mais informações e disponibilidade?`
+    `${tr('Olá ARTICOCLIMA! 👋')}\n` +
+    `${tr('Tenho interesse no')} ${BRAND_LABEL[p.brand]} ${p.series} — ${p.model} (${p.capacity}L).\n` +
+    tr('Podiam dar-me mais informações e disponibilidade?')
   );
 
   const gallery = (p.images && p.images.length) ? p.images : [p.image];

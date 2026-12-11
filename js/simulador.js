@@ -2242,7 +2242,7 @@ function validateQuoteForm() {
   }
   if (errEl) errEl.textContent = '';
   return {
-    name: name || 'Não indicado', contact: contact || 'Não indicado', zona: zona || 'Não indicada', goal: state.quoteGoal,
+    name: name || t('Não indicado'), contact: contact || t('Não indicado'), zona: zona || t('Não indicada'), goal: state.quoteGoal,
     wifi: wifiRequired ? state.wifiChoice : null,
   };
 }
@@ -2251,9 +2251,9 @@ function buildQuoteText(data) {
   const brand = capFirst(state.brand);
   const config = calcSystemConfig(state.brand, state.rooms);
   let lines = [];
-  lines.push(`🌡️ *Simulação ARTICOCLIMA — ${brand}*`);
+  lines.push(`🌡️ *${t('Simulação ARTICOCLIMA')} — ${brand}*`);
   lines.push('');
-  lines.push(`*Divisões configuradas:*`);
+  lines.push(`*${t('Divisões configuradas:')}*`);
 
   const validRooms = state.rooms.filter(r => parseFloat(r.areaM2) > 0);
   validRooms.forEach(room => {
@@ -2265,18 +2265,18 @@ function buildQuoteText(data) {
       // evitando mostrar FTXM quando o sistema é Sensira (CTXF)
       const configUnit = config && config.multiRooms && config.multiRooms.find(iu => iu.room.id === room.id);
       const unit = configUnit ? configUnit.unit : getMultiIndoorUnit(state.brand, tier);
-      modelDesc = unit ? `Multisplit — ${unit.model}` : 'Multisplit padrão';
+      modelDesc = unit ? `Multisplit — ${unit.model}` : t('Multisplit padrão');
     } else {
       const seriesKey = room.series || getCheapestMonoSeries(state.brand, tier);
       const catalog = getBrandCatalog(state.brand);
       const series = seriesKey && catalog[seriesKey];
-      modelDesc = series ? `Individual — ${series.label}${room.color !== 'white' ? ' (' + room.color + ')' : ''}` : 'Monosplit';
+      modelDesc = series ? `${t('Individual')} — ${series.label}${room.color && room.color !== 'white' ? ' (' + t(COLOR_LABELS[room.color] || room.color) + ')' : ''}` : 'Monosplit';
     }
     lines.push(`• ${room.name}: ${room.areaM2}m² · ${btuLabel(tier)} · ${modelDesc}`);
   });
 
   if (config && config.outdoor) {
-    lines.push(`• Exterior partilhado: ${config.outdoor.model}`);
+    lines.push(`• ${t('Exterior partilhado:')} ${config.outdoor.model}`);
   }
 
   lines.push('');
@@ -2285,11 +2285,11 @@ function buildQuoteText(data) {
     lines.push(`📶 ${t('Módulo WiFi (acessório): ')}${data.wifi === 'sim' ? t('Sim') : t('Não')}`);
   }
   lines.push('');
-  lines.push('_(Orçamento detalhado enviado em breve)_');
+  lines.push(`_(${t('Orçamento detalhado enviado em breve')})_`);
   lines.push('');
-  lines.push(`👤 Nome: ${data.name}`);
-  lines.push(`📞 Contacto: ${data.contact}`);
-  lines.push(`📍 Zona: ${data.zona}`);
+  lines.push(`👤 ${t('Nome:')} ${data.name}`);
+  lines.push(`📞 ${t('Contacto:')} ${data.contact}`);
+  lines.push(`📍 ${t('Zona:')} ${data.zona}`);
 
   return lines.join('\n');
 }
@@ -2307,7 +2307,7 @@ function sendQuoteEmail() {
   const data = validateQuoteForm();
   if (!data) return;
   const msg = buildQuoteText(data);
-  const subject = encodeURIComponent('Pedido de Orçamento — Simulação ARTICOCLIMA');
+  const subject = encodeURIComponent(t('Pedido de Orçamento — Simulação ARTICOCLIMA'));
   const body = encodeURIComponent(msg);
   window.location.href = `mailto:artico.clim@gmail.com?subject=${subject}&body=${body}`;
   closeQuoteModal();
@@ -2367,7 +2367,7 @@ function generatePDF() {
   doc.setTextColor(100, 100, 100);
   doc.text('+351 964 501 776  |  +351 963 712 752  |  artico.clim@gmail.com', margin, y);
   y += 5;
-  doc.text('Simulação gerada em ' + new Date().toLocaleDateString('pt-PT'), margin, y);
+  doc.text(t('Simulação gerada em') + ' ' + new Date().toLocaleDateString('pt-PT'), margin, y);
   y += 8;
   addLine();
 
@@ -2375,7 +2375,7 @@ function generatePDF() {
   doc.setFontSize(15);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(28, 28, 30);
-  doc.text(`Configuração ${capFirst(state.brand)}`, margin, y);
+  doc.text(`${t('Configuração')} ${capFirst(state.brand)}`, margin, y);
   y += 10;
 
   const config = calcSystemConfig(state.brand, state.rooms);
@@ -2404,7 +2404,7 @@ function generatePDF() {
     doc.setFontSize(9);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(80, 80, 80);
-    doc.text(`${entry.desc}  ·  ${btuLabel(entry.btu)}  ·  ${entry.badge}`, margin + 4, y);
+    doc.text(`${entry.desc}  ·  ${btuLabel(entry.btu)}  ·  ${t(entry.badge)}`, margin + 4, y);
     y += 9;
   });
 
@@ -2414,12 +2414,12 @@ function generatePDF() {
     doc.setFontSize(11);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(28, 28, 30);
-    doc.text('Unidade exterior (partilhada)', margin, y);
+    doc.text(t('Unidade exterior (partilhada)'), margin, y);
     y += 6;
     doc.setFontSize(9);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(80, 80, 80);
-    doc.text(`${ou.model}  ·  ${ou.zones} zonas  ·  ${ou.kw} kW`, margin + 4, y);
+    doc.text(`${ou.model}  ·  ${ou.zones} ${t('zonas')}  ·  ${ou.kw} kW`, margin + 4, y);
     y += 8;
   }
 
@@ -2428,19 +2428,19 @@ function generatePDF() {
   doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(28, 28, 30);
-  doc.text('Configuração recomendada para orçamento', margin, y);
+  doc.text(t('Configuração recomendada para orçamento'), margin, y);
   y += 7;
   doc.setFontSize(8);
   doc.setFont('helvetica', 'italic');
   doc.setTextColor(130, 130, 130);
-  doc.text('Orçamento final após visita técnica · Exclui instalação, suportes e materiais', margin, y);
+  doc.text(t('Orçamento final após visita técnica · Exclui instalação, suportes e materiais'), margin, y);
   y += 12;
 
   checkPage(16);
   doc.setFontSize(10);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(28, 28, 30);
-  doc.text('Para formalizar este orçamento, contacte-nos:', margin, y);
+  doc.text(t('Para formalizar este orçamento, contacte-nos:'), margin, y);
   y += 6;
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(249, 115, 22);
@@ -2476,6 +2476,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Re-renderizar conteúdo dinâmico quando a língua muda
 document.addEventListener('langchange', () => {
+  // Nomes automáticos das divisões ("Divisão 1") acompanham a língua; nomes escritos pelo cliente ficam como estão
+  const DEFAULT_ROOM_NAME = /^(Divisão|Room|Pièce|Habitación|Raum) \d+$/;
+  state.rooms.forEach(r => { if (DEFAULT_ROOM_NAME.test(r.name)) r.name = `${t('Divisão')} ${r.id}`; });
   renderRooms();
   renderResults();
   updateLiveTotal();
