@@ -1,6 +1,6 @@
 /* ===================================================================
    ARTICOCLIMA — Simulador de Instalação v2.0
-   Accordion por divisão · Marca global · Total em tempo real
+   Accordion por divisão · Marca global · Sem preços
    =================================================================== */
 'use strict';
 
@@ -17,14 +17,19 @@ const BTU_TO_KW = {
 // ============================================================
 // 2. DADOS DOS PRODUTOS
 // ============================================================
+// IMPORTANTE: o site NÃO tem preços (regra do Fabio: preço só com consulta).
+// Os campos `custos`, `custosCor` e `custo` são índices de custo RELATIVO, números
+// sem unidade (não são euros). Servem só para o simulador escolher e ordenar a
+// opção mais económica e marcar "★ Mais económico" / "Melhor Preço".
+// Nunca pôr aqui preços reais. Para acrescentar modelos, pedir os índices ao Fabio.
 
-// --- DAIKIN — Monosplit (conjunto interior + exterior, c/ IVA) ---
+// --- DAIKIN — Monosplit (conjunto interior + exterior) ---
 const DAIKIN_MONO = {
   Sensira: {
     label: 'Sensira', tier: 'entrada', badge: '💰 Melhor Preço',
     energyCool: 'A++', energyHeat: 'A+', noise: '22 dB(A)', wifiStatus: 'builtin',
     desc: 'Gama de entrada — conforto essencial, WiFi integrado, Inverter R-32',
-    prices:  { 7000:972,  9000:1033, 12000:1169, 15000:1396, 18000:1863, 24000:2319, 28000:2774 },
+    custos:  { 7000:13316,  9000:14152, 12000:16015, 15000:19125, 18000:25523, 24000:31770, 28000:38004 },
     models:  { 7000:'FTXF20F', 9000:'FTXF25F', 12000:'FTXF35F', 15000:'FTXF42F', 18000:'FTXF50F', 24000:'FTXF60F', 28000:'FTXF71F' },
     features: ['Inverter', 'R-32', 'WiFi integrado', 'Filtro básico', 'Auto-restart'],
     // REGRA 3: FTXF é EXCLUSIVAMENTE monosplit (c/ exterior RXF). Nunca multisplit.
@@ -36,7 +41,7 @@ const DAIKIN_MONO = {
     label: 'Comfora', tier: 'intermedio', badge: '⚡ Alta Eficiência',
     energyCool: 'A++', energyHeat: 'A++', noise: '19 dB(A)', wifiStatus: 'builtin',
     desc: 'Gama intermédia — A++ com WiFi integrado e filtro PM2.5',
-    prices:  { 7000:1248, 9000:1341, 12000:1513, 18000:2392, 24000:2983, 28000:3450 },
+    custos:  { 7000:17098, 9000:18372, 12000:20728, 18000:32770, 24000:40867, 28000:47265 },
     models:  { 7000:'FTXP20N9', 9000:'FTXP25N9', 12000:'FTXP35N9', 18000:'FTXP50N9', 24000:'FTXP60N', 28000:'FTXP71N' },
     features: ['Inverter', 'R-32', 'Modo I-Feel', 'Filtro PM2.5', 'WiFi integrado'],
     // REGRA 1+2: FTXP20/25/35 (≤12k) compatíveis multisplit MXM. FTXP50/60/71 (≥18k) monosplit c/ RXP.
@@ -48,7 +53,7 @@ const DAIKIN_MONO = {
     label: 'Perfera', tier: 'premium', badge: '🏆 Topo de Gama',
     energyCool: 'A+++', energyHeat: 'A++', noise: '19 dB(A)', wifiStatus: 'builtin',
     desc: 'Gama premium — WiFi integrado, purificador de ar e controlo por app',
-    prices:  { 7000:1482, 9000:1568, 12000:1802, 15000:2300, 18000:2952, 24000:3346, 28000:4121 },
+    custos:  { 7000:20303, 9000:21482, 12000:24687, 15000:31510, 18000:40442, 24000:45840, 28000:56458 },
     models:  { 7000:'FTXM20A', 9000:'FTXM25A', 12000:'FTXM35A', 15000:'FTXM42A', 18000:'FTXM50A', 24000:'FTXM60A', 28000:'FTXM71A' },
     features: ['Inverter', 'R-32', 'WiFi integrado', 'Purificador de ar', 'App Daikin Online'],
     // REGRA 1: FTXM compatível multisplit MXM em todos os BTUs disponíveis
@@ -59,20 +64,20 @@ const DAIKIN_MONO = {
     label: 'Stylish', tier: 'design', badge: '🎨 Design Premium',
     energyCool: 'A+++', energyHeat: 'A++', noise: '19 dB(A)', wifiStatus: 'builtin',
     desc: 'Design premiado — Branco, Prateado e Preto (máx. 18k BTU)',
-    prices:  { 7000:1759, 9000:1888, 12000:2189, 15000:2768, 18000:3290 },
+    custos:  { 7000:24098, 9000:25866, 12000:29989, 15000:37922, 18000:45073 },
     models:  { 7000:'FTXA20CW', 9000:'FTXA25CW', 12000:'FTXA35CW', 15000:'FTXA42CW', 18000:'FTXA50CW' },
     // REGRA 1: FTXA compatível multisplit MXM até 18k BTU
     // 5 novas cores (catálogo Daikin): dc=Tecido Azul, dg=Tecido Cinzento, dl=Pele Castanha, dp=Madeira Clara, dy=Madeira Escura
     colorKeys: ['white','silver','black','dc','dg','dl','dp','dy'],
-    colorPrices: {
-      white: { 7000:1759, 9000:1888, 12000:2189, 15000:2768, 18000:3290 },
-      silver:{ 7000:1827, 9000:1968, 12000:2282, 15000:2872, 18000:3407 },
-      black: { 7000:1827, 9000:1968, 12000:2282, 15000:2872, 18000:3407 },
-      dc:    { 7000:2103, 9000:2202, 12000:2515, 15000:3100, 18000:3622 },
-      dg:    { 7000:2103, 9000:2202, 12000:2515, 15000:3100, 18000:3622 },
-      dl:    { 7000:2103, 9000:2202, 12000:2515, 15000:3100, 18000:3622 },
-      dp:    { 7000:2103, 9000:2202, 12000:2515, 15000:3100, 18000:3622 },
-      dy:    { 7000:2103, 9000:2202, 12000:2515, 15000:3100, 18000:3622 },
+    custosCor: {
+      white: { 7000:24098, 9000:25866, 12000:29989, 15000:37922, 18000:45073 },
+      silver:{ 7000:25030, 9000:26962, 12000:31263, 15000:39346, 18000:46676 },
+      black: { 7000:25030, 9000:26962, 12000:31263, 15000:39346, 18000:46676 },
+      dc:    { 7000:28811, 9000:30167, 12000:34456, 15000:42470, 18000:49621 },
+      dg:    { 7000:28811, 9000:30167, 12000:34456, 15000:42470, 18000:49621 },
+      dl:    { 7000:28811, 9000:30167, 12000:34456, 15000:42470, 18000:49621 },
+      dp:    { 7000:28811, 9000:30167, 12000:34456, 15000:42470, 18000:49621 },
+      dy:    { 7000:28811, 9000:30167, 12000:34456, 15000:42470, 18000:49621 },
     },
     features: ['Inverter', 'R-32', 'WiFi integrado', 'Design icónico', '8 cores disponíveis'],
     maxBTU: 18000,
@@ -92,13 +97,13 @@ const DAIKIN_MONO = {
     label: 'Emura', tier: 'design', badge: '✨ Ícone de Design',
     energyCool: 'A+++', energyHeat: 'A++', noise: '19 dB(A)', wifiStatus: 'builtin',
     desc: 'Design icónico europeu — purificador de ar e app (máx. 18k BTU)',
-    prices:  { 7000:1962, 9000:2048, 12000:2343, 15000:3007, 18000:3487 },
+    custos:  { 7000:26879, 9000:28058, 12000:32099, 15000:41196, 18000:47772 },
     models:  { 7000:'FTXJ20AW', 9000:'FTXJ25AW', 12000:'FTXJ35AW', 15000:'FTXJ42AW', 18000:'FTXJ50AW' },
     // REGRA 1: FTXJ compatível multisplit MXM em todos os BTUs disponíveis
-    colorPrices: {
-      white:  { 7000:1962, 9000:2048, 12000:2343, 15000:3007, 18000:3487 },
-      silver: { 7000:2128, 9000:2226, 12000:2540, 15000:3124, 18000:3653 },
-      black:  { 7000:2128, 9000:2226, 12000:2540, 15000:3124, 18000:3653 },
+    custosCor: {
+      white:  { 7000:26879, 9000:28058, 12000:32099, 15000:41196, 18000:47772 },
+      silver: { 7000:29154, 9000:30496, 12000:34798, 15000:42799, 18000:50046 },
+      black:  { 7000:29154, 9000:30496, 12000:34798, 15000:42799, 18000:50046 },
     },
     features: ['Inverter', 'R-32', 'WiFi integrado', 'Purificador de ar', '3 cores disponíveis'],
     maxBTU: 18000,
@@ -111,78 +116,78 @@ const DAIKIN_MONO = {
   },
 };
 
-// --- DAIKIN — Multisplit Interior (FTXM-A, c/ IVA) ---
+// --- DAIKIN — Multisplit Interior (FTXM-A) ---
 const DAIKIN_MULTI_INDOOR = [
-  { btu:7000,  kw:2.0, model:'FTXM20A', pvp: Math.round(445 * 1.23) },
-  { btu:9000,  kw:2.5, model:'FTXM25A', pvp: Math.round(485 * 1.23) },
-  { btu:12000, kw:3.5, model:'FTXM35A', pvp: Math.round(625 * 1.23) },
-  { btu:15000, kw:4.2, model:'FTXM42A', pvp: Math.round(720 * 1.23) },
-  { btu:18000, kw:5.0, model:'FTXM50A', pvp: Math.round(775 * 1.23) },
-  { btu:24000, kw:7.0, model:'FTXM60A', pvp: Math.round(840 * 1.23) },
-  { btu:28000, kw:8.2, model:'FTXM71A', pvp: Math.round(1065 * 1.23) },
+  { btu:7000,  kw:2.0, model:'FTXM20A', custo: 7494 },
+  { btu:9000,  kw:2.5, model:'FTXM25A', custo: 8179 },
+  { btu:12000, kw:3.5, model:'FTXM35A', custo: 10535 },
+  { btu:15000, kw:4.2, model:'FTXM42A', custo: 12138 },
+  { btu:18000, kw:5.0, model:'FTXM50A', custo: 13056 },
+  { btu:24000, kw:7.0, model:'FTXM60A', custo: 14152 },
+  { btu:28000, kw:8.2, model:'FTXM71A', custo: 17947 },
 ];
 
-// --- DAIKIN — Multisplit Exterior (MXM-A9, c/ IVA) ---
+// --- DAIKIN — Multisplit Exterior (MXM-A9) ---
 const DAIKIN_MULTI_OUTDOOR = [
-  { model:'2MXM40A9', zones:2, kw:4.0, pvp:Math.round(1365*1.23), maxZoneKW:3.5 },
-  { model:'2MXM50A8', zones:2, kw:5.0, pvp:Math.round(1480*1.23), maxZoneKW:5.0 },
-  { model:'2MXM68A8', zones:2, kw:6.8, pvp:Math.round(1915*1.23), maxZoneKW:5.0 },
-  { model:'3MXM40A8', zones:3, kw:4.0, pvp:Math.round(1530*1.23), maxZoneKW:3.5 },
-  { model:'3MXM52A8', zones:3, kw:5.2, pvp:Math.round(1700*1.23), maxZoneKW:5.0 },
-  { model:'3MXM68A8', zones:3, kw:6.8, pvp:Math.round(2145*1.23), maxZoneKW:7.0 },
-  { model:'4MXM68A8', zones:4, kw:6.8, pvp:Math.round(2535*1.23), maxZoneKW:7.0 },
-  { model:'4MXM80A8', zones:4, kw:8.0, pvp:Math.round(3095*1.23), maxZoneKW:8.2 },
-  { model:'5MXM90A8', zones:5, kw:9.0, pvp:Math.round(3220*1.23), maxZoneKW:8.2 },
+  { model:'2MXM40A9', zones:2, kw:4.0, custo:23002, maxZoneKW:3.5 },
+  { model:'2MXM50A8', zones:2, kw:5.0, custo:24934, maxZoneKW:5.0 },
+  { model:'2MXM68A8', zones:2, kw:6.8, custo:32264, maxZoneKW:5.0 },
+  { model:'3MXM40A8', zones:3, kw:4.0, custo:25783, maxZoneKW:3.5 },
+  { model:'3MXM52A8', zones:3, kw:5.2, custo:28647, maxZoneKW:5.0 },
+  { model:'3MXM68A8', zones:3, kw:6.8, custo:36141, maxZoneKW:7.0 },
+  { model:'4MXM68A8', zones:4, kw:6.8, custo:42717, maxZoneKW:7.0 },
+  { model:'4MXM80A8', zones:4, kw:8.0, custo:52156, maxZoneKW:8.2 },
+  { model:'5MXM90A8', zones:5, kw:9.0, custo:54266, maxZoneKW:8.2 },
 ];
 
-// --- DAIKIN — Sensira Multisplit Interior (CTXF, c/ IVA) ---
+// --- DAIKIN — Sensira Multisplit Interior (CTXF) ---
 // Unidade de parede económica para exterior MXF · apenas 7k–12k BTU
 const DAIKIN_SENSIRA_MULTI_INDOOR = [
-  { btu: 7000,  kw: 2.0, model: 'CTXF20', pvp: Math.round(245 * 1.23) },
-  { btu: 9000,  kw: 2.5, model: 'CTXF25', pvp: Math.round(270 * 1.23) },
-  { btu: 12000, kw: 3.5, model: 'CTXF35', pvp: Math.round(315 * 1.23) },
+  { btu: 7000,  kw: 2.0, model: 'CTXF20', custo: 4124 },
+  { btu: 9000,  kw: 2.5, model: 'CTXF25', custo: 4548 },
+  { btu: 12000, kw: 3.5, model: 'CTXF35', custo: 5302 },
 ];
 
-// --- DAIKIN — Confora Multisplit Interior (FTXP, c/ IVA) — apenas ≤12k BTU ---
+// --- DAIKIN — Confora Multisplit Interior (FTXP) — apenas ≤12k BTU ---
 const DAIKIN_CONFORA_MULTI_INDOOR = [
-  { btu: 7000,  kw: 2.0, model: 'FTXP20N9', pvp: Math.round(315 * 1.23) },
-  { btu: 9000,  kw: 2.5, model: 'FTXP25N9', pvp: Math.round(355 * 1.23) },
-  { btu: 12000, kw: 3.5, model: 'FTXP35N9', pvp: Math.round(430 * 1.23) },
+  { btu: 7000,  kw: 2.0, model: 'FTXP20N9', custo: 5302 },
+  { btu: 9000,  kw: 2.5, model: 'FTXP25N9', custo: 5987 },
+  { btu: 12000, kw: 3.5, model: 'FTXP35N9', custo: 7247 },
 ];
 
-// --- DAIKIN — Stylish Multisplit Interior (FTXA, c/ IVA) --- até 18k BTU ---
+// --- DAIKIN — Stylish Multisplit Interior (FTXA) --- até 18k BTU ---
 const DAIKIN_STYLISH_MULTI_INDOOR = [
-  { btu: 7000,  kw: 2.0, model: 'FTXA20CW', pvp: { white: Math.round(615*1.23), silver: Math.round(670*1.23), black: Math.round(670*1.23), dc: Math.round(895*1.23), dg: Math.round(895*1.23), dl: Math.round(895*1.23), dp: Math.round(895*1.23), dy: Math.round(895*1.23) } },
-  { btu: 9000,  kw: 2.5, model: 'FTXA25CW', pvp: { white: Math.round(670*1.23), silver: Math.round(735*1.23), black: Math.round(735*1.23), dc: Math.round(925*1.23), dg: Math.round(925*1.23), dl: Math.round(925*1.23), dp: Math.round(925*1.23), dy: Math.round(925*1.23) } },
-  { btu: 12000, kw: 3.5, model: 'FTXA35CW', pvp: { white: Math.round(730*1.23), silver: Math.round(805*1.23), black: Math.round(805*1.23), dc: Math.round(995*1.23), dg: Math.round(995*1.23), dl: Math.round(995*1.23), dp: Math.round(995*1.23), dy: Math.round(995*1.23) } },
-  { btu: 15000, kw: 4.2, model: 'FTXA42CW', pvp: { white: Math.round(830*1.23), silver: Math.round(915*1.23), black: Math.round(915*1.23), dc: Math.round(1100*1.23), dg: Math.round(1100*1.23), dl: Math.round(1100*1.23), dp: Math.round(1100*1.23), dy: Math.round(1100*1.23) } },
-  { btu: 18000, kw: 5.0, model: 'FTXA50CW', pvp: { white: Math.round(885*1.23), silver: Math.round(980*1.23), black: Math.round(980*1.23), dc: Math.round(1155*1.23), dg: Math.round(1155*1.23), dl: Math.round(1155*1.23), dp: Math.round(1155*1.23), dy: Math.round(1155*1.23) } },
+  { btu: 7000,  kw: 2.0, model: 'FTXA20CW', custo: { white: 10357, silver: 11289, black: 11289, dc: 15084, dg: 15084, dl: 15084, dp: 15084, dy: 15084 } },
+  { btu: 9000,  kw: 2.5, model: 'FTXA25CW', custo: { white: 11289, silver: 12385, black: 12385, dc: 15591, dg: 15591, dl: 15591, dp: 15591, dy: 15591 } },
+  { btu: 12000, kw: 3.5, model: 'FTXA35CW', custo: { white: 12303, silver: 13563, black: 13563, dc: 16769, dg: 16769, dl: 16769, dp: 16769, dy: 16769 } },
+  { btu: 15000, kw: 4.2, model: 'FTXA42CW', custo: { white: 13988, silver: 15413, black: 15413, dc: 18536, dg: 18536, dl: 18536, dp: 18536, dy: 18536 } },
+  { btu: 18000, kw: 5.0, model: 'FTXA50CW', custo: { white: 14919, silver: 16509, black: 16509, dc: 19468, dg: 19468, dl: 19468, dp: 19468, dy: 19468 } },
 ];
 
-// --- DAIKIN — Emura Multisplit Interior (FTXJ, c/ IVA) --- até 18k BTU ---
+// --- DAIKIN — Emura Multisplit Interior (FTXJ) --- até 18k BTU ---
 const DAIKIN_EMURA_MULTI_INDOOR = [
-  { btu: 7000,  kw: 2.0, model: 'FTXJ20AW9', pvp: { white: Math.round(685*1.23), silver: Math.round(820*1.23), black: Math.round(820*1.23) } },
-  { btu: 9000,  kw: 2.5, model: 'FTXJ25AW9', pvp: { white: Math.round(715*1.23), silver: Math.round(860*1.23), black: Math.round(860*1.23) } },
-  { btu: 12000, kw: 3.5, model: 'FTXJ35AW9', pvp: { white: Math.round(875*1.23), silver: Math.round(1035*1.23), black: Math.round(1035*1.23) } },
-  { btu: 15000, kw: 4.2, model: 'FTXJ42AW9', pvp: { white: Math.round(955*1.23), silver: Math.round(1050*1.23), black: Math.round(1050*1.23) } },
-  { btu: 18000, kw: 5.0, model: 'FTXJ50AW9', pvp: { white: Math.round(1075*1.23), silver: Math.round(1210*1.23), black: Math.round(1210*1.23) } },
+  { btu: 7000,  kw: 2.0, model: 'FTXJ20AW9', custo: { white: 11549, silver: 13823, black: 13823 } },
+  { btu: 9000,  kw: 2.5, model: 'FTXJ25AW9', custo: { white: 12042, silver: 14495, black: 14495 } },
+  { btu: 12000, kw: 3.5, model: 'FTXJ35AW9', custo: { white: 14741, silver: 17440, black: 17440 } },
+  { btu: 15000, kw: 4.2, model: 'FTXJ42AW9', custo: { white: 16098, silver: 17700, black: 17700 } },
+  { btu: 18000, kw: 5.0, model: 'FTXJ50AW9', custo: { white: 18111, silver: 20386, black: 20386 } },
 ];
 
-// --- DAIKIN — Exterior MXF (compatível com Sensira CTXF, c/ IVA) ---
+// --- DAIKIN — Exterior MXF (compatível com Sensira CTXF) ---
 const DAIKIN_MXF_OUTDOOR = [
-  { model: '2MXF40', zones: 2, kw: 4.0, pvp: Math.round(1145 * 1.23) },
-  { model: '2MXF50', zones: 2, kw: 5.0, pvp: Math.round(1235 * 1.23) },
-  { model: '3MXF52', zones: 3, kw: 5.2, pvp: Math.round(1420 * 1.23) },
-  { model: '3MXF68', zones: 3, kw: 6.8, pvp: Math.round(1795 * 1.23) },
+  { model: '2MXF40', zones: 2, kw: 4.0, custo: 19290 },
+  { model: '2MXF50', zones: 2, kw: 5.0, custo: 20810 },
+  { model: '3MXF52', zones: 3, kw: 5.2, custo: 23934 },
+  { model: '3MXF68', zones: 3, kw: 6.8, custo: 30250 },
 ];
 
-// --- BOSCH — Monosplit (conjuntos, c/ IVA) ---
+// --- BOSCH — Monosplit (conjuntos) ---
 const BOSCH_MONO = {
   '3200i': {
     label: 'Climate 3200i', tier: 'entrada', badge: '🆕 Novo Modelo',
     energyCool: 'A++', energyHeat: 'A+', noise: '26 dB(A)', wifiStatus: 'optional',
     desc: 'Novo design — iClean (só monosplit) · Super Ionizador · Golden Fin · WiFi vendido à parte',
-    prices: { 9000:916, 12000:996, 18000:1470, 24000:1784 },
+    custos: { 9000:12549, 12000:13645, 18000:20139, 24000:24441 },
     models: { 9000:'CL3200i-Set 26WE', 12000:'CL3200i-Set 35WE', 18000:'CL3200i-Set 53WE', 24000:'CL3200i-Set 70WE' },
     features: ['Inverter', 'R-32', 'Auto-limpeza iClean', 'Super Ionizador', 'Golden Fin anticorrosivo'],
     image: 'assets/products/bosch-3200i-1.jpg',
@@ -192,7 +197,7 @@ const BOSCH_MONO = {
     label: 'Climate 6000i', tier: 'premium', badge: '⚡ Alta Eficiência',
     energyCool: 'A+++', energyHeat: 'A++', noise: '24 dB(A)', wifiStatus: 'optional',
     desc: 'Gama premium — A+++ · Ionizador · Sensor de movimento · Golden Fin · Swing 3D · WiFi vendido à parte',
-    prices: { 9000:1107, 12000:1218, 18000:1790, 24000:2220 },
+    custos: { 9000:15166, 12000:16687, 18000:24523, 24000:30414 },
     models: { 9000:'CL6000i-Set 26WE', 12000:'CL6000i-Set 35WE', 18000:'CL6000i-Set 53WE', 24000:'CL6000i-Set 70WE' },
     features: ['Inverter', 'R-32', 'A+++', 'Ionizador', 'Sensor de movimento', 'Golden Fin anticorrosivo'],
     image: 'assets/products/bosch-6000i-1.webp',
@@ -202,7 +207,7 @@ const BOSCH_MONO = {
     label: 'Climate 7000i', tier: 'premium', badge: '🏆 Topo de Gama',
     energyCool: 'A+++', energyHeat: 'A+++', noise: '20 dB(A)', wifiStatus: 'optional',
     desc: 'Topo de gama — A+++ · Sensor presença · Ionizador · iF Design 2025 · WiFi vendido à parte',
-    prices: { 9000:1550, 12000:1667, 18000:2731 },
+    custos: { 9000:21235, 12000:22838, 18000:37415 },
     models: { 9000:'CL7000i-Set 26WE', 12000:'CL7000i-Set 35WE', 18000:'CL7000i-Set 53WE' },
     features: ['Inverter', 'R-32', 'A+++', 'Sensor de presença', 'Ionizador avançado'],
     image: 'assets/products/bosch-7000i-branco-1.webp',
@@ -210,40 +215,40 @@ const BOSCH_MONO = {
   },
 };
 
-// --- BOSCH — Multisplit Interior (Climate 3200i Mural, c/ IVA) ---
+// --- BOSCH — Multisplit Interior (Climate 3200i Mural) ---
 const BOSCH_MULTI_INDOOR = [
-  { btu: 9000,  kw: 2.6, model: 'CL3200i 26E', pvp: 271 },
-  { btu: 12000, kw: 3.5, model: 'CL3200i 35E', pvp: 308 },
-  { btu: 18000, kw: 5.3, model: 'CL3200i 53E', pvp: 381 },
-  { btu: 24000, kw: 7.0, model: 'CL3200i 70E', pvp: 517 },
+  { btu: 9000,  kw: 2.6, model: 'CL3200i 26E', custo: 3713 },
+  { btu: 12000, kw: 3.5, model: 'CL3200i 35E', custo: 4220 },
+  { btu: 18000, kw: 5.3, model: 'CL3200i 53E', custo: 5220 },
+  { btu: 24000, kw: 7.0, model: 'CL3200i 70E', custo: 7083 },
 ];
 
-// --- BOSCH — Multisplit Interior (Climate 6000i Mural, c/ IVA) ---
+// --- BOSCH — Multisplit Interior (Climate 6000i Mural) ---
 const BOSCH_6000I_MULTI_INDOOR = [
-  { btu: 9000,  kw: 2.6, model: 'CL6001i 26E', pvp: 314 },
-  { btu: 12000, kw: 3.5, model: 'CL6001i 35E', pvp: 363 },
-  { btu: 18000, kw: 5.3, model: 'CL6001i 53E', pvp: 455 },
-  { btu: 24000, kw: 7.0, model: 'CL6001i 70E', pvp: 615 },
+  { btu: 9000,  kw: 2.6, model: 'CL6001i 26E', custo: 4302 },
+  { btu: 12000, kw: 3.5, model: 'CL6001i 35E', custo: 4973 },
+  { btu: 18000, kw: 5.3, model: 'CL6001i 53E', custo: 6234 },
+  { btu: 24000, kw: 7.0, model: 'CL6001i 70E', custo: 8426 },
 ];
 
-// --- BOSCH — Multisplit Exterior (Climate 5000 M, c/ IVA) ---
+// --- BOSCH — Multisplit Exterior (Climate 5000 M) ---
 const BOSCH_MULTI_OUTDOOR = [
-  { model: 'Climate 5000 M 41/2',  zones: 2, kw: 4.1,  pvp: 1156 },
-  { model: 'Climate 5000 M 53/2',  zones: 2, kw: 5.3,  pvp: 1310 },
-  { model: 'Climate 5000 M 62/3',  zones: 3, kw: 6.2,  pvp: 1673 },
-  { model: 'Climate 5000 M 79/3',  zones: 3, kw: 7.9,  pvp: 1943 },
-  { model: 'Climate 5000 M 82/4',  zones: 4, kw: 8.2,  pvp: 2116 },
-  { model: 'Climate 5000 M 105/4', zones: 4, kw: 10.6, pvp: 2595 },
-  { model: 'Climate 5000 M 125/5', zones: 5, kw: 12.3, pvp: 2884 },
+  { model: 'Climate 5000 M 41/2',  zones: 2, kw: 4.1,  custo: 15837 },
+  { model: 'Climate 5000 M 53/2',  zones: 2, kw: 5.3,  custo: 17947 },
+  { model: 'Climate 5000 M 62/3',  zones: 3, kw: 6.2,  custo: 22920 },
+  { model: 'Climate 5000 M 79/3',  zones: 3, kw: 7.9,  custo: 26619 },
+  { model: 'Climate 5000 M 82/4',  zones: 4, kw: 8.2,  custo: 28989 },
+  { model: 'Climate 5000 M 105/4', zones: 4, kw: 10.6, custo: 35552 },
+  { model: 'Climate 5000 M 125/5', zones: 5, kw: 12.3, custo: 39511 },
 ];
 
-// --- DAITSU — Monosplit (conjuntos, c/ IVA) ---
+// --- DAITSU — Monosplit (conjuntos) ---
 const DAITSU_MONO = {
   'ARTIC': {
     label: 'ARTIC', tier: 'premium', badge: '🏆 Alta Eficiência',
     energyCool: 'A+++', energyHeat: 'A++', noise: '25 dB(A)', wifiStatus: 'builtin',
     desc: 'A+++ arref. · WiFi incluído · I Feel · IA+ · Controlo por Voz · 5 filtros · Gentle Air',
-    prices: { 9000:700, 12000:760, 18000:1090, 24000:1290 },
+    custos: { 9000:9590, 12000:10412, 18000:14933, 24000:17673 },
     models: { 9000:'DS-9KZ', 12000:'DS-12KZ', 18000:'DS-18KZ', 24000:'DS-24KZ' },
     features: ['Inverter', 'R-32', 'WiFi incluído', 'A+++', 'I Feel', 'IA+', '5 filtros', 'Gentle Air'],
     maxBTU: 24000,
@@ -252,30 +257,30 @@ const DAITSU_MONO = {
   },
 };
 
-// --- DAITSU — Multisplit Interior (ARTIC, c/ IVA) ---
+// --- DAITSU — Multisplit Interior (ARTIC) ---
 const DAITSU_MULTI_INDOOR = [
-  { btu: 9000,  kw: 2.64, model: 'DS-9KZ',  pvp: 260 },
-  { btu: 12000, kw: 3.52, model: 'DS-12KZ', pvp: 265 },
-  { btu: 18000, kw: 5.14, model: 'DS-18KZ', pvp: 430 },
+  { btu: 9000,  kw: 2.64, model: 'DS-9KZ',  custo: 3562 },
+  { btu: 12000, kw: 3.52, model: 'DS-12KZ', custo: 3631 },
+  { btu: 18000, kw: 5.14, model: 'DS-18KZ', custo: 5891 },
 ];
 
-// --- DAITSU — Multisplit Exterior (FREE-MAX, c/ IVA) ---
+// --- DAITSU — Multisplit Exterior (FREE-MAX) ---
 const DAITSU_MULTI_OUTDOOR = [
-  { model: 'DOSM-14KDT',   zones: 2, kw: 4.1,  pvp: 930  },
-  { model: 'DOSM-18KDT-3', zones: 2, kw: 5.1,  pvp: 1145 },
-  { model: 'DOSM-21KDT',   zones: 3, kw: 6.2,  pvp: 1320 },
-  { model: 'DOSM-27KDT-3', zones: 3, kw: 7.9,  pvp: 1475 },
-  { model: 'DOSM-32KDT',   zones: 4, kw: 9.4,  pvp: 2230 },
-  { model: 'DOSM-42KDT',   zones: 5, kw: 12.2, pvp: 2490 },
+  { model: 'DOSM-14KDT',   zones: 2, kw: 4.1,  custo: 12741  },
+  { model: 'DOSM-18KDT-3', zones: 2, kw: 5.1,  custo: 15687 },
+  { model: 'DOSM-21KDT',   zones: 3, kw: 6.2,  custo: 18084 },
+  { model: 'DOSM-27KDT-3', zones: 3, kw: 7.9,  custo: 20208 },
+  { model: 'DOSM-32KDT',   zones: 4, kw: 9.4,  custo: 30551 },
+  { model: 'DOSM-42KDT',   zones: 5, kw: 12.2, custo: 34113 },
 ];
 
-// --- SAMSUNG — Monosplit (conjuntos, c/ IVA) ---
+// --- SAMSUNG — Monosplit (conjuntos) ---
 const SAMSUNG_MONO = {
   'Cebu S2': {
     label: 'Cebu S2', tier: 'entrada', badge: '💰 Melhor Preço',
     energyCool: 'A++', energyHeat: 'A+', noise: '37 dB(A)', wifiStatus: 'builtin',
     desc: 'Gama entrada — Wi-Fi SmartThings integrado · Controlo Remoto Solar Cell · Filtro Easy Plus',
-    prices: { 7000: 800, 9000: 880, 12000: 990, 18000: 1400, 24000: 1750 },
+    custos: { 7000: 10960, 9000: 12056, 12000: 13563, 18000: 19180, 24000: 23975 },
     models: { 7000:'AR50F07C1AH', 9000:'AR50F09C1AH', 12000:'AR50F12C1AH', 18000:'AR50F18C1AH', 24000:'AR50F24C1AH' },
     features: ['Wi-Fi SmartThings integrado', 'Filtro Easy Plus', 'Controlo Remoto Solar Cell', 'Compatível Multi-Split FJM'],
     image: 'assets/products/samsung-cebu-s2-1.png',
@@ -285,7 +290,7 @@ const SAMSUNG_MONO = {
     label: 'AR35 Wi-Fi', tier: 'entrada', badge: '🆕 Novo Modelo',
     energyCool: 'A++', energyHeat: 'A+', noise: '36 dB(A)', wifiStatus: 'builtin',
     desc: 'Gama entrada — Wi-Fi SmartThings integrado · Visor Digital · Aquecimento até -15°C',
-    prices: { 9000: 850, 12000: 980, 18000: 1350, 24000: 1700 },
+    custos: { 9000: 11645, 12000: 13426, 18000: 18495, 24000: 23290 },
     models: { 9000:'AR40H09C1AM', 12000:'AR40H12C1AM', 18000:'AR40H18C1AM', 24000:'AR40H24C1AM' },
     features: ['Wi-Fi SmartThings integrado', 'Visor Digital', 'Aquecimento até -15°C exterior'],
     monoOnly: true,
@@ -296,7 +301,7 @@ const SAMSUNG_MONO = {
     label: 'WindFree® Comfort S2', tier: 'intermedio', badge: '⚡ Conforto Total',
     energyCool: 'A++', energyHeat: 'A++', noise: '38 dB(A)', wifiStatus: 'builtin',
     desc: 'Gama intermédia — WindFree™ · Filtro Easy Plus + Freeze Wash · SmartThings',
-    prices: { 9000: 1050, 12000: 1200, 18000: 1650, 24000: 2100 },
+    custos: { 9000: 14385, 12000: 16440, 18000: 22605, 24000: 28770 },
     models: { 9000:'AR60F09C1AW', 12000:'AR60F12C1AW', 18000:'AR60F18C1AW', 24000:'AR60F24C1AW' },
     features: ['WindFree™ — sem corrente de ar frio direto', 'Filtro Easy Plus + Freeze Wash', 'Wi-Fi SmartThings integrado', 'Compatível Multi-Split FJM'],
     image: 'assets/products/samsung-windfree-comfort-s2-1.png',
@@ -306,7 +311,7 @@ const SAMSUNG_MONO = {
     label: 'WindFree® Avant S2', tier: 'intermedio', badge: '🌬️ WindFree™ A+++',
     energyCool: 'A+++', energyHeat: 'A++', noise: '38 dB(A)', wifiStatus: 'builtin',
     desc: 'Gama premium-intermédia — A+++ arref. · WindFree™ · Filtro Tripla Ação + Freeze Wash',
-    prices: { 7000: 1100, 9000: 1200, 12000: 1380, 18000: 1900, 24000: 2400 },
+    custos: { 7000: 15070, 9000: 16440, 12000: 18906, 18000: 26030, 24000: 32880 },
     models: { 7000:'AR70F07C1AW', 9000:'AR70F09C1AW', 12000:'AR70F12C1AW', 18000:'AR70F18C1AW', 24000:'AR70F24C1AW' },
     features: ['WindFree™ — sem corrente de ar frio direto', 'A+++ arrefecimento', 'Filtro Tripla Ação + Freeze Wash', 'Compatível Multi-Split FJM'],
     image: 'assets/products/samsung-windfree-avant-s2-1.png',
@@ -316,7 +321,7 @@ const SAMSUNG_MONO = {
     label: 'WindFree® Première', tier: 'premium', badge: '🏆 Alta Eficiência',
     energyCool: 'A+++', energyHeat: 'A++', noise: '37 dB(A)', wifiStatus: 'builtin',
     desc: 'Gama premium — A+++ · WindFree™ · AI Motion Wind · Controlo Remoto Solar Cell',
-    prices: { 7000: 1350, 9000: 1450, 12000: 1650, 18000: 2200, 24000: 2850 },
+    custos: { 7000: 18495, 9000: 19865, 12000: 22605, 18000: 30140, 24000: 39045 },
     models: { 7000:'AR70H07C1AW', 9000:'AR70H09C1AW', 12000:'AR70H12C1AW', 18000:'AR70H18C1AW', 24000:'AR70H24C1AW' },
     features: ['WindFree™ + AI Motion Wind', 'A+++ arrefecimento', 'Filtro PM2.5 + Freeze Wash', 'Compatível Multi-Split FJM'],
     image: 'assets/products/samsung-windfree-premiere-1.png',
@@ -326,7 +331,7 @@ const SAMSUNG_MONO = {
     label: 'WindFree® Première+', tier: 'premium', badge: '✨ Topo de Gama',
     energyCool: 'A+++', energyHeat: 'A+++', noise: '38 dB(A)', wifiStatus: 'builtin',
     desc: 'Topo de gama — A+++ · Sensor Radar · Compressor Duplo Rotativo · Controlo Solar Cell',
-    prices: { 9000: 1700, 12000: 1900 },
+    custos: { 9000: 23290, 12000: 26030 },
     models: { 9000:'AR70H09CAAW', 12000:'AR70H12CAAW' },
     features: ['WindFree™ + Sensor de Movimento Radar', 'A+++ arref. e aquec.', 'Compressor Duplo Rotativo', 'Compatível Multi-Split FJM'],
     maxBTU: 12000,
@@ -335,24 +340,24 @@ const SAMSUNG_MONO = {
   },
 };
 
-// --- SAMSUNG — Multisplit Interior FJM (Avant S2, c/ IVA) ---
+// --- SAMSUNG — Multisplit Interior FJM (Avant S2) ---
 // Todas as séries WindFree® (exceto AR35) são compatíveis com QUALQUER exterior FJM
 const SAMSUNG_MULTI_INDOOR = [
-  { btu: 7000,  kw: 2.0, model: 'AR70F07C1AW', pvp: 370 },
-  { btu: 9000,  kw: 2.5, model: 'AR70F09C1AW', pvp: 420 },
-  { btu: 12000, kw: 3.5, model: 'AR70F12C1AW', pvp: 480 },
-  { btu: 18000, kw: 5.0, model: 'AR70F18C1AW', pvp: 680 },
-  { btu: 24000, kw: 6.5, model: 'AR70F24C1AW', pvp: 890 },
+  { btu: 7000,  kw: 2.0, model: 'AR70F07C1AW', custo: 5069 },
+  { btu: 9000,  kw: 2.5, model: 'AR70F09C1AW', custo: 5754 },
+  { btu: 12000, kw: 3.5, model: 'AR70F12C1AW', custo: 6576 },
+  { btu: 18000, kw: 5.0, model: 'AR70F18C1AW', custo: 9316 },
+  { btu: 24000, kw: 6.5, model: 'AR70F24C1AW', custo: 12193 },
 ];
 
-// --- SAMSUNG — Multisplit Exterior FJM (c/ IVA) ---
+// --- SAMSUNG — Multisplit Exterior FJM ---
 const SAMSUNG_MULTI_OUTDOOR = [
-  { model: 'AJ025TXJ2KH/EU', zones: 2, kw: 2.5, pvp: 1100 },
-  { model: 'AJ040TXJ2KH/EU', zones: 2, kw: 4.0, pvp: 1250 },
-  { model: 'AJ052TXJ3KH/EU', zones: 3, kw: 5.2, pvp: 1580 },
-  { model: 'AJ068TXJ3KH/EU', zones: 3, kw: 6.8, pvp: 1850 },
-  { model: 'AJ080TXJ4KH/EU', zones: 4, kw: 8.0, pvp: 2200 },
-  { model: 'AJ100TXJ5KH/EU', zones: 5, kw: 10.0, pvp: 2650 },
+  { model: 'AJ025TXJ2KH/EU', zones: 2, kw: 2.5, custo: 15070 },
+  { model: 'AJ040TXJ2KH/EU', zones: 2, kw: 4.0, custo: 17125 },
+  { model: 'AJ052TXJ3KH/EU', zones: 3, kw: 5.2, custo: 21646 },
+  { model: 'AJ068TXJ3KH/EU', zones: 3, kw: 6.8, custo: 25345 },
+  { model: 'AJ080TXJ4KH/EU', zones: 4, kw: 8.0, custo: 30140 },
+  { model: 'AJ100TXJ5KH/EU', zones: 5, kw: 10.0, custo: 36305 },
 ];
 
 // ============================================================
@@ -470,11 +475,6 @@ function kwLabel(btu) {
   return (BTU_TO_KW[btu] || '?') + ' kW';
 }
 
-function fmtPrice(n) {
-  if (!n && n !== 0) return '—';
-  return n.toLocaleString('pt-PT') + ' €';
-}
-
 // ============================================================
 // 5. CATÁLOGO HELPERS
 // ============================================================
@@ -513,7 +513,7 @@ function getMultiIndoorUnit(brand, tier) {
 
 // Devolve a unidade interior correcta para um room multi, respeitando o multiType e cor.
 // Se a escolha não é explícita, usa getEffectiveMultiType para determinar o tipo óptimo.
-// pvp já inclui ajuste de cor (para Stylish/Emura).
+// custo já inclui ajuste de cor (para Stylish/Emura).
 function getMultiIndoorForRoom(room, tier, brand = state.brand) {
   if (brand === 'bosch' && room.multiType === '6000i' && room.multiTypeExplicit) {
     return BOSCH_6000I_MULTI_INDOOR.find(u => u.btu >= tier) || BOSCH_6000I_MULTI_INDOOR[BOSCH_6000I_MULTI_INDOOR.length - 1] || null;
@@ -527,11 +527,11 @@ function getMultiIndoorForRoom(room, tier, brand = state.brand) {
   if (mt === 'confora') return DAIKIN_CONFORA_MULTI_INDOOR.find(u => u.btu >= tier) || null;
   if (mt === 'stylish') {
     const u = DAIKIN_STYLISH_MULTI_INDOOR.find(u => u.btu >= tier);
-    return u ? { ...u, pvp: u.pvp[color] || u.pvp.white } : null;
+    return u ? { ...u, custo: u.custo[color] || u.custo.white } : null;
   }
   if (mt === 'emura') {
     const u = DAIKIN_EMURA_MULTI_INDOOR.find(u => u.btu >= tier);
-    return u ? { ...u, pvp: u.pvp[color] || u.pvp.white } : null;
+    return u ? { ...u, custo: u.custo[color] || u.custo.white } : null;
   }
   return DAIKIN_MULTI_INDOOR.find(u => u.btu >= tier) || null; // standard FTXM
 }
@@ -539,8 +539,8 @@ function getMultiIndoorForRoom(room, tier, brand = state.brand) {
 // Devolve o tier efectivo a usar para uma série: o tier exacto se existir,
 // ou o tamanho imediatamente acima (ex: 7k Bosch → 9k, o mais pequeno disponível).
 function getEffectiveTier(series, tier) {
-  if (series.prices[tier] !== undefined) return tier;
-  const available = Object.keys(series.prices).map(Number).sort((a, b) => a - b);
+  if (series.custos[tier] !== undefined) return tier;
+  const available = Object.keys(series.custos).map(Number).sort((a, b) => a - b);
   return available.find(t => t >= tier) || null;
 }
 
@@ -552,7 +552,7 @@ function getCheapestMonoSeries(brand, tier) {
     if (series.maxBTU && tier > series.maxBTU) continue;
     const eTier = getEffectiveTier(series, tier);
     if (eTier === null) continue;
-    const price = series.prices[eTier];
+    const price = series.custos[eTier];
     if (price !== undefined && price < cheapestPrice) {
       cheapestPrice = price;
       cheapestKey = key;
@@ -566,11 +566,11 @@ function getMonoPrice(brand, seriesKey, tier, color) {
   const series = catalog[seriesKey];
   if (!series) return 0;
   const eTier = getEffectiveTier(series, tier) || tier;
-  if (series.colorPrices) {
+  if (series.custosCor) {
     const col = color || 'white';
-    return (series.colorPrices[col] && series.colorPrices[col][eTier]) || series.prices[eTier] || 0;
+    return (series.custosCor[col] && series.custosCor[col][eTier]) || series.custos[eTier] || 0;
   }
-  return series.prices[eTier] || 0;
+  return series.custos[eTier] || 0;
 }
 
 function getSeriesImage(brand, seriesKey, color) {
@@ -632,14 +632,14 @@ function calcBrandMulti(brand, multiRoomsWithTier) {
       : outdoorList.filter(ou => ou.zones >= n);
     if (!fallbackList.length) return null;
     const outdoor     = fallbackList.sort((a, b) => b.kw - a.kw)[0]; // mais potente disponível
-    const indoorTotal = indoorUnits.reduce((s, { unit }) => s + unit.pvp, 0);
-    return { outdoor, indoorUnits, indoorTotal, total: outdoor.pvp + indoorTotal };
+    const indoorTotal = indoorUnits.reduce((s, { unit }) => s + unit.custo, 0);
+    return { outdoor, indoorUnits, indoorTotal, total: outdoor.custo + indoorTotal };
   }
 
-  const outdoor     = candidates.sort((a, b) => a.pvp - b.pvp)[0];
-  const indoorTotal = indoorUnits.reduce((s, { unit }) => s + unit.pvp, 0);
+  const outdoor     = candidates.sort((a, b) => a.custo - b.custo)[0];
+  const indoorTotal = indoorUnits.reduce((s, { unit }) => s + unit.custo, 0);
 
-  return { outdoor, indoorUnits, indoorTotal, total: outdoor.pvp + indoorTotal };
+  return { outdoor, indoorUnits, indoorTotal, total: outdoor.custo + indoorTotal };
 }
 
 // Verifica se o sistema Sensira (CTXF+MXF) é viável para estas divisões.
@@ -706,9 +706,9 @@ function calcSensiraMulti(multiRoomsWithTier) {
   );
   if (!candidates.length) return null;
 
-  const outdoor = candidates.sort((a, b) => a.pvp - b.pvp)[0];
-  const indoorTotal = indoorUnits.reduce((s, { unit }) => s + unit.pvp, 0);
-  return { outdoor, indoorUnits, indoorTotal, total: outdoor.pvp + indoorTotal, multiSystemType: 'sensira' };
+  const outdoor = candidates.sort((a, b) => a.custo - b.custo)[0];
+  const indoorTotal = indoorUnits.reduce((s, { unit }) => s + unit.custo, 0);
+  return { outdoor, indoorUnits, indoorTotal, total: outdoor.custo + indoorTotal, multiSystemType: 'sensira' };
 }
 
 // Calcula o melhor multisplit possível (forçando todas as divisões em multi)
@@ -983,7 +983,7 @@ function setRoomColor(id, color) {
       btn.classList.toggle('active', btn.dataset.color === color);
     });
   }
-  // Update price display in room card
+  // Atualizar o cartão do modelo (imagem da cor escolhida)
   renderRoomModelSection(id);
   updateLiveTotal();
   renderResults();
@@ -1019,13 +1019,6 @@ function renderRoomHTML(room) {
     } else if (seriesKey) {
       const catalog = getBrandCatalog(state.brand);
       modelName = catalog[seriesKey] ? catalog[seriesKey].label : seriesKey;
-    }
-    let price = 0;
-    if (isMulti) {
-      const unit = getMultiIndoorForRoom(room, tier);
-      price = unit ? unit.pvp : 0;
-    } else if (seriesKey) {
-      price = getMonoPrice(state.brand, seriesKey, tier, room.color);
     }
     metaText = `${room.areaM2}m² · ${btuLabel(tier)}${modelName ? ' · ' + modelName : ''}`;
     hasMeta = true;
@@ -1124,14 +1117,13 @@ function renderRoomModelCard(room) {
     </div>`;
   }
 
-  let imgSrc = '', seriesName = '', modelNum = '', price = 0, badgeClass = 'multisplit', badgeText = 'Multisplit';
+  let imgSrc = '', seriesName = '', modelNum = '', badgeClass = 'multisplit', badgeText = 'Multisplit';
 
   if (isMulti) {
     // Usar tipo efectivo (auto ou explícito via picker)
     const effectiveType = getEffectiveMultiType(room, state.rooms);
     const unit = getMultiIndoorForRoom(room, tier);
     if (unit) {
-      price = unit.pvp;
       modelNum = unit.model;
       seriesName = getMultiSeriesLabel(state.brand, unit.model);
       badgeText = effectiveType === 'sensira' ? t('Multisplit Budget') : t('Multisplit');
@@ -1163,7 +1155,6 @@ function renderRoomModelCard(room) {
     const catalog = getBrandCatalog(state.brand);
     const series = seriesKey && catalog[seriesKey];
     if (series) {
-      price = getMonoPrice(state.brand, seriesKey, tier, room.color);
       modelNum = series.models[tier] || '';
       seriesName = series.label;
       imgSrc = getSeriesImage(state.brand, seriesKey, room.color);
@@ -1174,7 +1165,7 @@ function renderRoomModelCard(room) {
 
   const hasColors = !isMulti && room.series && (() => {
     const catalog = getBrandCatalog(state.brand);
-    return catalog[room.series] && !!catalog[room.series].colorPrices;
+    return catalog[room.series] && !!catalog[room.series].custosCor;
   })();
 
   return `<div class="sim-rm" id="rm-${room.id}">
@@ -1220,16 +1211,14 @@ function updateRoomHeader(id) {
   const isMultiH = multiCountH >= 2 && room.useMulti;
 
   let modelName = '';
-  let price = 0;
   if (isMultiH) {
     const unit = getMultiIndoorForRoom(room, tier);
-    if (unit) { modelName = getMultiSeriesLabel(state.brand, unit.model); price = unit.pvp; }
+    if (unit) modelName = getMultiSeriesLabel(state.brand, unit.model);
   } else {
     const seriesKey = room.series || getCheapestMonoSeries(state.brand, tier);
     const catalog = getBrandCatalog(state.brand);
     if (seriesKey && catalog[seriesKey]) {
       modelName = catalog[seriesKey].label;
-      price = getMonoPrice(state.brand, seriesKey, tier, room.color);
     }
   }
 
@@ -1294,30 +1283,30 @@ function calcOptionSystemTotal(room, tier, optionType, seriesKey) {
     const baseTotal = calcOptionSystemTotal(room, tier, 'multi', '__multi__');
     if (baseTotal === Infinity) return Infinity;
     const stdUnit = getMultiIndoorUnit(brand, tier);
-    const stdPvp  = stdUnit ? stdUnit.pvp : 0;
+    const stdCusto  = stdUnit ? stdUnit.custo : 0;
     const u6 = BOSCH_6000I_MULTI_INDOOR.find(u => u.btu >= tier);
-    const newPvp = u6 ? u6.pvp : Infinity;
-    return (!newPvp || newPvp === Infinity) ? Infinity : baseTotal - stdPvp + newPvp;
+    const newCusto = u6 ? u6.custo : Infinity;
+    return (!newCusto || newCusto === Infinity) ? Infinity : baseTotal - stdCusto + newCusto;
   }
 
   if (['confora_multi', 'stylish_multi', 'emura_multi'].includes(optionType)) {
     const baseTotal = calcOptionSystemTotal(room, tier, 'multi', '__multi__');
     if (baseTotal === Infinity) return Infinity;
     const stdUnit = getMultiIndoorUnit(brand, tier);
-    const stdPvp  = stdUnit ? stdUnit.pvp : 0;
+    const stdCusto  = stdUnit ? stdUnit.custo : 0;
     const color   = state.pickerColors[room.id] || 'white';
-    let newPvp;
+    let newCusto;
     if (optionType === 'confora_multi') {
       const u = DAIKIN_CONFORA_MULTI_INDOOR.find(u => u.btu >= tier);
-      newPvp = u ? u.pvp : Infinity;
+      newCusto = u ? u.custo : Infinity;
     } else if (optionType === 'stylish_multi') {
       const u = DAIKIN_STYLISH_MULTI_INDOOR.find(u => u.btu >= tier);
-      newPvp = u ? (u.pvp[color] || u.pvp.white) : Infinity;
+      newCusto = u ? (u.custo[color] || u.custo.white) : Infinity;
     } else if (optionType === 'emura_multi') {
       const u = DAIKIN_EMURA_MULTI_INDOOR.find(u => u.btu >= tier);
-      newPvp = u ? (u.pvp[color] || u.pvp.white) : Infinity;
+      newCusto = u ? (u.custo[color] || u.custo.white) : Infinity;
     }
-    return (!newPvp || newPvp === Infinity) ? Infinity : baseTotal - stdPvp + newPvp;
+    return (!newCusto || newCusto === Infinity) ? Infinity : baseTotal - stdCusto + newCusto;
   }
 
   // Mono: kit desta divisão + custo das restantes com as suas selecções actuais
@@ -1430,8 +1419,6 @@ function buildPickerCards(room, tier) {
           img: 'assets/products/daikin-sensira-1.webp',
           series: 'Sensira (CTXF)',
           specs: `${btuLabel(su.btu)} · ${su.kw} kW · ${su.model}`,
-          price: su.pvp,
-          priceNote: `${t('Unidade interior · sistema total: ')}${fmtPrice(sysTotal)}`,
           diff, isSelected,
           specInfo: getSeriesDescriptors('daikin', 'Sensira'),
         });
@@ -1444,8 +1431,6 @@ function buildPickerCards(room, tier) {
           img: 'assets/products/daikin-confora-1.webp',
           series: 'Comfora',
           specs: `${btuLabel(cu.btu)} · ${cu.kw} kW · ${cu.model}`,
-          price: cu.pvp,
-          priceNote: `${t('Unidade interior · sistema total: ')}${fmtPrice(sysTotal)}`,
           diff, isSelected,
           specInfo: getSeriesDescriptors('daikin', 'Confora'),
         });
@@ -1464,15 +1449,12 @@ function buildPickerCards(room, tier) {
           badge: 'MULTISPLIT', badgeClass: 'multi',
           img, series: getMultiSeriesLabel(state.brand, stdu.model),
           specs: `${btuLabel(stdu.btu)} · ${stdu.kw} kW · ${stdu.model}`,
-          price: stdu.pvp,
-          priceNote: `${t('Unidade interior · sistema total: ')}${fmtPrice(sysTotal)}`,
           diff, isSelected: isStdSelected,
           specInfo: getSeriesDescriptors(state.brand, getSeriesCatalogKey(state.brand, stdu.model), true),
         });
       } else if (opt.type === 'stylish_multi') {
         const su = opt.unit;
         const pickerColor = state.pickerColors[room.id] || 'white';
-        const coloredPvp  = su.pvp[pickerColor] || su.pvp.white;
         const isSelected  = room.useMulti && getEffectiveMultiType(room, state.rooms) === 'stylish';
         const colorPicker = buildColorPickerInCard(room.id, '__stylish_multi__', pickerColor, ['white','silver','black','dc','dg','dl','dp','dy']);
         html += pickerCard({
@@ -1481,15 +1463,12 @@ function buildPickerCards(room, tier) {
           img: 'assets/products/daikin-stylish-branco-1.webp',
           series: 'Stylish',
           specs: `${btuLabel(su.btu)} · ${su.kw} kW · ${su.model}`,
-          price: coloredPvp,
-          priceNote: `${t('Unidade interior · sistema total: ')}${fmtPrice(sysTotal)}`,
           diff, isSelected, colorPicker,
           specInfo: getSeriesDescriptors('daikin', 'Stylish'),
         });
       } else if (opt.type === 'emura_multi') {
         const eu = opt.unit;
         const pickerColor = state.pickerColors[room.id] || 'white';
-        const coloredPvp  = eu.pvp[pickerColor] || eu.pvp.white;
         const isSelected  = room.useMulti && getEffectiveMultiType(room, state.rooms) === 'emura';
         const colorPicker = buildColorPickerInCard(room.id, '__emura_multi__', pickerColor);
         html += pickerCard({
@@ -1498,8 +1477,6 @@ function buildPickerCards(room, tier) {
           img: 'assets/products/daikin-emura-branco-1.webp',
           series: 'Emura',
           specs: `${btuLabel(eu.btu)} · ${eu.kw} kW · ${eu.model}`,
-          price: coloredPvp,
-          priceNote: `${t('Unidade interior · sistema total: ')}${fmtPrice(sysTotal)}`,
           diff, isSelected, colorPicker,
           specInfo: getSeriesDescriptors('daikin', 'Emura'),
         });
@@ -1512,8 +1489,6 @@ function buildPickerCards(room, tier) {
           img: 'assets/products/bosch-6000i-1.webp',
           series: 'Climate 6000i',
           specs: `${btuLabel(u6.btu)} · ${u6.kw} kW · ${u6.model}`,
-          price: u6.pvp,
-          priceNote: `${t('Unidade interior · sistema total: ')}${fmtPrice(sysTotal)}`,
           diff, isSelected,
           specInfo: getSeriesDescriptors('bosch', '6000i', true),
         });
@@ -1532,32 +1507,31 @@ function buildPickerCards(room, tier) {
       if (eTier === null) continue;
       monoOpts.push({ key, series, eTier });
     }
-    monoOpts.sort((a, b) => (a.series.prices[a.eTier] || 0) - (b.series.prices[b.eTier] || 0));
+    monoOpts.sort((a, b) => (a.series.custos[a.eTier] || 0) - (b.series.custos[b.eTier] || 0));
 
-    const prices = monoOpts.map(({ series, eTier }) => {
+    const custos = monoOpts.map(({ series, eTier }) => {
       const c = state.pickerColors[room.id] || 'white';
-      return series.colorPrices ? (series.colorPrices[c]?.[eTier] || series.prices[eTier]) : series.prices[eTier];
+      return series.custosCor ? (series.custosCor[c]?.[eTier] || series.custos[eTier]) : series.custos[eTier];
     });
-    const anchorTotal = prices.length ? Math.min(...prices) : 0;
+    const anchorTotal = custos.length ? Math.min(...custos) : 0;
 
     monoOpts.forEach(({ key, series, eTier }) => {
       const isSelected = room.series === key;
       const pickerColor = state.pickerColors[room.id] || 'white';
-      let price = series.prices[eTier];
+      let custo = series.custos[eTier];
       let img = series.image || '';
-      if (series.colorPrices) {
-        price = series.colorPrices[pickerColor]?.[eTier] || price;
+      if (series.custosCor) {
+        custo = series.custosCor[pickerColor]?.[eTier] || custo;
         if (series.images && !Array.isArray(series.images))
           img = series.images[pickerColor]?.[0] || series.image || '';
       }
-      const diff = price - anchorTotal;
-      const colorPicker = series.colorPrices ? buildColorPickerInCard(room.id, key, pickerColor, series.colorKeys || Object.keys(series.colorPrices)) : '';
+      const diff = custo - anchorTotal;
+      const colorPicker = series.custosCor ? buildColorPickerInCard(room.id, key, pickerColor, series.colorKeys || Object.keys(series.custosCor)) : '';
       html += pickerCard({
         id: room.id, type: 'mono', seriesKey: key,
         badge: null,
         img, series: series.label,
         specs: `${btuLabel(eTier)} · ${BTU_TO_KW[eTier]} kW`,
-        price, priceNote: 'Kit completo (inclui exterior)',
         diff, isSelected, color: pickerColor,
         colorPicker,
         specInfo: getSeriesDescriptors(state.brand, key),
@@ -1568,7 +1542,7 @@ function buildPickerCards(room, tier) {
   return html;
 }
 
-function pickerCard({ id, type, seriesKey, badge, badgeClass, img, series, specs, price, priceNote, diff, isSelected, colorPicker = '', specInfo }) {
+function pickerCard({ id, type, seriesKey, badge, badgeClass, img, series, specs, diff, isSelected, colorPicker = '', specInfo }) {
   const diffText = diff === 0
     ? `<div class="smp-card__diff base"><span class="smp-diff-tag base">${t('★ Mais económico')}</span></div>`
     : '';
@@ -1611,7 +1585,7 @@ function buildColorPickerInCard(roomId, seriesKey, activeColor, colors = ['white
 
 function setPickerColor(roomId, seriesKey, color, btnEl) {
   state.pickerColors[roomId] = color;
-  // Em contexto multi, re-renderizar o picker inteiro (preços e diffs mudam com a cor)
+  // Em contexto multi, re-renderizar o picker inteiro (a etiqueta "Mais económico" muda com a cor)
   if (state.rooms.length > 1) {
     const room = state.rooms.find(r => r.id === roomId);
     if (room) {
@@ -1627,20 +1601,20 @@ function setPickerColor(roomId, seriesKey, color, btnEl) {
     card.querySelectorAll('.sim-color-btn').forEach(b => b.classList.remove('active', 'smp-card__color-active'));
     btnEl.classList.add('active', 'smp-card__color-active');
   }
-  // Update price in card
+  // Atualizar a imagem do cartão
   const room = state.rooms.find(r => r.id === roomId);
   if (!room) return;
   const tier = clampTierForBrand(btuToTier(calcBTU(room)), state.brand);
   const catalog = getBrandCatalog(state.brand);
   const series = catalog[seriesKey];
-  if (series && series.colorPrices && card) {
+  if (series && series.custosCor && card) {
     // Update image
     const imgEl = card.querySelector('.smp-card__img');
     if (imgEl && series.images && !Array.isArray(series.images)) {
       imgEl.src = series.images[color]?.[0] || series.image || '';
     }
   }
-  // Atualizar painel de resultados (preço e cor mudam na alternativa monosplit)
+  // Atualizar painel de resultados (a cor muda na alternativa monosplit)
   if (!room.useMulti) {
     updateRoomHeader(roomId);
     updateLiveTotal();
@@ -1813,7 +1787,7 @@ function calcCheapestMonoAlt(brand, rooms) {
       const mapped = MULTI_TO_MONO[r.multiType];
       if (mapped && catalog[mapped]) {
         const s = catalog[mapped];
-        if (s.prices[tier] !== undefined && (!s.maxBTU || tier <= s.maxBTU)) seriesKey = mapped;
+        if (s.custos[tier] !== undefined && (!s.maxBTU || tier <= s.maxBTU)) seriesKey = mapped;
       }
     }
     // P3: fallback mais barata disponível
@@ -1859,7 +1833,7 @@ function buildMonoAltBox(monoAlt) {
   let rows = '';
   monoAlt.rooms.forEach(({ room, label, price, color, seriesKey }) => {
     const series = seriesKey ? catalog[seriesKey] : null;
-    const colorLabel = (series && series.colorPrices && color && color !== 'white')
+    const colorLabel = (series && series.custosCor && color && color !== 'white')
       ? (t(COLOR_LABELS[color]) || '') : '';
     const displayName = colorLabel ? `${label} ${colorLabel}` : label;
     rows += `<div class="sim-ms-row"><span>${escHtml(room.name)} — ${escHtml(displayName)}</span></div>`;
@@ -2409,14 +2383,14 @@ function generatePDF() {
   // Room rows
   const allRoomEntries = [];
   if (config) {
-    config.monoRooms.forEach(({ room, seriesKey, tier, price, model }) => {
+    config.monoRooms.forEach(({ room, seriesKey, tier, model }) => {
       const catalog = getBrandCatalog(state.brand);
       const series = seriesKey && catalog[seriesKey];
       const seriesLabel = series ? series.label : '';
-      allRoomEntries.push({ name: room.name, desc: `${seriesLabel}${model ? ' · ' + model : ''}`, btu: tier, price, badge: 'Individual' });
+      allRoomEntries.push({ name: room.name, desc: `${seriesLabel}${model ? ' · ' + model : ''}`, btu: tier, badge: 'Individual' });
     });
     config.multiRooms.forEach(({ room, unit }) => {
-      allRoomEntries.push({ name: room.name, desc: unit.model, btu: unit.btu, price: unit.pvp, badge: 'Multisplit' });
+      allRoomEntries.push({ name: room.name, desc: unit.model, btu: unit.btu, badge: 'Multisplit' });
     });
   }
 
