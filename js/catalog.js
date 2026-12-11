@@ -520,6 +520,7 @@ const AC_ICON = `<svg viewBox="0 0 96 44" width="96" height="44" fill="none" str
 </svg>`;
 
 function energyBadge(cls) {
+  if (!cls) return '';   /* classe ainda por confirmar → sem selo */
   const m = ENERGY_META[cls] || { cls: 'energy--a', label: cls };
   return `<span class="energy-badge ${m.cls}">${m.label}</span>`;
 }
@@ -1274,7 +1275,40 @@ const SOLAR_PRODUCTS = [
     specs: [{ label: 'Volume', val: '300 L' }, { label: 'Coletores', val: '3 painéis planos' }, { label: 'Área captação', val: '5,76 m²' }, { label: 'Pressão máx.', val: '6 bar' }],
   },
 
+  /* ---- ARISTON Kairos GR2 Termossifão (150/200 L: 1 coletor · 300 L: 2 coletores) ---- */
+  kairosGR2(150),
+  kairosGR2(200),
+  kairosGR2(300),
 ];
+
+/* Ariston Kairos GR2 — fotos das páginas Leroy Merlin escolhidas pelo Fabio.
+   Classe energética e restantes dados técnicos por confirmar com a ficha técnica
+   (a Leroy Merlin tem dados contraditórios), por isso ainda sem selo de eficiência. */
+function kairosGR2(cap) {
+  const dois = cap >= 300;
+  const imgs = dois
+    ? ['assets/products/ariston-solar-2-paineis.jpg']
+    : ['assets/products/ariston-solar-1-painel.jpg', 'assets/products/ariston-solar-1-painel-2.jpg'];
+  return {
+    id: 'ariston-kairos-gr2-' + cap,
+    brand: 'ariston', series: 'Kairos GR2', model: 'Kairos GR2 ' + cap,
+    capacity: cap,
+    image: imgs[0], images: imgs,
+    tagline: 'Coletor plano · Termossifão',
+    features: [
+      'Circulação natural (termossifão): funciona sem bomba nem controlador',
+      dois ? '2 coletores planos' : '1 coletor plano',
+      'Depósito horizontal montado por cima do coletor',
+      'Versões para telhado plano (TP) e telhado inclinado (TI)',
+    ],
+    specs: [
+      { label: 'Volume', val: cap + ' L' },
+      { label: 'Coletores', val: dois ? '2 painéis planos' : '1 painel plano' },
+      { label: 'Instalação', val: 'Telhado plano ou inclinado' },
+      { label: 'Circulação', val: 'Natural (termossifão)' },
+    ],
+  };
+}
 
 /* =============================================
    BOMBAS DE CALOR AQS — PRODUCTS
@@ -1505,10 +1539,10 @@ function solarModalHTML(p) {
         <p class="modal__series-name">${p.series}</p>
         <h2 class="modal__model-name">${p.model}</h2>
         <div class="modal__energy-row">
-          <div class="modal__energy-item">
+          ${p.energyClass ? `<div class="modal__energy-item">
             ${energyBadge(p.energyClass)}
             <span>Eficiência</span>
-          </div>
+          </div>` : ''}
           <div class="modal__energy-item">
             <span class="energy-badge energy--a" style="min-width:44px;justify-content:center">${p.capacity}L</span>
             <span>Volume</span>

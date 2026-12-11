@@ -1647,7 +1647,19 @@ addTranslationRows([
   ['Ânodo de magnésio anti-corrosão', 'Anti-corrosion magnesium anode', 'Anode en magnésium anticorrosion', 'Ánodo de magnesio anticorrosión', 'Magnesium-Schutzanode gegen Korrosion'],
 
   // Catálogo solar
-  ['Sistemas solares para Águas Quentes Sanitárias — Bosch. Coletores planos para máxima eficiência.', 'Solar systems for domestic hot water — Bosch. Flat-plate collectors for maximum efficiency.', "Systèmes solaires pour l'eau chaude sanitaire — Bosch. Capteurs plans pour une efficacité maximale.", 'Sistemas solares para agua caliente sanitaria — Bosch. Colectores planos para la máxima eficiencia.', 'Solaranlagen für Warmwasser — Bosch. Flachkollektoren für maximale Effizienz.'],
+  ['Sistemas solares para Águas Quentes Sanitárias — Bosch e Ariston. Coletores planos para máxima eficiência.', 'Solar systems for domestic hot water — Bosch and Ariston. Flat-plate collectors for maximum efficiency.', "Systèmes solaires pour l'eau chaude sanitaire — Bosch et Ariston. Capteurs plans pour une efficacité maximale.", 'Sistemas solares para agua caliente sanitaria — Bosch y Ariston. Colectores planos para la máxima eficiencia.', 'Solaranlagen für Warmwasser — Bosch und Ariston. Flachkollektoren für maximale Effizienz.'],
+  ['Coletor plano · Termossifão', 'Flat-plate collector · Thermosiphon', 'Capteur plan · Thermosiphon', 'Colector plano · Termosifón', 'Flachkollektor · Thermosiphon'],
+  ['Circulação natural (termossifão): funciona sem bomba nem controlador', 'Natural circulation (thermosiphon): works without a pump or controller', 'Circulation naturelle (thermosiphon) : fonctionne sans pompe ni régulateur', 'Circulación natural (termosifón): funciona sin bomba ni controlador', 'Natürlicher Umlauf (Thermosiphon): funktioniert ohne Pumpe und Regler'],
+  ['1 coletor plano', '1 flat-plate collector', '1 capteur plan', '1 colector plano', '1 Flachkollektor'],
+  ['2 coletores planos', '2 flat-plate collectors', '2 capteurs plans', '2 colectores planos', '2 Flachkollektoren'],
+  ['Depósito horizontal montado por cima do coletor', 'Horizontal tank mounted above the collector', 'Ballon horizontal monté au-dessus du capteur', 'Depósito horizontal montado encima del colector', 'Liegender Speicher oberhalb des Kollektors montiert'],
+  ['Versões para telhado plano (TP) e telhado inclinado (TI)', 'Versions for flat roofs (TP) and pitched roofs (TI)', 'Versions pour toit plat (TP) et toit incliné (TI)', 'Versiones para tejado plano (TP) y tejado inclinado (TI)', 'Ausführungen für Flachdach (TP) und Schrägdach (TI)'],
+  ['Coletores', 'Collectors', 'Capteurs', 'Colectores', 'Kollektoren'],
+  ['1 painel plano', '1 flat-plate panel', '1 panneau plan', '1 panel plano', '1 Flachkollektor'],
+  ['2 painéis planos', '2 flat-plate panels', '2 panneaux plans', '2 paneles planos', '2 Flachkollektoren'],
+  ['Telhado plano ou inclinado', 'Flat or pitched roof', 'Toit plat ou incliné', 'Tejado plano o inclinado', 'Flach- oder Schrägdach'],
+  ['Circulação', 'Circulation', 'Circulation', 'Circulación', 'Umlauf'],
+  ['Natural (termossifão)', 'Natural (thermosiphon)', 'Naturelle (thermosiphon)', 'Natural (termosifón)', 'Natürlich (Thermosiphon)'],
 
   // Catálogos (comum: solar e bombas de calor)
   ['Todos', 'All', 'Tous', 'Todos', 'Alle'],
@@ -1666,7 +1678,7 @@ addTranslationRows([
 
   // Menu e cabeçalho (todas as páginas)
   ['Contactar →', 'Contact Us →', 'Nous contacter →', 'Contáctenos →', 'Kontakt aufnehmen →'],
-  ['Painéis Solares Bosch', 'Bosch solar panels', 'Panneaux solaires Bosch', 'Paneles solares Bosch', 'Bosch-Solarkollektoren'],
+  ['Painéis Solares Bosch e Ariston', 'Bosch and Ariston solar panels', 'Panneaux solaires Bosch et Ariston', 'Paneles solares Bosch y Ariston', 'Solarkollektoren von Bosch und Ariston'],
   ['Abrir menu', 'Open menu', 'Ouvrir le menu', 'Abrir menú', 'Menü öffnen'],
   ['Ligar agora', 'Call now', 'Appeler maintenant', 'Llamar ahora', 'Jetzt anrufen'],
   ['Página Inicial', 'Home page', "Page d'accueil", 'Página de inicio', 'Startseite'],
