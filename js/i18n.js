@@ -1598,8 +1598,8 @@ addTranslationRows([
   ['Depósito em aço vitrificado com titânio', 'Glass-lined steel tank with titanium', 'Ballon en acier émaillé au titane', 'Depósito de acero vitrificado con titanio', 'Emaillierter Stahlspeicher mit Titan'],
   ['Ânodo PROTECH sem manutenção + ânodo de magnésio', 'Maintenance-free PROTECH anode + magnesium anode', 'Anode PROTECH sans entretien + anode en magnésium', 'Ánodo PROTECH sin mantenimiento + ánodo de magnesio', 'Wartungsfreie PROTECH-Anode + Magnesiumanode'],
   ['Preparada para fotovoltaico · antilegionela · BOOST · HOLIDAY', 'PV-ready · anti-legionella · BOOST · HOLIDAY', 'Compatible photovoltaïque · anti-légionelle · BOOST · HOLIDAY', 'Preparada para fotovoltaica · antilegionela · BOOST · HOLIDAY', 'PV-fähig · Legionellenschutz · BOOST · HOLIDAY'],
-  ['COP (ar a 7 °C)', 'COP (air at 7 °C)', 'COP (air à 7 °C)', 'COP (aire a 7 °C)', 'COP (Luft bei 7 °C)'],
-  ['Tempo de aquecimento (ar a 7 °C)', 'Heat-up time (air at 7 °C)', 'Temps de chauffe (air à 7 °C)', 'Tiempo de calentamiento (aire a 7 °C)', 'Aufheizzeit (Luft bei 7 °C)'],
+  ['COP (ar a 14 °C)', 'COP (air at 14 °C)', 'COP (air à 14 °C)', 'COP (aire a 14 °C)', 'COP (Luft bei 14 °C)'],
+  ['Tempo de aquecimento (ar a 14 °C)', 'Heat-up time (air at 14 °C)', 'Temps de chauffe (air à 14 °C)', 'Tiempo de calentamiento (aire a 14 °C)', 'Aufheizzeit (Luft bei 14 °C)'],
   ['Água a 40 °C disponível', 'Water available at 40 °C', 'Eau disponible à 40 °C', 'Agua disponible a 40 °C', 'Verfügbares Wasser bei 40 °C'],
   ['Perfil de consumo', 'Load profile', 'Profil de soutirage', 'Perfil de carga', 'Zapfprofil'],
   ['Ruído interior / exterior', 'Noise indoor / outdoor', 'Bruit intérieur / extérieur', 'Ruido interior / exterior', 'Geräusch innen / außen'],
@@ -1608,6 +1608,30 @@ addTranslationRows([
   ['Dimensões (A×⌀)', 'Dimensions (H×⌀)', 'Dimensions (H×⌀)', 'Dimensiones (Al×⌀)', 'Abmessungen (H×⌀)'],
   ['Parede', 'Wall-mounted', 'Murale', 'Mural', 'Wandmontage'],
   ['Chão', 'Floor-standing', 'Au sol', 'De suelo', 'Standgerät'],
+
+  // Bosch Compress 5000 DW
+  ['Compress 5000 DW com serpentina solar', 'Compress 5000 DW with solar coil', 'Compress 5000 DW avec serpentin solaire', 'Compress 5000 DW con serpentín solar', 'Compress 5000 DW mit Solar-Wärmetauscher'],
+  ['Bomba de calor AQS · Monobloco', 'DHW heat pump · All-in-one', 'Pompe à chaleur ECS · Monobloc', 'Bomba de calor ACS · Monobloque', 'Warmwasser-Wärmepumpe · Monoblock'],
+  ['Bomba de calor AQS · Serpentina solar', 'DHW heat pump · Solar coil', 'Pompe à chaleur ECS · Serpentin solaire', 'Bomba de calor ACS · Serpentín solar', 'Warmwasser-Wärmepumpe · Solar-Wärmetauscher'],
+  ['Tudo num só aparelho — sem unidade exterior', 'All in one unit — no outdoor unit', 'Tout en un — sans unité extérieure', 'Todo en un solo equipo — sin unidad exterior', 'Alles in einem Gerät — ohne Außeneinheit'],
+  ['Instalação de parede — ideal para espaços reduzidos', 'Wall-mounted — ideal for small spaces', 'Installation murale — idéale pour les petits espaces', 'Instalación mural — ideal para espacios reducidos', 'Wandmontage — ideal für kleine Räume'],
+  ['Instalação de chão — capacidade familiar', 'Floor-standing — family capacity', 'Installation au sol — capacité familiale', 'Instalación de suelo — capacidad familiar', 'Standgerät — Kapazität für Familien'],
+  ['Instalação de chão — grande capacidade', 'Floor-standing — large capacity', 'Installation au sol — grande capacité', 'Instalación de suelo — gran capacidad', 'Standgerät — große Kapazität'],
+  ['Serpentina para ligar a painéis solares', 'Coil for connecting solar panels', 'Serpentin pour raccorder des panneaux solaires', 'Serpentín para conectar paneles solares', 'Wärmetauscher zum Anschluss von Solarkollektoren'],
+  ['Resistência auxiliar 1,5 kW integrada', 'Built-in 1.5 kW backup heater', "Résistance d'appoint 1,5 kW intégrée", 'Resistencia auxiliar de 1,5 kW integrada', 'Integrierter Zusatzheizstab 1,5 kW'],
+  ['Compatível com fotovoltaico', 'PV-compatible', 'Compatible photovoltaïque', 'Compatible con fotovoltaica', 'PV-kompatibel'],
+  ['Desumidificação do espaço incluída', 'Room dehumidification included', 'Déshumidification de la pièce incluse', 'Deshumidificación del espacio incluida', 'Raumentfeuchtung inklusive'],
+  ['Eficiência A++ com ar a 20 °C', 'A++ efficiency with air at 20 °C', 'Efficacité A++ avec air à 20 °C', 'Eficiencia A++ con aire a 20 °C', 'Effizienz A++ bei 20 °C Lufttemperatur'],
+  ['Refrigerante R513A — baixo impacto ambiental (GWP 631)', 'R513A refrigerant — low environmental impact (GWP 631)', 'Réfrigérant R513A — faible impact environnemental (GWP 631)', 'Refrigerante R513A — bajo impacto ambiental (GWP 631)', 'Kältemittel R513A — geringe Umweltbelastung (GWP 631)'],
+  ['Inclui válvula de segurança e de retenção', 'Includes safety and non-return valve', 'Soupape de sécurité et clapet anti-retour inclus', 'Incluye válvula de seguridad y de retención', 'Inklusive Sicherheits- und Rückschlagventil'],
+  ['Inclui válvula de segurança, kit de montagem na parede e uniões dielétricas', 'Includes safety valve, wall mounting kit and dielectric unions', 'Fournie avec soupape de sécurité, kit de fixation murale et raccords diélectriques', 'Incluye válvula de seguridad, kit de montaje en pared y uniones dieléctricas', 'Inklusive Sicherheitsventil, Wandmontageset und dielektrischen Verbindungen'],
+  ['Dimensões (A×L×P)', 'Dimensions (H×W×D)', 'Dimensions (H×L×P)', 'Dimensiones (Al×An×P)', 'Abmessungen (H×B×T)'],
+  ['Resistência aux.', 'Backup heater', "Résistance d'appoint", 'Resistencia aux.', 'Zusatzheizstab'],
+  ['Refrigerante', 'Refrigerant', 'Réfrigérant', 'Refrigerante', 'Kältemittel'],
+  ['Serpentina solar', 'Solar coil', 'Serpentin solaire', 'Serpentín solar', 'Solar-Wärmetauscher'],
+
+  // Catálogo solar
+  ['Sistemas solares para Águas Quentes Sanitárias — Bosch. Coletores planos para máxima eficiência.', 'Solar systems for domestic hot water — Bosch. Flat-plate collectors for maximum efficiency.', "Systèmes solaires pour l'eau chaude sanitaire — Bosch. Capteurs plans pour une efficacité maximale.", 'Sistemas solares para agua caliente sanitaria — Bosch. Colectores planos para la máxima eficiencia.', 'Solaranlagen für Warmwasser — Bosch. Flachkollektoren für maximale Effizienz.'],
 
   // Catálogos (comum: solar e bombas de calor)
   ['Todos', 'All', 'Tous', 'Todos', 'Alle'],
