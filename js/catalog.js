@@ -535,7 +535,7 @@ const ENERGY_META = {
   'A':    { cls: 'energy--a',    label: 'A' },
 };
 
-const BRAND_LABEL = { daikin: 'Daikin', bosch: 'Bosch', daitsu: 'Daitsu', samsung: 'Samsung' };
+const BRAND_LABEL = { daikin: 'Daikin', bosch: 'Bosch', daitsu: 'Daitsu', samsung: 'Samsung', ariston: 'Ariston' };
 
 const AC_ICON = `<svg viewBox="0 0 96 44" width="96" height="44" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
   <rect x="2" y="6" width="92" height="28" rx="5"/>
@@ -1352,6 +1352,53 @@ const SOLAR_PRODUCTS = [
 ];
 
 /* =============================================
+   BOMBAS DE CALOR AQS — PRODUCTS
+   ============================================= */
+const NUOS_FEATURES = [
+  'Funciona com ar exterior entre -10 e 42 °C',
+  'Água até 62 °C só com a bomba de calor (gás R513a)',
+  'Tecnologia inverter',
+  'Wi-Fi integrado — App Ariston Net',
+  'Unidade exterior: só 15 dB(A) no interior da casa',
+  'Condensador fora do depósito, sem contacto com a água',
+  'Depósito em aço vitrificado com titânio',
+  'Ânodo PROTECH sem manutenção + ânodo de magnésio',
+  'Preparada para fotovoltaico · antilegionela · BOOST · HOLIDAY',
+];
+const NUOS_IMG_MURAL = ['assets/products/ariston-nuos-split-mural.webp', 'assets/products/ariston-nuos-split-mural-ue.jpg'];
+const NUOS_IMG_CHAO  = ['assets/products/ariston-nuos-split-chao.jpg'];
+
+function nuosSplit(cap, pvp, inst, cop, tempo, agua, perfil, dims, imgs) {
+  return {
+    id: 'ariston-nuos-split-' + cap,
+    brand: 'ariston', series: 'Nuos Split Inverter WiFi', model: 'Nuos Split Inverter WiFi ' + cap,
+    capacity: cap, energyClass: 'A+', pvp,
+    image: imgs[0], images: imgs,
+    colors: [{ name: 'Branco', hex: '#EFEFEF' }],
+    tagline: 'Bomba de calor AQS · Sistema split',
+    features: NUOS_FEATURES,
+    specs: [
+      { label: 'Instalação', val: inst },
+      { label: 'Volume', val: cap + ' L' },
+      { label: 'COP (ar a 7 °C)', val: cop },
+      { label: 'Tempo de aquecimento (ar a 7 °C)', val: tempo },
+      { label: 'Água a 40 °C disponível', val: agua },
+      { label: 'Perfil de consumo', val: perfil },
+      { label: 'Dimensões (A×⌀)', val: dims },
+      { label: 'Ruído interior / exterior', val: '15 / 56 dB(A)' },
+    ],
+  };
+}
+
+/* Ficha Ariston Nuos Split Inverter WiFi ER (2025); pvp da tabela de preços, não é mostrado no site */
+const HEATPUMP_PRODUCTS = [
+  nuosSplit(120, 2481, 'Parede', '2,8',  '3h36', '143 L', 'M',  '1008 × 560 mm', NUOS_IMG_MURAL),
+  nuosSplit(150, 2631, 'Parede', '3,25', '4h14', '183 L', 'L',  '1200 × 560 mm', NUOS_IMG_MURAL),
+  nuosSplit(200, 2734, 'Parede', '3,25', '5h53', '253 L', 'L',  '1520 × 560 mm', NUOS_IMG_MURAL),
+  nuosSplit(270, 3207, 'Chão',   '3,53', '7h37', '355 L', 'XL', '1665 × 600 mm', NUOS_IMG_CHAO),
+];
+
+/* =============================================
    SOLAR — GROUP BY SERIES
    ============================================= */
 function groupBySolarSeries(products) {
@@ -1466,10 +1513,10 @@ function solarModalHTML(p) {
 }
 
 /* =============================================
-   SOLAR CATALOG INIT
+   CATÁLOGOS AQS (SOLAR E BOMBAS DE CALOR) — INIT
    ============================================= */
-(function initSolarCatalog() {
-  const grid      = document.getElementById('solarGrid');
+function initAqsCatalog(gridId, products) {
+  const grid      = document.getElementById(gridId);
   const modal     = document.getElementById('catalogModal');
   const modalBody = document.getElementById('modalBody');
   const closeBtn  = document.getElementById('modalClose');
@@ -1477,7 +1524,7 @@ function solarModalHTML(p) {
 
   if (!grid) return;
 
-  const allGroups = groupBySolarSeries(SOLAR_PRODUCTS);
+  const allGroups = groupBySolarSeries(products);
   let activeBrand = 'all';
 
   function render() {
@@ -1543,7 +1590,7 @@ function solarModalHTML(p) {
   });
 
   function openSolarModal(id) {
-    const p = SOLAR_PRODUCTS.find(x => x.id === id);
+    const p = products.find(x => x.id === id);
     if (!p) return;
     modalBody.innerHTML = solarModalHTML(p);
     modal.classList.add('open');
@@ -1592,4 +1639,7 @@ function solarModalHTML(p) {
   }
 
   render();
-})();
+}
+
+initAqsCatalog('solarGrid', SOLAR_PRODUCTS);
+initAqsCatalog('heatpumpGrid', HEATPUMP_PRODUCTS);

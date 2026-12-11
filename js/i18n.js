@@ -1580,6 +1580,56 @@ document.addEventListener('DOMContentLoaded', function() {
 addTranslationRows([
   // Marcas (index)
   ['Bombas de Calor', 'Heat Pumps', 'Pompes à chaleur', 'Bombas de calor', 'Wärmepumpen'],
+
+  // Página Bombas de Calor
+  ['Bombas de Calor – ARTICOCLIMA', 'Heat Pumps – ARTICOCLIMA', 'Pompes à chaleur – ARTICOCLIMA', 'Bombas de calor – ARTICOCLIMA', 'Wärmepumpen – ARTICOCLIMA'],
+  ['Bombas de Calor AQS', 'Heat Pumps for Hot Water', 'Pompes à chaleur ECS', 'Bombas de calor ACS', 'Warmwasser-Wärmepumpen'],
+  ['Aquecem a água da casa com o calor do ar exterior, gastando muito menos eletricidade do que um termoacumulador.', "They heat your home's water using the warmth of the outdoor air, using far less electricity than an electric water heater.", "Elles chauffent l'eau de la maison grâce à la chaleur de l'air extérieur, en consommant beaucoup moins d'électricité qu'un chauffe-eau électrique.", 'Calientan el agua de la casa con el calor del aire exterior, gastando mucha menos electricidad que un termo eléctrico.', 'Sie erwärmen das Wasser im Haus mit der Wärme der Außenluft und verbrauchen dabei viel weniger Strom als ein Elektro-Warmwasserspeicher.'],
+  ['Água quente sanitária', 'Domestic hot water', 'Eau chaude sanitaire', 'Agua caliente sanitaria', 'Warmwasser'],
+
+  // Ariston Nuos Split Inverter WiFi
+  ['Bomba de calor AQS · Sistema split', 'DHW heat pump · Split system', 'Pompe à chaleur ECS · Système split', 'Bomba de calor ACS · Sistema split', 'Warmwasser-Wärmepumpe · Split-System'],
+  ['Funciona com ar exterior entre -10 e 42 °C', 'Works with outdoor air from -10 to 42 °C', 'Fonctionne avec un air extérieur de -10 à 42 °C', 'Funciona con aire exterior de -10 a 42 °C', 'Funktioniert bei Außenluft von -10 bis 42 °C'],
+  ['Água até 62 °C só com a bomba de calor (gás R513a)', 'Water up to 62 °C with the heat pump alone (R513a gas)', "Eau jusqu'à 62 °C avec la seule pompe à chaleur (gaz R513a)", 'Agua hasta 62 °C solo con la bomba de calor (gas R513a)', 'Wasser bis 62 °C allein mit der Wärmepumpe (Kältemittel R513a)'],
+  ['Tecnologia inverter', 'Inverter technology', 'Technologie inverter', 'Tecnología inverter', 'Inverter-Technologie'],
+  ['Wi-Fi integrado — App Ariston Net', 'Built-in Wi-Fi — Ariston Net app', 'Wi-Fi intégré — appli Ariston Net', 'Wi-Fi integrado — app Ariston Net', 'Integriertes WLAN — Ariston-Net-App'],
+  ['Unidade exterior: só 15 dB(A) no interior da casa', 'Outdoor unit: only 15 dB(A) inside the home', "Unité extérieure : seulement 15 dB(A) à l'intérieur de la maison", 'Unidad exterior: solo 15 dB(A) en el interior de la casa', 'Außeneinheit: nur 15 dB(A) im Haus'],
+  ['Condensador fora do depósito, sem contacto com a água', 'Condenser outside the tank, with no contact with the water', "Condenseur hors du ballon, sans contact avec l'eau", 'Condensador fuera del depósito, sin contacto con el agua', 'Kondensator außerhalb des Speichers, ohne Kontakt zum Wasser'],
+  ['Depósito em aço vitrificado com titânio', 'Glass-lined steel tank with titanium', 'Ballon en acier émaillé au titane', 'Depósito de acero vitrificado con titanio', 'Emaillierter Stahlspeicher mit Titan'],
+  ['Ânodo PROTECH sem manutenção + ânodo de magnésio', 'Maintenance-free PROTECH anode + magnesium anode', 'Anode PROTECH sans entretien + anode en magnésium', 'Ánodo PROTECH sin mantenimiento + ánodo de magnesio', 'Wartungsfreie PROTECH-Anode + Magnesiumanode'],
+  ['Preparada para fotovoltaico · antilegionela · BOOST · HOLIDAY', 'PV-ready · anti-legionella · BOOST · HOLIDAY', 'Compatible photovoltaïque · anti-légionelle · BOOST · HOLIDAY', 'Preparada para fotovoltaica · antilegionela · BOOST · HOLIDAY', 'PV-fähig · Legionellenschutz · BOOST · HOLIDAY'],
+  ['COP (ar a 7 °C)', 'COP (air at 7 °C)', 'COP (air à 7 °C)', 'COP (aire a 7 °C)', 'COP (Luft bei 7 °C)'],
+  ['Tempo de aquecimento (ar a 7 °C)', 'Heat-up time (air at 7 °C)', 'Temps de chauffe (air à 7 °C)', 'Tiempo de calentamiento (aire a 7 °C)', 'Aufheizzeit (Luft bei 7 °C)'],
+  ['Água a 40 °C disponível', 'Water available at 40 °C', 'Eau disponible à 40 °C', 'Agua disponible a 40 °C', 'Verfügbares Wasser bei 40 °C'],
+  ['Perfil de consumo', 'Load profile', 'Profil de soutirage', 'Perfil de carga', 'Zapfprofil'],
+  ['Ruído interior / exterior', 'Noise indoor / outdoor', 'Bruit intérieur / extérieur', 'Ruido interior / exterior', 'Geräusch innen / außen'],
+  ['Instalação', 'Installation', 'Installation', 'Instalación', 'Montage'],
+  ['Volume', 'Volume', 'Volume', 'Volumen', 'Volumen'],
+  ['Dimensões (A×⌀)', 'Dimensions (H×⌀)', 'Dimensions (H×⌀)', 'Dimensiones (Al×⌀)', 'Abmessungen (H×⌀)'],
+  ['Parede', 'Wall-mounted', 'Murale', 'Mural', 'Wandmontage'],
+  ['Chão', 'Floor-standing', 'Au sol', 'De suelo', 'Standgerät'],
+
+  // Catálogos (comum: solar e bombas de calor)
+  ['Todos', 'All', 'Tous', 'Todos', 'Alle'],
+  ['Volume disponível', 'Available volume', 'Volumes disponibles', 'Volúmenes disponibles', 'Verfügbares Volumen'],
+  ['Ver detalhes →', 'View details →', 'Voir les détails →', 'Ver detalles →', 'Details ansehen →'],
+  ['Eficiência', 'Efficiency', 'Efficacité', 'Eficiencia', 'Effizienz'],
+  ['Características', 'Features', 'Caractéristiques', 'Características', 'Merkmale'],
+  ['Pedir Orçamento →', 'Request a Quote →', 'Demander un devis →', 'Solicitar presupuesto →', 'Angebot anfordern →'],
+  ['Nenhum modelo encontrado.', 'No models found.', 'Aucun modèle trouvé.', 'No se ha encontrado ningún modelo.', 'Keine Modelle gefunden.'],
+  ['Detalhe do produto', 'Product details', 'Détail du produit', 'Detalle del producto', 'Produktdetails'],
+  ['Fechar', 'Close', 'Fermer', 'Cerrar', 'Schließen'],
+  ['Anteriores', 'Previous', 'Précédents', 'Anteriores', 'Vorherige'],
+  ['Ver mais', 'See more', 'Voir plus', 'Ver más', 'Mehr anzeigen'],
+  ['Ampliar imagem', 'Enlarge image', "Agrandir l'image", 'Ampliar imagen', 'Bild vergrößern'],
+  ['Orçamento', 'Quote', 'Devis', 'Presupuesto', 'Angebot'],
+
+  // Menu e cabeçalho (todas as páginas)
+  ['Contactar →', 'Contact Us →', 'Nous contacter →', 'Contáctenos →', 'Kontakt aufnehmen →'],
+  ['Painéis Solares Bosch', 'Bosch solar panels', 'Panneaux solaires Bosch', 'Paneles solares Bosch', 'Bosch-Solarkollektoren'],
+  ['Abrir menu', 'Open menu', 'Ouvrir le menu', 'Abrir menú', 'Menü öffnen'],
+  ['Ligar agora', 'Call now', 'Appeler maintenant', 'Llamar ahora', 'Jetzt anrufen'],
+  ['Página Inicial', 'Home page', "Page d'accueil", 'Página de inicio', 'Startseite'],
   // Vídeos das marcas (index)
   ['Smart Auto Mode — a nova tecnologia Daikin', 'Smart Auto Mode — the new Daikin technology', 'Smart Auto Mode — la nouvelle technologie Daikin', 'Smart Auto Mode — la nueva tecnología de Daikin', 'Smart Auto Mode — die neue Daikin-Technologie'],
   ['Tecnologia Climate ao serviço do seu conforto', 'Climate technology at the service of your comfort', 'La technologie Climate au service de votre confort', 'Tecnología Climate al servicio de su confort', 'Climate-Technologie im Dienst Ihres Komforts'],

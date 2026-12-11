@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bombas de calor para águas quentes sanitárias — Ariston. Instalação em Tavira e em todo o Algarve." />
+  <title>Bombas de Calor – ARTICOCLIMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .catalog-page {
+      padding-top: 116px;
+    }
+    .catalog-page .section__header {
+      margin-bottom: 36px;
+    }
+    /* ── Hero com vídeo de fundo ── */
+    .catalog-page-hero {
+      position: relative;
+      padding: 100px 0 80px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .catalog-page-hero__video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .catalog-page-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 18, 20, 0.78);
+      z-index: 1;
+    }
+    .catalog-page-hero .container {
+      position: relative;
+      z-index: 2;
+    }
+    .catalog-page-hero .section__tag {
+      background: rgba(255,255,255,.12);
+      color: rgba(255,255,255,.9);
+      border-color: rgba(255,255,255,.3);
+    }
+    .catalog-page-hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -.5px;
+      margin: 12px 0 10px;
+      text-shadow: 0 2px 12px rgba(0,0,0,.5);
+    }
+    .catalog-page-hero p {
+      color: rgba(255,255,255,.88);
+      font-size: .97rem;
+      max-width: 520px;
+      margin: 0 auto;
+      text-shadow: 0 1px 6px rgba(0,0,0,.4);
+    }
+    .catalog-main {
+      padding: 48px 0 80px;
+      background: var(--off-white);
+      min-height: 60vh;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/6.6.6/css/flag-icons.min.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="nav__logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 672" height="96" style="display:block" aria-label="Artico Climatização">
+          <defs>
+            <filter id="logo-nav" color-interpolation-filters="sRGB">
+              <feColorMatrix type="matrix" values="0 0 0 0 0.976
+                                                   0 0 0 0 0.451
+                                                   0 0 0 0 0.086
+                                                  -1 0 0 0 1"/>
+            </filter>
+          </defs>
+          <image href="assets/logo.png" width="1536" height="672" filter="url(#logo-nav)"/>
+        </svg>
+      </a>
+<a href="tel:+351964501776" class="nav__phone-btn" aria-label="Ligar agora">📞</a><div class="lang-select" id="langSelect"><button class="lang-toggle" id="langToggle"><span class="fi fi-pt lang-flag"></span></button><div class="lang-dropdown" id="langDropdown"><button data-lang="pt"><span class="fi fi-pt"></span> PT</button><button data-lang="en"><span class="fi fi-gb"></span> EN</button><button data-lang="fr"><span class="fi fi-fr"></span> FR</button><button data-lang="es"><span class="fi fi-es"></span> ES</button><button data-lang="de"><span class="fi fi-de"></span> DE</button></div></div></nav>
+  </header>
+  <ul class="nav__menu" id="navMenu">
+        <li><a href="index.html#inicio"    class="nav__link">Início</a></li>
+        <li><a href="index.html#servicos"  class="nav__link">Serviços</a></li>
+        <li><a href="index.html#marcas"    class="nav__link">Marcas</a></li>
+        <li class="nav__item--has-sub">
+          <a href="#" class="nav__link nav__link--parent active">Catálogos</a>
+          <div class="nav__submenu">
+            <a href="catalogo.html" class="nav__mega-item">
+              <span class="nav__mega-icon">❄️</span>
+              <div class="nav__mega-body">
+                <strong class="nav__mega-title">Catálogo AC</strong>
+                <span class="nav__mega-desc">Daikin · Bosch · Daitsu · Samsung</span>
+              </div>
+              <span class="nav__mega-arrow">→</span>
+            </a>
+            <div class="nav__mega-sep"></div>
+            <a href="catalogo-solar.html" class="nav__mega-item">
+              <span class="nav__mega-icon">☀️</span>
+              <div class="nav__mega-body">
+                <strong class="nav__mega-title">Solar AQS</strong>
+                <span class="nav__mega-desc">Painéis Solares Bosch</span>
+              </div>
+              <span class="nav__mega-arrow">→</span>
+            </a>
+            <div class="nav__mega-sep"></div>
+            <a href="bombas-calor.html" class="nav__mega-item active">
+              <span class="nav__mega-icon">♨️</span>
+              <div class="nav__mega-body">
+                <strong class="nav__mega-title">Bombas de Calor</strong>
+                <span class="nav__mega-desc">Água quente sanitária</span>
+              </div>
+              <span class="nav__mega-arrow">→</span>
+            </a>
+          </div>
+        </li>
+        <li><a href="simulador.html" class="nav__link">Simulador AC</a></li>
+        <li><a href="index.html#sobre"     class="nav__link">Sobre Nós</a></li>
+        <li><a href="index.html#contacto"  class="nav__link">Contacto</a></li>
+        <li class="nav__menu-cta"><a href="index.html#contacto" class="btn btn--primary">Contactar &rarr;</a></li>
+      </ul>
+
+  <!-- ===== HERO STRIP COM VÍDEO ===== -->
+  <div class="catalog-page-hero catalog-page">
+    <video class="catalog-page-hero__video" autoplay muted loop playsinline preload="metadata">
+      <source src="assets/artico1.mp4" type="video/mp4">
+      <source src="https://media.githubusercontent.com/media/articoclim-bot/ARTICOCLIMA/main/assets/artico1.mp4" type="video/mp4">
+    </video>
+    <div class="catalog-page-hero__overlay"></div>
+    <div class="container">
+      <span class="section__tag">Bombas de Calor AQS</span>
+      <h1>Bombas de Calor</h1>
+      <p>Aquecem a água da casa com o calor do ar exterior, gastando muito menos eletricidade do que um termoacumulador.</p>
+    </div>
+  </div>
+
+  <!-- ===== BOMBAS DE CALOR ===== -->
+  <main class="catalog-main">
+    <div class="container">
+
+      <!-- Filters -->
+      <div class="catalog__bar">
+        <div class="catalog__brand-tabs">
+          <button class="ctab active" data-brand="all">Todos</button>
+          <button class="ctab" data-brand="ariston"><img src="assets/logo-ariston.jpg" alt="Ariston"></button>
+        </div>
+      </div>
+
+      <!-- Grid (rendered by catalog.js → initAqsCatalog) -->
+      <div class="catalog__scroll-wrap">
+        <button class="catalog__arrow-btn catalog__arrow-btn--left" id="heatpumpScrollLeft" aria-label="Anteriores">‹</button>
+        <div class="catalog__grid" id="heatpumpGrid"></div>
+        <button class="catalog__arrow-btn catalog__arrow-btn--right" id="heatpumpScrollRight" aria-label="Ver mais">›</button>
+      </div>
+
+
+    </div>
+  </main>
+
+  <!-- ===== CATALOG MODAL ===== -->
+  <div class="catalog-modal" id="catalogModal" role="dialog" aria-modal="true" aria-label="Detalhe do produto">
+    <div class="modal__overlay"></div>
+    <div class="catalog-modal__box" id="modalBox">
+      <button class="modal__close" id="modalClose" aria-label="Fechar">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="index.html" class="nav__logo footer__logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 672" height="64" style="display:block" aria-label="Artico Climatização">
+          <defs>
+            <filter id="logo-footer" color-interpolation-filters="sRGB">
+              <feColorMatrix type="matrix" values="0 0 0 0 0.976
+                                                   0 0 0 0 0.451
+                                                   0 0 0 0 0.086
+                                                  -1 0 0 0 1"/>
+            </filter>
+          </defs>
+          <image href="assets/logo.png" width="1536" height="672" filter="url(#logo-footer)"/>
+        </svg>
+      </a>
+      <div class="footer__links">
+        <a href="index.html#servicos">Serviços</a>
+        <a href="index.html#contacto">Orçamento</a>
+        <a href="index.html#contacto">Contacto</a>
+      </div>
+      <p class="footer__copy">© 2026 ARTICOCLIMA · Todos os direitos reservados</p>
+      <div class="footer__legal">
+        <a href="politica-privacidade.html">Política de Privacidade</a>
+        <span>·</span>
+        <a href="politica-cookies.html">Política de Cookies</a>
+        <span>·</span>
+        <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Home Button -->
+  <a href="index.html" class="home-float" title="Página Inicial">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
+  </a>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/351964501776" class="whatsapp-float" target="_blank" rel="noopener" title="WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    document.getElementById('navToggle').addEventListener('click', () => {
+      const menu = document.getElementById('navMenu');
+      const isOpen = menu.classList.toggle('open');
+      document.getElementById('navToggle').classList.toggle('open', isOpen);
+    });
+
+    document.querySelectorAll('.nav__link--parent').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        a.closest('.nav__item--has-sub').classList.toggle('open');
+      });
+    });
+
+    document.getElementById('heatpumpScrollRight').addEventListener('click', () => {
+      const g = document.getElementById('heatpumpGrid');
+      const c = g.querySelector('.series-card');
+      g.scrollBy({ left: c ? c.offsetWidth + 16 : 400, behavior: 'smooth' });
+    });
+    document.getElementById('heatpumpScrollLeft').addEventListener('click', () => {
+      const g = document.getElementById('heatpumpGrid');
+      const c = g.querySelector('.series-card');
+      g.scrollBy({ left: -(c ? c.offsetWidth + 16 : 400), behavior: 'smooth' });
+    });
+  </script>
+  <script src="js/catalog.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>
+
