@@ -1581,6 +1581,10 @@ addTranslationRows([
   // Marcas (index)
   ['Bombas de Calor', 'Heat Pumps', 'Pompes à chaleur', 'Bombas de calor', 'Wärmepumpen'],
 
+  // Serviços (index)
+  ['Instalação e manutenção de painéis solares para Águas Quentes Sanitárias. Representamos a Bosch e a Ariston para soluções de energia solar eficientes e duradouras.', 'Installation and maintenance of solar panels for domestic hot water. We represent Bosch and Ariston for efficient and long-lasting solar energy solutions.', "Installation et maintenance de panneaux solaires pour l'eau chaude sanitaire. Nous représentons Bosch et Ariston pour des solutions d'énergie solaire efficaces et durables.", 'Instalación y mantenimiento de paneles solares para agua caliente sanitaria. Representamos a Bosch y Ariston para soluciones de energía solar eficientes y duraderas.', 'Installation und Wartung von Solarkollektoren für Warmwasser. Wir vertreten Bosch und Ariston für effiziente und langlebige Solarenergielösungen.'],
+  ['Água quente sanitária com o calor do ar exterior, gastando muito menos eletricidade do que um termoacumulador. Trabalhamos com Bosch, Ariston e Daitsu.', 'Domestic hot water from the warmth of the outdoor air, using far less electricity than an electric water heater. We work with Bosch, Ariston and Daitsu.', "Eau chaude sanitaire grâce à la chaleur de l'air extérieur, en consommant beaucoup moins d'électricité qu'un chauffe-eau électrique. Nous travaillons avec Bosch, Ariston et Daitsu.", 'Agua caliente sanitaria con el calor del aire exterior, gastando mucha menos electricidad que un termo eléctrico. Trabajamos con Bosch, Ariston y Daitsu.', 'Warmwasser aus der Wärme der Außenluft, mit viel weniger Stromverbrauch als ein Elektro-Warmwasserspeicher. Wir arbeiten mit Bosch, Ariston und Daitsu.'],
+
   // Página Bombas de Calor
   ['Bombas de Calor – ARTICOCLIMA', 'Heat Pumps – ARTICOCLIMA', 'Pompes à chaleur – ARTICOCLIMA', 'Bombas de calor – ARTICOCLIMA', 'Wärmepumpen – ARTICOCLIMA'],
   ['Bombas de Calor AQS', 'Heat Pumps for Hot Water', 'Pompes à chaleur ECS', 'Bombas de calor ACS', 'Warmwasser-Wärmepumpen'],
