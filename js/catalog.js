@@ -1357,8 +1357,8 @@ function nuosSplit(cap, inst, cop, tempo, agua, perfil, dims, imgs) {
 }
 
 /* Daitsu Heatank V4.1 — página do produto Daitsu (sem ficha técnica por modelo: faltam COP, dimensões e perfil) */
-const HEATANK_IMG_MURAL = ['assets/products/daitsu-bomba-calor.png'];
-const HEATANK_IMG_CHAO  = ['assets/products/daitsu-heatank-chao-1.png', 'assets/products/daitsu-heatank-chao-2.jpg', 'assets/products/daitsu-heatank-chao-3.jpg'];
+const HEATANK_IMG_MURAL = ['assets/products/daitsu-heatank-mural-1.jpg', 'assets/products/daitsu-heatank-mural-2.jpg', 'assets/products/daitsu-heatank-mural-3.jpg', 'assets/products/daitsu-heatank-mural-ambiente.jpg'];
+const HEATANK_IMG_CHAO  = ['assets/products/daitsu-heatank-chao-1.png', 'assets/products/daitsu-heatank-chao-2.jpg', 'assets/products/daitsu-heatank-chao-3.jpg', 'assets/products/daitsu-heatank-chao-ambiente.jpg'];
 
 function heatank(model, cap, inst, solar) {
   const chao = inst === 'Chão';
