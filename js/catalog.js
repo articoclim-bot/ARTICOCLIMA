@@ -1356,6 +1356,40 @@ function nuosSplit(cap, inst, cop, tempo, agua, perfil, dims, imgs) {
   };
 }
 
+/* Daitsu Heatank V4.1 — página do produto Daitsu (sem ficha técnica por modelo: faltam COP, dimensões e perfil) */
+const HEATANK_IMG = ['assets/products/daitsu-bomba-calor.png'];
+
+function heatank(model, cap, inst, solar) {
+  const chao = inst === 'Chão';
+  return {
+    id: 'daitsu-' + model.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    brand: 'daitsu', series: solar ? 'Heatank V4.1 Solar' : 'Heatank V4.1', model,
+    capacity: cap, energyClass: 'A++',
+    image: HEATANK_IMG[0], images: HEATANK_IMG,
+    colors: [{ name: 'Branco', hex: '#EFEFEF' }],
+    tagline: solar ? 'Bomba de calor AQS · Versão solar' : 'Bomba de calor AQS · Monobloco',
+    features: [
+      chao ? (cap >= 300 ? 'Instalação de chão — grande capacidade' : 'Instalação de chão — capacidade familiar') : 'Instalação de parede — ideal para espaços reduzidos',
+      ...(solar ? ['Versão SOLAR — para ligar a painéis solares térmicos'] : []),
+      'Funciona com ar exterior entre -5 e 43 °C',
+      'Tecnologia inverter',
+      'Refrigerante natural R290',
+      'Wi-Fi opcional — App HITemp',
+      'Ligação Modbus',
+      'Isolamento em poliuretano de grande espessura — perda mínima de calor',
+      'Resistência elétrica de 1,5 kW com termóstato de segurança',
+      'Inclui válvula de segurança (pressão e temperatura) e tabuleiro de condensados',
+      'Ânodo de magnésio anti-corrosão',
+    ],
+    specs: [
+      { label: 'Instalação', val: inst },
+      { label: 'Volume', val: cap + ' L' },
+      { label: 'Resistência aux.', val: '1,5 kW' },
+      { label: 'Refrigerante', val: 'R290' },
+    ],
+  };
+}
+
 /* COP e tempos com ar a 14 °C (EN 16147), para comparar marcas nas mesmas condições */
 const HEATPUMP_PRODUCTS = [
   compress5000('CS5000DW 100 W', 100, 'Parede', 'M',  '3,4', '1379 × 520 × 538 mm', false),
@@ -1368,6 +1402,11 @@ const HEATPUMP_PRODUCTS = [
   nuosSplit(150, 'Parede', '3,82', '3h35', '183 L', 'L',  '1200 × 560 mm', NUOS_IMG_MURAL),
   nuosSplit(200, 'Parede', '3,82', '4h40', '253 L', 'L',  '1520 × 560 mm', NUOS_IMG_MURAL),
   nuosSplit(270, 'Chão',   '3,84', '6h39', '355 L', 'XL', '1665 × 600 mm', NUOS_IMG_CHAO),
+  heatank('AIHD 100L',       100, 'Parede', false),
+  heatank('AIHD 150L',       150, 'Parede', false),
+  heatank('AIHD 200L',       200, 'Chão',   false),
+  heatank('AIHD 300L',       300, 'Chão',   false),
+  heatank('AIHD 300L SOLAR', 300, 'Chão',   true),
 ];
 
 /* =============================================

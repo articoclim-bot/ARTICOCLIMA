@@ -1634,6 +1634,18 @@ addTranslationRows([
   ['Refrigerante', 'Refrigerant', 'Réfrigérant', 'Refrigerante', 'Kältemittel'],
   ['Serpentina solar', 'Solar coil', 'Serpentin solaire', 'Serpentín solar', 'Solar-Wärmetauscher'],
 
+  // Daitsu Heatank V4.1
+  ['Bomba de calor AQS · Versão solar', 'DHW heat pump · Solar version', 'Pompe à chaleur ECS · Version solaire', 'Bomba de calor ACS · Versión solar', 'Warmwasser-Wärmepumpe · Solar-Version'],
+  ['Versão SOLAR — para ligar a painéis solares térmicos', 'SOLAR version — for connecting solar thermal panels', 'Version SOLAR — pour raccorder des panneaux solaires thermiques', 'Versión SOLAR — para conectar paneles solares térmicos', 'SOLAR-Version — zum Anschluss von Solarthermie-Kollektoren'],
+  ['Funciona com ar exterior entre -5 e 43 °C', 'Works with outdoor air from -5 to 43 °C', 'Fonctionne avec un air extérieur de -5 à 43 °C', 'Funciona con aire exterior de -5 a 43 °C', 'Funktioniert bei Außenluft von -5 bis 43 °C'],
+  ['Refrigerante natural R290', 'Natural refrigerant R290', 'Réfrigérant naturel R290', 'Refrigerante natural R290', 'Natürliches Kältemittel R290'],
+  ['Wi-Fi opcional — App HITemp', 'Optional Wi-Fi — HITemp app', 'Wi-Fi en option — appli HITemp', 'Wi-Fi opcional — app HITemp', 'WLAN optional — HITemp-App'],
+  ['Ligação Modbus', 'Modbus connection', 'Connexion Modbus', 'Conexión Modbus', 'Modbus-Anbindung'],
+  ['Isolamento em poliuretano de grande espessura — perda mínima de calor', 'Thick polyurethane insulation — minimal heat loss', 'Isolation épaisse en polyuréthane — pertes de chaleur minimales', 'Aislamiento de poliuretano de gran espesor — mínima pérdida de calor', 'Dicke Polyurethan-Dämmung — minimaler Wärmeverlust'],
+  ['Resistência elétrica de 1,5 kW com termóstato de segurança', '1.5 kW electric heater with safety thermostat', 'Résistance électrique de 1,5 kW avec thermostat de sécurité', 'Resistencia eléctrica de 1,5 kW con termostato de seguridad', '1,5-kW-Heizstab mit Sicherheitsthermostat'],
+  ['Inclui válvula de segurança (pressão e temperatura) e tabuleiro de condensados', 'Includes safety valve (pressure and temperature) and condensate tray', 'Soupape de sécurité (pression et température) et bac à condensats inclus', 'Incluye válvula de seguridad (presión y temperatura) y bandeja de condensados', 'Inklusive Sicherheitsventil (Druck und Temperatur) und Kondensatwanne'],
+  ['Ânodo de magnésio anti-corrosão', 'Anti-corrosion magnesium anode', 'Anode en magnésium anticorrosion', 'Ánodo de magnesio anticorrosión', 'Magnesium-Schutzanode gegen Korrosion'],
+
   // Catálogo solar
   ['Sistemas solares para Águas Quentes Sanitárias — Bosch. Coletores planos para máxima eficiência.', 'Solar systems for domestic hot water — Bosch. Flat-plate collectors for maximum efficiency.', "Systèmes solaires pour l'eau chaude sanitaire — Bosch. Capteurs plans pour une efficacité maximale.", 'Sistemas solares para agua caliente sanitaria — Bosch. Colectores planos para la máxima eficiencia.', 'Solaranlagen für Warmwasser — Bosch. Flachkollektoren für maximale Effizienz.'],
 
