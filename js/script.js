@@ -89,7 +89,9 @@ function $q(sel) { return document.querySelector(sel); }
    ============================================= */
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', e => {
-    const target = document.querySelector(link.getAttribute('href'));
+    const href = link.getAttribute('href');
+    if (href.length < 2) return; // "#" sozinho (ex.: "Catálogos" no menu) só abre o submenu
+    const target = document.querySelector(href);
     if (!target) return;
     e.preventDefault();
     const offset = 100; // altura do header
