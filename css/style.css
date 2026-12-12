@@ -521,7 +521,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background-position: center top;
   position: relative;
   border-color: transparent;
-  min-height: 420px;
+  min-height: 540px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -544,6 +544,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   pointer-events: none;
 }
 .service-card--bg-img > * { position: relative; z-index: 1; }
+/* Fila sempre com a mesma altura (540px): o texto escondido dos cartões fechados mantém a
+   largura do cartão aberto, para não ganhar linhas (e altura) durante a animação.
+   Só cresce com o formulário "Agendar" aberto. No telemóvel esta regra não tem efeito. */
+.service-card--bg-img > :not(h3) { min-width: min(340px, calc(100vw - 460px)); }
 .service-card--bg-img .service-card__icon {
   background: var(--primary);
   color: #fff;
@@ -700,6 +704,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
+/* Filas com menos de 4 marcas (solar, bombas de calor): centradas, cartões do mesmo tamanho */
+.brands__row--center {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.brands__row--center > .brand-card { flex: 0 0 calc((100% - 3 * 24px) / 4); }
 
 .brand-card {
   background: var(--white);
@@ -751,6 +762,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 @media (max-width: 720px) {
   .brands__row { gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  .brands__row--center > .brand-card { flex-basis: calc((100% - 12px) / 2); }
   .brand-card { padding: 20px 16px; }
   .container { padding: 0 20px; }
 }
@@ -2806,12 +2818,17 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
    CATALOGS CTA (index.html)
    ============================================= */
 .catalogs-cta { background: var(--white); }
+/* 4 cartões, sempre centrados: lado a lado no computador, 2 + 2 em ecrãs médios, 1 por linha no telemóvel */
 .catalogs-cta__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 24px;
   margin-top: 40px;
+}
+.catalogs-cta__grid > .catalogs-cta__card { flex: 1 1 260px; max-width: 320px; }
+@media (max-width: 1240px) {
+  .catalogs-cta__grid { max-width: 720px; margin-left: auto; margin-right: auto; }
 }
 .catalogs-cta__card {
   display: flex;
