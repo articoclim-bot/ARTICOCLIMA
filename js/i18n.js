@@ -1726,7 +1726,7 @@ addTranslationRows([
   ['Envie-nos o resumo da sua simulação. Respondemos brevemente.', 'Send us your simulation summary. We will reply shortly.', 'Envoyez-nous le résumé de votre simulation. Nous vous répondrons rapidement.', 'Envíenos el resumen de su simulación. Le responderemos en breve.', 'Senden Sie uns die Zusammenfassung Ihrer Simulation. Wir antworten in Kürze.'],
   ['Telemóvel ou Email', 'Mobile or Email', 'Mobile ou email', 'Móvil o email', 'Handy oder E-Mail'],
   ['Zona / Localidade', 'Area / Town', 'Zone / Localité', 'Zona / Localidad', 'Gebiet / Ort'],
-  ['Ex: Lisboa, Sintra, Cascais…', 'E.g. Lisbon, Sintra, Cascais…', 'Ex. : Lisbonne, Sintra, Cascais…', 'Ej.: Lisboa, Sintra, Cascais…', 'z. B. Lissabon, Sintra, Cascais…'],
+  ['Ex: Tavira, Faro, Olhão…', 'E.g. Tavira, Faro, Olhão…', 'Ex. : Tavira, Faro, Olhão…', 'Ej.: Tavira, Faro, Olhão…', 'z. B. Tavira, Faro, Olhão…'],
   ['Enviar pelo WhatsApp', 'Send via WhatsApp', 'Envoyer par WhatsApp', 'Enviar por WhatsApp', 'Per WhatsApp senden'],
   ['Enviar por Email', 'Send by Email', 'Envoyer par email', 'Enviar por email', 'Per E-Mail senden'],
   ['🔒 Os seus dados são usados exclusivamente para responder ao seu pedido.', '🔒 Your data is used solely to respond to your request.', '🔒 Vos données sont utilisées uniquement pour répondre à votre demande.', '🔒 Sus datos se utilizan exclusivamente para responder a su solicitud.', '🔒 Ihre Daten werden ausschließlich zur Beantwortung Ihrer Anfrage verwendet.'],
