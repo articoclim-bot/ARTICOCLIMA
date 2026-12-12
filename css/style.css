@@ -3467,3 +3467,64 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (max-width: 720px) {
   .series-card--info .series-card__img { height: 240px; }
 }
+
+/* =============================================
+   CATÁLOGO AC — UMA FILA POR MARCA (mesmo cartão das bombas de calor)
+   Cada marca numa fila que desliza para o lado; setas só quando há mais.
+   ============================================= */
+.catalog__scroll-wrap--rows > .catalog__arrow-btn { display: none; }
+.catalog__grid.catalog__grid--rows {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  align-items: stretch; /* cada fila fica com a largura da página (e desliza por dentro) */
+  overflow: visible;
+  scroll-snap-type: none;
+  padding-bottom: 0;
+}
+.catalog-row { min-width: 0; }
+.catalog-row__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.catalog-row__title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin: 0;
+}
+.catalog-row__count { font-size: .85rem; color: var(--gray); }
+.catalog-row__wrap { position: relative; }
+.catalog-row__track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+.catalog-row__track::-webkit-scrollbar { display: none; }
+.catalog-row__track > .series-card.series-card--info {
+  flex: 0 0 340px;
+  max-width: none;
+  scroll-snap-align: start;
+}
+.catalog-row .series-card.series-card--info .series-card__img { height: 220px; }
+.catalog-row__arrow { top: 110px; }
+.catalog-row__arrow[hidden] { display: none; }
+.series-card--info .sc-compare-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  background: rgba(255, 255, 255, .92);
+}
+.series-card--info .series-card__color-label { color: var(--gray); }
+@media (max-width: 720px) {
+  .catalog-row__track > .series-card.series-card--info { flex-basis: 82vw; }
+  .catalog-row .series-card.series-card--info .series-card__img { height: 200px; }
+  .catalog-row__arrow { top: 100px; }
+}

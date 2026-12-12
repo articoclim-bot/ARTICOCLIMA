@@ -1999,3 +1999,9 @@ addTranslationRows([
 addTranslationRows([
   ['Ver equipamentos →', 'See equipment →', 'Voir les équipements →', 'Ver equipos →', 'Geräte ansehen →'],
 ]);
+
+// ── Catálogo AC por marca: contador de modelos em cada fila ──
+addTranslationRows([
+  ['modelo', 'model', 'modèle', 'modelo', 'Modell'],
+  ['modelos', 'models', 'modèles', 'modelos', 'Modelle'],
+]);

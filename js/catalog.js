@@ -562,7 +562,16 @@ function seriesKey(p) {
 /* =============================================
    SERIES CARD TEMPLATE
    ============================================= */
-function seriesCardHTML(group) {
+/* Link do WhatsApp com o modelo e a potência já escritos (mesma mensagem da janela de detalhes) */
+function acWaLink(p) {
+  return 'https://wa.me/351964501776?text=' + encodeURIComponent(
+    `${tr('Olá ARTICOCLIMA! 👋')}\n` +
+    `${tr('Tenho interesse no modelo')} ${BRAND_LABEL[p.brand]} ${p.series} ${p.model} (${formatBtu(p.btu)}).\n` +
+    tr('Podiam dar-me mais informações e disponibilidade?')
+  );
+}
+
+function seriesCardHTML(group, info) {
   const first = group[0];
   const sk = seriesKey(first);
 
@@ -576,6 +585,41 @@ function seriesCardHTML(group) {
     : '';
 
   const tagline = first.tech.map(x => `<span>${x}</span>`).join(' · ');
+
+  /* Cartão com a informação sempre à vista (igual ao das bombas de calor e dos painéis solares) */
+  if (info) {
+    const badges = (first.isNew || first.notice) ? `
+        <div class="badge-new-row">
+          ${first.isNew ? `<span class="badge-new">Novo Modelo</span>
+          ${first.compareWith ? `<button class="badge-whats-new" data-compare="${sk}">O que tem de novo?</button>` : ''}` : ''}
+          ${first.notice ? `<span class="badge-notice">${first.notice}</span>` : ''}
+        </div>` : '';
+    return `
+    <article class="series-card series-card--info" data-brand="${first.brand}" data-btus="${group.map(p => p.btu).join(',')}" data-sk="${sk}">
+      <div class="series-card__img">${badges}
+        <button class="sc-compare-btn" data-sk="${sk}">+ Comparar</button>
+        <img src="${first.image}" alt="${BRAND_LABEL[first.brand]} ${first.series}" class="series-card__photo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="series-card__fallback" style="display:none">${AC_ICON}</div>
+      </div>
+      <div class="series-card__info">
+        <span class="series-card__brand">${BRAND_LABEL[first.brand]}</span>
+        <h3 class="series-card__name">${first.series}</h3>
+        <p class="series-card__tagline">${tagline}</p>
+        <div class="series-card__meta">
+          <span id="sc-energy-${sk}">${energyBadge(first.energyCool)}</span>
+          <div class="btu-pills">${btuPills}</div>
+        </div>${hasColors ? `
+        <div class="series-card__color-row">
+          <span class="series-card__color-label">Cores</span>
+          <div class="series-card__color-dots">${colorDots}</div>
+        </div>` : ''}
+        <div class="series-card__footer">
+          <button class="btn btn--primary btn--sm sc-detail-btn" data-sk="${sk}" data-idx="0">Ver detalhes →</button>
+          <a class="series-card__quote" id="sc-quote-${sk}" href="${acWaLink(first)}" target="_blank" rel="noopener">${waIcon(15)} Pedir orçamento →</a>
+        </div>
+      </div>
+    </article>`;
+  }
 
   return `
     <article class="series-card" data-brand="${first.brand}" data-btus="${group.map(p => p.btu).join(',')}" data-sk="${sk}">
@@ -758,6 +802,36 @@ function modalHTML(p) {
 
   if (!grid) return;
 
+  /* Uma fila por marca: a grelha deixa de deslizar como um todo; cada fila desliza sozinha */
+  grid.classList.add('catalog__grid--rows');
+  grid.parentElement.classList.add('catalog__scroll-wrap--rows');
+  const BRAND_ORDER = [...brandTabs].map(t => t.dataset.brand).filter(b => b !== 'all');
+
+  function rowHTML(brand, groups) {
+    const n = groups.length;
+    return `
+      <section class="catalog-row" data-brand="${brand}">
+        <div class="catalog-row__head">
+          <h2 class="catalog-row__title">${BRAND_LABEL[brand] || brand}</h2>
+          <span class="catalog-row__count">${n} <span>${n === 1 ? 'modelo' : 'modelos'}</span></span>
+        </div>
+        <div class="catalog-row__wrap">
+          <button class="catalog__arrow-btn catalog__arrow-btn--left catalog-row__arrow" data-dir="-1" aria-label="Modelos anteriores" hidden>‹</button>
+          <div class="catalog-row__track">${groups.map(g => seriesCardHTML(g, true)).join('')}</div>
+          <button class="catalog__arrow-btn catalog__arrow-btn--right catalog-row__arrow" data-dir="1" aria-label="Ver mais modelos" hidden>›</button>
+        </div>
+      </section>`;
+  }
+
+  /* Setas só quando há mais modelos para esse lado */
+  function updateRowArrows(row) {
+    const t = row.querySelector('.catalog-row__track');
+    const [l, r] = row.querySelectorAll('.catalog-row__arrow');
+    const max = t.scrollWidth - t.clientWidth;
+    l.hidden = t.scrollLeft <= 4;
+    r.hidden = max <= 4 || t.scrollLeft >= max - 4;
+  }
+
   const allGroups = groupBySeries(PRODUCTS);
   let activeBrand = 'all';
   let activeBtu   = 'all';
@@ -918,12 +992,35 @@ function modalHTML(p) {
       grid.innerHTML = `<p class="catalog__empty">Nenhum modelo encontrado com os filtros selecionados.</p>`;
       return;
     }
-    grid.innerHTML = filtered.map(seriesCardHTML).join('');
+    const order = [...new Set([...BRAND_ORDER, ...filtered.map(g => g[0].brand)])];
+    grid.innerHTML = order.map(b => {
+      const gs = filtered.filter(g => g[0].brand === b);
+      return gs.length ? rowHTML(b, gs) : '';
+    }).join('');
     syncCompareButtons();
+    requestAnimationFrame(() => grid.querySelectorAll('.catalog-row').forEach(updateRowArrows));
   }
 
   /* ---- Card interactions (event delegation) ---- */
   grid.addEventListener('click', e => {
+    /* Setas de cada fila */
+    const arrow = e.target.closest('.catalog-row__arrow');
+    if (arrow) {
+      const track = arrow.parentElement.querySelector('.catalog-row__track');
+      const card = track.querySelector('.series-card');
+      track.scrollBy({ left: Number(arrow.dataset.dir) * (card ? card.offsetWidth + 20 : 340), behavior: 'smooth' });
+      return;
+    }
+
+    /* Clicar na foto abre os detalhes da potência escolhida */
+    const photo = e.target.closest('.series-card--info .series-card__img');
+    if (photo && !e.target.closest('button, a')) {
+      const btn = photo.closest('.series-card').querySelector('.sc-detail-btn');
+      const group = allGroups.find(g => seriesKey(g[0]) === btn.dataset.sk);
+      if (group) openModal(group[parseInt(btn.dataset.idx, 10)].id);
+      return;
+    }
+
     /* Mobile: tap on card toggles the description overlay */
     if (window.matchMedia('(max-width: 720px)').matches) {
       const card = e.target.closest('.series-card');
@@ -964,6 +1061,10 @@ function modalHTML(p) {
 
       const detailBtn = grid.querySelector(`.sc-detail-btn[data-sk="${sk}"]`);
       if (detailBtn) detailBtn.dataset.idx = idx;
+
+      /* "Pedir orçamento" passa a levar a potência escolhida */
+      const quote = document.getElementById(`sc-quote-${sk}`);
+      if (quote) quote.href = acWaLink(p);
       return;
     }
 
@@ -989,6 +1090,10 @@ function modalHTML(p) {
     }
 
   });
+
+  /* Setas das filas: atualizar ao deslizar e ao mudar o tamanho da janela */
+  grid.addEventListener('scroll', e => { const row = e.target.closest && e.target.closest('.catalog-row'); if (row) updateRowArrows(row); }, true);
+  window.addEventListener('resize', () => grid.querySelectorAll('.catalog-row').forEach(updateRowArrows));
 
   /* ---- Filters ---- */
   brandTabs.forEach(tab => {
