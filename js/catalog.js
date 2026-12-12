@@ -518,6 +518,10 @@ const AC_ICON = `<svg viewBox="0 0 96 44" width="96" height="44" fill="none" str
   <line x1="76" y1="34" x2="76" y2="40"/>
 </svg>`;
 
+/* Ícone do WhatsApp para os cartões dos catálogos */
+const WA_PATH = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
+function waIcon(size) { return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" aria-hidden="true"><path d="${WA_PATH}"/></svg>`; }
+
 function energyBadge(cls) {
   if (!cls) return '';   /* classe ainda por confirmar → sem selo */
   const m = ENERGY_META[cls] || { cls: 'energy--a', label: cls };
@@ -1476,13 +1480,46 @@ function solarSeriesKey(p) {
 /* =============================================
    SOLAR — CARD TEMPLATE
    ============================================= */
-function solarSeriesCardHTML(group) {
+/* Link do WhatsApp com o equipamento já escrito (mesma mensagem da janela de detalhes) */
+function aqsWaLink(p) {
+  return 'https://wa.me/351964501776?text=' + encodeURIComponent(
+    `${tr('Olá ARTICOCLIMA! 👋')}\n` +
+    `${tr('Tenho interesse no')} ${BRAND_LABEL[p.brand]} ${p.series} — ${p.model} (${p.capacity}L).\n` +
+    tr('Podiam dar-me mais informações e disponibilidade?')
+  );
+}
+
+function solarSeriesCardHTML(group, info) {
   const first = group[0];
   const sk = solarSeriesKey(first);
 
   const capPills = group.map((p, i) =>
     `<button class="btu-pill${i === 0 ? ' active' : ''}" data-sk="${sk}" data-idx="${i}">${p.capacity}L</button>`
   ).join('');
+
+  /* Cartão com a informação sempre à vista: foto nítida em cima, texto e botões por baixo */
+  if (info) {
+    return `
+    <article class="series-card series-card--info" data-brand="${first.brand}" data-sk="${sk}">
+      <div class="series-card__img">
+        <img src="${first.image}" alt="${BRAND_LABEL[first.brand]} ${first.series}" class="series-card__photo" id="sc-img-${sk}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="series-card__fallback" style="display:none">${SOLAR_ICON}</div>
+      </div>
+      <div class="series-card__info">
+        <span class="series-card__brand">${BRAND_LABEL[first.brand]}</span>
+        <h3 class="series-card__name">${first.series}</h3>
+        <p class="series-card__tagline">${first.tagline}</p>
+        <div class="series-card__meta">
+          <span id="sc-energy-${sk}">${energyBadge(first.energyClass)}</span>
+          <div class="btu-pills">${capPills}</div>
+        </div>
+        <div class="series-card__footer">
+          <button class="btn btn--primary btn--sm sc-detail-btn" data-sk="${sk}" data-idx="0">Ver detalhes →</button>
+          <a class="series-card__quote" id="sc-quote-${sk}" href="${aqsWaLink(first)}" target="_blank" rel="noopener">${waIcon(15)} Pedir orçamento →</a>
+        </div>
+      </div>
+    </article>`;
+  }
 
   return `
     <article class="series-card" data-brand="${first.brand}" data-sk="${sk}">
@@ -1579,7 +1616,7 @@ function solarModalHTML(p) {
 /* =============================================
    CATÁLOGOS AQS (SOLAR E BOMBAS DE CALOR) — INIT
    ============================================= */
-function initAqsCatalog(gridId, products) {
+function initAqsCatalog(gridId, products, opts = {}) {
   const grid      = document.getElementById(gridId);
   const modal     = document.getElementById('catalogModal');
   const modalBody = document.getElementById('modalBody');
@@ -1587,6 +1624,12 @@ function initAqsCatalog(gridId, products) {
   const brandTabs = document.querySelectorAll('.ctab');
 
   if (!grid) return;
+
+  /* Cartões com informação à vista: grelha que se ajusta à largura, sem setas */
+  if (opts.info) {
+    grid.classList.add('catalog__grid--info');
+    grid.parentElement.classList.add('catalog__scroll-wrap--info');
+  }
 
   const allGroups = groupBySolarSeries(products);
   let activeBrand = 'all';
@@ -1599,10 +1642,19 @@ function initAqsCatalog(gridId, products) {
       grid.innerHTML = `<p class="catalog__empty">Nenhum modelo encontrado.</p>`;
       return;
     }
-    grid.innerHTML = filtered.map(solarSeriesCardHTML).join('');
+    grid.innerHTML = filtered.map(g => solarSeriesCardHTML(g, opts.info)).join('');
   }
 
   grid.addEventListener('click', e => {
+    /* Cartão com informação à vista: clicar na foto abre os detalhes do volume escolhido */
+    const photo = e.target.closest('.series-card--info .series-card__img');
+    if (photo) {
+      const btn = photo.closest('.series-card').querySelector('.sc-detail-btn');
+      const group = allGroups.find(g => solarSeriesKey(g[0]) === btn.dataset.sk);
+      if (group) openSolarModal(group[parseInt(btn.dataset.idx, 10)].id);
+      return;
+    }
+
     /* Mobile: tap on card toggles the description overlay */
     if (window.matchMedia('(max-width: 720px)').matches) {
       const card = e.target.closest('.series-card');
@@ -1639,6 +1691,9 @@ function initAqsCatalog(gridId, products) {
         /* sync detail button idx */
         const detailBtn = grid.querySelector(`.sc-detail-btn[data-sk="${sk}"]`);
         if (detailBtn) detailBtn.dataset.idx = idx;
+        /* "Pedir orçamento" passa a levar o volume escolhido */
+        const quote = document.getElementById('sc-quote-' + sk);
+        if (quote) quote.href = aqsWaLink(p);
       }
       return;
     }
@@ -1735,5 +1790,5 @@ function initAqsCatalog(gridId, products) {
   render();
 }
 
-initAqsCatalog('solarGrid', SOLAR_PRODUCTS);
-initAqsCatalog('heatpumpGrid', HEATPUMP_PRODUCTS);
+initAqsCatalog('solarGrid', SOLAR_PRODUCTS, { info: true });
+initAqsCatalog('heatpumpGrid', HEATPUMP_PRODUCTS, { info: true });
