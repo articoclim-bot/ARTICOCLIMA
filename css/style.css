@@ -680,6 +680,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
    BRANDS / MARCAS
    ============================================= */
 .brands { background: var(--off-white); }
+/* As Marcas vêm logo a seguir aos Serviços, com o mesmo fundo: sem espaço em cima,
+   senão o branco acima do título ficava o dobro do das outras secções (96px) */
+#marcas { padding-top: 0; }
 
 .brands__group { margin-bottom: 0; }
 
@@ -714,33 +717,26 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .brands__row--center > .brand-card { flex: 0 0 calc((100% - 3 * 24px) / 4); }
 
+/* Marcas — minimalista: só o logótipo (sem caixa) e "Ver equipamentos →" por baixo */
 .brand-card {
-  background: var(--white);
-  border: 1px solid var(--gray-light);
-  border-radius: 0;
-  padding: 28px 36px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 100px;
-  transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+  gap: 14px;
+  padding: 16px 12px;
+  text-decoration: none;
+  cursor: pointer;
 }
-.brand-card:hover {
-  box-shadow: var(--shadow);
-  transform: translateY(-4px);
-  border-color: var(--primary);
-}
-
 .brand-card__logo {
-  width: min(220px, 70%);
-  height: 80px;
+  width: min(200px, 80%);
+  height: 56px;
   object-fit: contain;
   object-position: center;
+  mix-blend-mode: multiply; /* o fundo branco dos logótipos .jpg funde-se com o fundo da secção */
   transition: transform var(--transition);
 }
-.brand-card:hover .brand-card__logo {
-  transform: scale(1.05);
-}
+.brand-card:hover .brand-card__logo { transform: translateY(-3px); }
+/* (estes 3 também servem o logótipo Samsung do guia de marcas) */
 .brand-card__logo--daikin {
   width: min(280px, 80%);
   height: 80px;
@@ -753,19 +749,24 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   width: min(300px, 92%);
   height: auto;
 }
-
-.brand-card--link {
-  text-decoration: none;
-  flex-direction: column;
-  gap: 10px;
-  cursor: pointer;
+.brand-card .brand-card__logo--daikin { width: min(230px, 90%); height: 56px; }
+.brand-card .brand-card__logo--daitsu { width: min(150px, 70%); height: 56px; }
+.brand-card .brand-card__logo--samsung { width: min(230px, 92%); height: 56px; }
+.brand-card__more {
+  font-size: .85rem;
+  white-space: nowrap; /* a seta fica sempre na mesma linha */
+  text-align: center;
+  color: var(--gray);
+  transition: color var(--transition);
 }
+.brand-card:hover .brand-card__more { color: var(--primary); }
 
 
 @media (max-width: 720px) {
   .brands__row { gap: 12px; grid-template-columns: repeat(2, 1fr); }
   .brands__row--center > .brand-card { flex-basis: calc((100% - 12px) / 2); }
-  .brand-card { padding: 20px 16px; }
+  .brand-card { padding: 14px 0; gap: 10px; }
+  .brand-card__more { font-size: .8rem; }
   .container { padding: 0 20px; }
 }
 

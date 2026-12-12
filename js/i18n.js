@@ -1994,3 +1994,8 @@ addTranslationRows([
   ['Gás natural', 'Natural gas', 'Gaz naturel', 'Gas natural', 'Erdgas'],
   ['Padrão', 'Standard', 'Standard', 'Estándar', 'Standard'],
 ]);
+
+// ── Marcas (página inicial) ──
+addTranslationRows([
+  ['Ver equipamentos →', 'See equipment →', 'Voir les équipements →', 'Ver equipos →', 'Geräte ansehen →'],
+]);
