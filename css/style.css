@@ -151,8 +151,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   -webkit-backdrop-filter: none;
   border-bottom-color: transparent;
 }
-.header--transparent:not(.scrolled) .nav__toggle span { background: #fff; }
-.header--transparent:not(.scrolled) .nav__logo svg { filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(255,255,255,.25)); }
+.header--transparent:not(.scrolled) .nav__toggle span { background: var(--primary); }
+.header--transparent:not(.scrolled) .nav__logo svg { filter: drop-shadow(0 0 10px rgba(249,115,22,.40)); }
 
 .nav {
   display: flex;
@@ -175,6 +175,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .nav__logo:hover svg {
   filter: drop-shadow(0 0 18px rgba(249,115,22,.70));
 }
+/* Cabeçalho claro (depois de descer, e nas outras páginas): logótipo a preto. No topo da página inicial fica laranja (regra mais acima). */
+.header .nav__logo svg { filter: brightness(0); }
 
 /* Menu lateral — ocupa só parte do ecrã; a página continua visível ao lado */
 .nav__menu {
@@ -3385,3 +3387,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   font-weight: 600;
   cursor: pointer;
 }
+
+/* ── Ícones SVG (Lucide · licença ISC): traço fino, cor única ── */
+.ico { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.why-card__icon, .contact-card__icon, .catalogs-cta__icon, .nav__mega-icon, .benefit-card__icon, .faq-category__icon, .hig-card__report-icon, .leg-alert__icon, .sim-multi-suggest__icon, .ico--brand { color: var(--primary); line-height: 1; }
+.chat-topbar__av, .msg__av { color: #fff; }

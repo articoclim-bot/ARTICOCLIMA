@@ -27,7 +27,9 @@ const TRANSLATIONS = {
     'Climatização que': 'Air Conditioning that',
     'Faz a Diferença': 'Makes the Difference',
     '🔍 Simular Instalação →': '🔍 Simulate Installation →',
+    'Simular Instalação →': 'Simulate Installation →',
     '📞 Ligar Agora': '📞 Call Now',
+    'Ligar Agora': 'Call Now',
     'Clientes': 'Clients',
     'Anos de Experiência': 'Years of Experience',
     'Satisfação': 'Satisfaction',
@@ -143,6 +145,7 @@ const TRANSLATIONS = {
     'WindFree™ sem correntes de ar frio': 'WindFree™ without cold air currents',
     'Ainda tem dúvidas? O nosso simulador calcula a potência certa e sugere o equipamento ideal para a sua casa.': 'Still have questions? Our simulator calculates the right capacity and suggests the ideal equipment for your home.',
     '🔍 Vamos Simular! →': '🔍 Let\'s Simulate! →',
+    'Vamos Simular! →': 'Let\'s Simulate! →',
 
     // ── REVIEWS ──
     'Clientes reais, palavras reais': 'Real clients, real words',
@@ -153,6 +156,7 @@ const TRANSLATIONS = {
 
     // ── SOLAR BENEFITS ──
     '☀️ Energia Solar · Algarve': '☀️ Solar Energy · Algarve',
+    'Energia Solar · Algarve': 'Solar Energy · Algarve',
     '+300 dias de sol por ano.': '+300 days of sunshine per year.',
     'Aproveite-os.': 'Make the most of it.',
     'O Algarve é um dos locais mais privilegiados da Europa para energia solar. Cada sistema AQS que instalamos é um passo para uma casa mais autónoma e uma fatura mais leve.': 'The Algarve is one of Europe\'s most privileged locations for solar energy. Every AQS system we install is a step towards a more self-sufficient home and a lighter energy bill.',
@@ -165,7 +169,9 @@ const TRANSLATIONS = {
     'Energia limpa': 'Clean energy',
     'O sol aquece a água: menos eletricidade ou gás e menos emissões de CO₂': 'The sun heats your water: less electricity or gas and lower CO₂ emissions',
     '☀️ Ver Sistemas Solares →': '☀️ View Solar Systems →',
+    'Ver Sistemas Solares →': 'View Solar Systems →',
     '⚡ Ver Retorno Solar →': '⚡ See Solar Savings →',
+    'Ver Retorno Solar →': 'See Solar Savings →',
 
     // ── CONTACT ──
     'Fale Connosco': 'Contact Us',
@@ -189,6 +195,7 @@ const TRANSLATIONS = {
     'Ver Poupança no AC': 'See AC Savings',
     'Ver Poupança no AC →': 'See AC Savings →',
     '⚡ Ver Poupança no AC →': '⚡ See AC Savings →',
+    'Ver Poupança no AC →': 'See AC Savings →',
     'Substitua e poupe em energia': 'Replace and save on energy',
 
     // ── RECRUTAMENTO ──
@@ -215,6 +222,7 @@ const TRANSLATIONS = {
     'Outra': 'Other',
     'Enviar Pedido →': 'Send Request →',
     '✅ Pedido enviado! Entraremos em contacto brevemente.': '✅ Request sent! We will be in touch shortly.',
+    'Pedido enviado! Entraremos em contacto brevemente.': 'Request sent! We will be in touch shortly.',
 
     // ── SIMULATOR ──
     'Ferramenta Online': 'Online Tool',
@@ -377,7 +385,9 @@ const TRANSLATIONS = {
     'Climatização que': 'Climatisation qui',
     'Faz a Diferença': 'Fait la Différence',
     '🔍 Simular Instalação →': '🔍 Simuler l\'Installation →',
+    'Simular Instalação →': 'Simuler l\'Installation →',
     '📞 Ligar Agora': '📞 Appeler Maintenant',
+    'Ligar Agora': 'Appeler Maintenant',
     'Clientes': 'Clients',
     'Anos de Experiência': 'Ans d\'Expérience',
     'Satisfação': 'Satisfaction',
@@ -493,6 +503,7 @@ const TRANSLATIONS = {
     'WindFree™ sem correntes de ar frio': 'WindFree™ sans courants d\'air froid',
     'Ainda tem dúvidas? O nosso simulador calcula a potência certa e sugere o equipamento ideal para a sua casa.': 'Vous avez encore des doutes ? Notre simulateur calcule la puissance correcte et suggère l\'équipement idéal pour votre maison.',
     '🔍 Vamos Simular! →': '🔍 Simulons ! →',
+    'Vamos Simular! →': 'Simulons ! →',
 
     // ── REVIEWS ──
     'Clientes reais, palavras reais': 'Vrais clients, vrais mots',
@@ -503,6 +514,7 @@ const TRANSLATIONS = {
 
     // ── SOLAR BENEFITS ──
     '☀️ Energia Solar · Algarve': '☀️ Énergie Solaire · Algarve',
+    'Energia Solar · Algarve': 'Énergie Solaire · Algarve',
     '+300 dias de sol por ano.': '+300 jours de soleil par an.',
     'Aproveite-os.': 'Profitez-en.',
     'O Algarve é um dos locais mais privilegiados da Europa para energia solar. Cada sistema AQS que instalamos é um passo para uma casa mais autónoma e uma fatura mais leve.': 'L\'Algarve est l\'un des endroits les plus privilégiés d\'Europe pour l\'énergie solaire. Chaque système ECS que nous installons est un pas vers une maison plus autonome et une facture allégée.',
@@ -515,7 +527,9 @@ const TRANSLATIONS = {
     'Energia limpa': 'Énergie propre',
     'O sol aquece a água: menos eletricidade ou gás e menos emissões de CO₂': 'Le soleil chauffe votre eau : moins d\'électricité ou de gaz et moins d\'émissions de CO₂',
     '☀️ Ver Sistemas Solares →': '☀️ Voir les systèmes solaires →',
+    'Ver Sistemas Solares →': 'Voir les systèmes solaires →',
     '⚡ Ver Retorno Solar →': '⚡ Voir les économies solaires →',
+    'Ver Retorno Solar →': 'Voir les économies solaires →',
 
     // ── CONTACT ──
     'Fale Connosco': 'Nous Contacter',
@@ -539,6 +553,7 @@ const TRANSLATIONS = {
     'Ver Poupança no AC': 'Voir les Économies AC',
     'Ver Poupança no AC →': 'Voir les Économies AC →',
     '⚡ Ver Poupança no AC →': '⚡ Voir les Économies AC →',
+    'Ver Poupança no AC →': 'Voir les Économies AC →',
     'Substitua e poupe em energia': 'Remplacez et économisez sur l\'énergie',
 
     // ── RECRUTAMENTO ──
@@ -565,6 +580,7 @@ const TRANSLATIONS = {
     'Outra': 'Autre',
     'Enviar Pedido →': 'Envoyer la Demande →',
     '✅ Pedido enviado! Entraremos em contacto brevemente.': '✅ Demande envoyée ! Nous vous contacterons bientôt.',
+    'Pedido enviado! Entraremos em contacto brevemente.': 'Demande envoyée ! Nous vous contacterons bientôt.',
 
     // ── SIMULATOR ──
     'Ferramenta Online': 'Outil en Ligne',
@@ -727,7 +743,9 @@ const TRANSLATIONS = {
     'Climatização que': 'Climatización que',
     'Faz a Diferença': 'Marca la Diferencia',
     '🔍 Simular Instalação →': '🔍 Simular Instalación →',
+    'Simular Instalação →': 'Simular Instalación →',
     '📞 Ligar Agora': '📞 Llamar Ahora',
+    'Ligar Agora': 'Llamar Ahora',
     'Clientes': 'Clientes',
     'Anos de Experiência': 'Años de Experiencia',
     'Satisfação': 'Satisfacción',
@@ -843,6 +861,7 @@ const TRANSLATIONS = {
     'WindFree™ sem correntes de ar frio': 'WindFree™ sin corrientes de aire frío',
     'Ainda tem dúvidas? O nosso simulador calcula a potência certa e sugere o equipamento ideal para a sua casa.': '¿Todavía tiene dudas? Nuestro simulador calcula la potencia correcta y sugiere el equipo ideal para su casa.',
     '🔍 Vamos Simular! →': '🔍 ¡Vamos a Simular! →',
+    'Vamos Simular! →': '¡Vamos a Simular! →',
 
     // ── REVIEWS ──
     'Clientes reais, palavras reais': 'Clientes reales, palabras reales',
@@ -851,6 +870,7 @@ const TRANSLATIONS = {
     'Deixar Review →': 'Dejar Reseña →',
     'Ver Todas as Reviews no Google': 'Ver Todas las Reseñas en Google',
     '☀️ Energia Solar · Algarve': '☀️ Energía Solar · Algarve',
+    'Energia Solar · Algarve': 'Energía Solar · Algarve',
     '+300 dias de sol por ano.': '+300 días de sol al año.',
     'Aproveite-os.': 'Aprovéchelos.',
     'O Algarve é um dos locais mais privilegiados da Europa para energia solar. Cada sistema AQS que instalamos é um passo para uma casa mais autónoma e uma fatura mais leve.': 'El Algarve es uno de los lugares más privilegiados de Europa para la energía solar. Cada sistema ACS que instalamos es un paso hacia una casa más autónoma y una factura más ligera.',
@@ -863,7 +883,9 @@ const TRANSLATIONS = {
     'Energia limpa': 'Energía limpia',
     'O sol aquece a água: menos eletricidade ou gás e menos emissões de CO₂': 'El sol calienta el agua: menos electricidad o gas y menos emisiones de CO₂',
     '☀️ Ver Sistemas Solares →': '☀️ Ver sistemas solares →',
+    'Ver Sistemas Solares →': 'Ver sistemas solares →',
     '⚡ Ver Retorno Solar →': '⚡ Ver el ahorro solar →',
+    'Ver Retorno Solar →': 'Ver el ahorro solar →',
 
     // ── CONTACT ──
     'Fale Connosco': 'Contáctenos',
@@ -887,6 +909,7 @@ const TRANSLATIONS = {
     'Ver Poupança no AC': 'Ver Ahorro en AC',
     'Ver Poupança no AC →': 'Ver Ahorro en AC →',
     '⚡ Ver Poupança no AC →': '⚡ Ver Ahorro en AC →',
+    'Ver Poupança no AC →': 'Ver Ahorro en AC →',
     'Substitua e poupe em energia': 'Sustituya y ahorre en energía',
 
     // ── RECRUTAMENTO ──
@@ -913,6 +936,7 @@ const TRANSLATIONS = {
     'Outra': 'Otra',
     'Enviar Pedido →': 'Enviar Solicitud →',
     '✅ Pedido enviado! Entraremos em contacto brevemente.': '✅ ¡Solicitud enviada! Nos pondremos en contacto en breve.',
+    'Pedido enviado! Entraremos em contacto brevemente.': '¡Solicitud enviada! Nos pondremos en contacto en breve.',
 
     // ── SIMULATOR ──
     'Ferramenta Online': 'Herramienta Online',
@@ -1075,7 +1099,9 @@ const TRANSLATIONS = {
     'Climatização que': 'Klimaanlage die',
     'Faz a Diferença': 'Den Unterschied Macht',
     '🔍 Simular Instalação →': '🔍 Installation Simulieren →',
+    'Simular Instalação →': 'Installation Simulieren →',
     '📞 Ligar Agora': '📞 Jetzt Anrufen',
+    'Ligar Agora': 'Jetzt Anrufen',
     'Clientes': 'Kunden',
     'Anos de Experiência': 'Jahre Erfahrung',
     'Satisfação': 'Zufriedenheit',
@@ -1191,6 +1217,7 @@ const TRANSLATIONS = {
     'WindFree™ sem correntes de ar frio': 'WindFree™ ohne Kaltluftströme',
     'Ainda tem dúvidas? O nosso simulador calcula a potência certa e sugere o equipamento ideal para a sua casa.': 'Haben Sie noch Fragen? Unser Simulator berechnet die richtige Leistung und schlägt die ideale Ausrüstung für Ihr Zuhause vor.',
     '🔍 Vamos Simular! →': '🔍 Jetzt Simulieren! →',
+    'Vamos Simular! →': 'Jetzt Simulieren! →',
 
     // ── REVIEWS ──
     'Clientes reais, palavras reais': 'Echte Kunden, echte Worte',
@@ -1199,6 +1226,7 @@ const TRANSLATIONS = {
     'Deixar Review →': 'Bewertung Hinterlassen →',
     'Ver Todas as Reviews no Google': 'Alle Bewertungen auf Google Ansehen',
     '☀️ Energia Solar · Algarve': '☀️ Solarenergie · Algarve',
+    'Energia Solar · Algarve': 'Solarenergie · Algarve',
     '+300 dias de sol por ano.': '+300 Sonnentage pro Jahr.',
     'Aproveite-os.': 'Nutzen Sie sie.',
     'O Algarve é um dos locais mais privilegiados da Europa para energia solar. Cada sistema AQS que instalamos é um passo para uma casa mais autónoma e uma fatura mais leve.': 'Die Algarve ist einer der privilegiertesten Orte Europas für Solarenergie. Jedes Brauchwassersystem, das wir installieren, ist ein Schritt zu einem autonomeren Zuhause und einer leichteren Rechnung.',
@@ -1211,7 +1239,9 @@ const TRANSLATIONS = {
     'Energia limpa': 'Saubere Energie',
     'O sol aquece a água: menos eletricidade ou gás e menos emissões de CO₂': 'Die Sonne erwärmt das Wasser: weniger Strom oder Gas und weniger CO₂-Emissionen',
     '☀️ Ver Sistemas Solares →': '☀️ Solarsysteme ansehen →',
+    'Ver Sistemas Solares →': 'Solarsysteme ansehen →',
     '⚡ Ver Retorno Solar →': '⚡ Solar-Ersparnis ansehen →',
+    'Ver Retorno Solar →': 'Solar-Ersparnis ansehen →',
 
     // ── CONTACT ──
     'Fale Connosco': 'Kontakt',
@@ -1235,6 +1265,7 @@ const TRANSLATIONS = {
     'Ver Poupança no AC': 'AC-Einsparungen ansehen',
     'Ver Poupança no AC →': 'AC-Einsparungen ansehen →',
     '⚡ Ver Poupança no AC →': '⚡ AC-Einsparungen ansehen →',
+    'Ver Poupança no AC →': 'AC-Einsparungen ansehen →',
     'Substitua e poupe em energia': 'Ersetzen und Energie sparen',
 
     // ── RECRUTAMENTO ──
@@ -1261,6 +1292,7 @@ const TRANSLATIONS = {
     'Outra': 'Andere',
     'Enviar Pedido →': 'Anfrage Senden →',
     '✅ Pedido enviado! Entraremos em contacto brevemente.': '✅ Anfrage gesendet! Wir werden uns bald bei Ihnen melden.',
+    'Pedido enviado! Entraremos em contacto brevemente.': 'Anfrage gesendet! Wir werden uns bald bei Ihnen melden.',
 
     // ── SIMULATOR ──
     'Ferramenta Online': 'Online-Tool',
@@ -1944,4 +1976,21 @@ addTranslationRows([
   ['Em 20 anos (vida útil), poupança acumulada:', 'Over 20 years (service life), cumulative savings:', 'Sur 20 ans (durée de vie), économies cumulées :', 'En 20 años (vida útil), ahorro acumulado:', 'In 20 Jahren (Lebensdauer) kumulierte Ersparnis:'],
   ['Confirmar →', 'Confirm →', 'Confirmer →', 'Confirmar →', 'Bestätigen →'],
   ['⭐ Padrão', '⭐ Standard', '⭐ Standard', '⭐ Estándar', '⭐ Standard'],
+]);
+
+// ── Ícones SVG: as mesmas frases sem o emoji do início (o emoji passou a ícone) ──
+addTranslationRows([
+  ['Os seus dados são usados exclusivamente para responder ao seu pedido.', 'Your data is used solely to respond to your request.', 'Vos données sont utilisées uniquement pour répondre à votre demande.', 'Sus datos se utilizan exclusivamente para responder a su solicitud.', 'Ihre Daten werden ausschließlich zur Beantwortung Ihrer Anfrage verwendet.'],
+  ['Energia & Poupança', 'Energy & Savings', 'Énergie & Économies', 'Energía y Ahorro', 'Energie & Ersparnis'],
+  ['Energia Solar · AQS', 'Solar Energy · Hot Water', 'Énergie solaire · ECS', 'Energía solar · ACS', 'Solarenergie · Warmwasser'],
+  ['Abrir email para candidatura', 'Open email to apply', 'Ouvrir l\'email de candidature', 'Abrir email para la candidatura', 'E-Mail für die Bewerbung öffnen'],
+  ['Antes de 2010', 'Before 2010', 'Avant 2010', 'Antes de 2010', 'Vor 2010'],
+  ['Entre 2010 e 2018', 'Between 2010 and 2018', 'Entre 2010 et 2018', 'Entre 2010 y 2018', 'Zwischen 2010 und 2018'],
+  ['Depois de 2018', 'After 2018', 'Après 2018', 'Después de 2018', 'Nach 2018'],
+  ['Termoacumulador elétrico', 'Electric water heater', 'Chauffe-eau électrique', 'Termo eléctrico', 'Elektro-Warmwasserspeicher'],
+  ['Esquentador gás natural', 'Natural gas water heater', 'Chauffe-eau au gaz naturel', 'Calentador de gas natural', 'Erdgas-Durchlauferhitzer'],
+  ['Propano ou Butano', 'Propane or Butane', 'Propane ou butane', 'Propano o butano', 'Propan oder Butan'],
+  ['Propano / Butano', 'Propane / Butane', 'Propane / butane', 'Propano / butano', 'Propan / Butan'],
+  ['Gás natural', 'Natural gas', 'Gaz naturel', 'Gas natural', 'Erdgas'],
+  ['Padrão', 'Standard', 'Standard', 'Estándar', 'Standard'],
 ]);

@@ -196,7 +196,7 @@
           <image href="assets/logo.png" width="1536" height="672" filter="url(#logo-nav)"/>
         </svg>
       </a>
-      <a href="tel:+351964501776" class="nav__phone-btn" aria-label="Ligar agora">📞</a><div class="lang-select" id="langSelect">
+      <a href="tel:+351964501776" class="nav__phone-btn" aria-label="Ligar agora"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#phone"></use></svg></a><div class="lang-select" id="langSelect">
         <button class="lang-toggle" id="langToggle"><span class="fi fi-pt lang-flag"></span></button>
         <div class="lang-dropdown" id="langDropdown">
           <button data-lang="pt"><span class="fi fi-pt"></span> PT</button>
@@ -213,14 +213,14 @@
     <a href="index.html" class="chat-page__back">← Voltar ao início</a>
 
     <div class="chat-intro">
-      <span class="chat-intro__tag">☀️ Energia Solar · AQS</span>
+      <span class="chat-intro__tag"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg> Energia Solar · AQS</span>
       <h1>Qual o <span>retorno</span> dos painéis solares?</h1>
       <p>Responda a 2 ou 3 perguntas rápidas e veja a estimativa personalizada.</p>
     </div>
 
     <div class="chat-window">
       <div class="chat-topbar">
-        <div class="chat-topbar__av">☀️</div>
+        <div class="chat-topbar__av"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg></div>
         <div>
           <div class="chat-topbar__name">Assistente Artico</div>
           <div class="chat-topbar__status">Online agora</div>
@@ -236,6 +236,10 @@
   </main>
 
   <script>
+    // Ícones SVG (assets/icons.svg — Lucide, licença ISC) no lugar dos emojis
+    var ICONS = {}; [['⚡','zap'],['🔥','flame'],['🫙','cylinder'],['🕰','history'],['📅','calendar'],['✅','circle-check']].forEach(function (p) { ICONS[p[0].replace(/\uFE0F/g, '')] = p[1]; });
+    function ICO(n) { return '<svg class="ico" aria-hidden="true"><use href="assets/icons.svg#' + n + '"></use></svg>'; }
+    function iconize(s) { return String(s).replace(/^(\p{Extended_Pictographic})\uFE0F?\s*/u, function (m, e) { return ICONS[e] ? ICO(ICONS[e]) + ' ' : m; }); }
     var SOLAR_COVERAGE = 0.75;
     var FUEL_CONFIG = {
       electric: { efficiency: 0.92, pricePerKwh: null },
@@ -299,7 +303,7 @@
 
       var av = document.createElement('div');
       av.className = 'msg__av';
-      av.textContent = isUser ? '👤' : '☀️';
+      av.innerHTML = isUser ? ICO('user') : ICO('sun');
 
       var bbl = document.createElement('div');
       bbl.className = 'msg__bbl';
@@ -350,7 +354,7 @@
       if (s.type === 'options') {
         html += '<div class="msg__opts">';
         s.opts.forEach(function(o) {
-          html += '<button class="msg__opt" data-v="' + o.value + '">' + o.label + '</button>';
+          html += '<button class="msg__opt" data-v="' + o.value + '">' + iconize(o.label) + '</button>';
         });
         html += '</div>';
       } else if (s.type === 'slider') {
@@ -379,7 +383,7 @@
           var v = btn.dataset.v;
           answers[s.key] = v;
           disableLast();
-          addMsg(s.display(v), true);
+          addMsg(iconize(s.display(v)), true);
           proceedFrom(i);
         });
       } else if (s.type === 'slider') {
@@ -405,7 +409,7 @@
           var v = parseFloat(numEl.value) || 0.22;
           answers[s.key] = v;
           disableLast();
-          addMsg(s.display(v), true);
+          addMsg(iconize(s.display(v)), true);
           proceedFrom(i);
         });
       }

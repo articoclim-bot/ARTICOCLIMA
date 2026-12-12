@@ -4,6 +4,9 @@
    =================================================================== */
 'use strict';
 
+// Ícones SVG (assets/icons.svg — Lucide, licença ISC) no lugar dos emojis
+const ICO = n => `<svg class="ico" aria-hidden="true"><use href="assets/icons.svg#${n}"></use></svg>`;
+
 // ============================================================
 // 1. CONSTANTES — BTU e kW
 // ============================================================
@@ -1841,9 +1844,9 @@ function buildMonoAltBox(monoAlt) {
   return `
 <div class="sim-multi-suggest standard">
   <div class="sim-multi-suggest__header">
-    <span class="sim-multi-suggest__icon">💡</span>
+    <span class="sim-multi-suggest__icon">${ICO('lightbulb')}</span>
     <div>
-      <div class="sim-multi-suggest__title">${t('Alternativa Monosplit')} <span class="sim-ms-tag">🔧 Individual</span></div>
+      <div class="sim-multi-suggest__title">${t('Alternativa Monosplit')} <span class="sim-ms-tag">${ICO('wrench')} Individual</span></div>
       <div class="sim-multi-suggest__sub">${t('Uma unidade exterior por cada interior — total independência por divisão')}</div>
     </div>
   </div>
@@ -1868,9 +1871,9 @@ function buildCheapMultiAltBox(cheapMulti, savings) {
   return `
 <div class="sim-multi-suggest">
   <div class="sim-multi-suggest__header">
-    <span class="sim-multi-suggest__icon">💸</span>
+    <span class="sim-multi-suggest__icon">${ICO('wallet')}</span>
     <div>
-      <div class="sim-multi-suggest__title">${t('Alternativa mais económica')} <span class="sim-ms-tag">💰 Budget</span></div>
+      <div class="sim-multi-suggest__title">${t('Alternativa mais económica')} <span class="sim-ms-tag">${ICO('wallet')} Budget</span></div>
       <div class="sim-multi-suggest__sub">${t('Mesma unidade exterior partilhada — interiores mais económicos · ')}${seriesLabel}</div>
     </div>
   </div>
@@ -1884,7 +1887,7 @@ function buildMultiSuggestBox(ms) {
   const msLabel = isSensira
     ? t('Sensira Budget · CTXF interior + MXF exterior')
     : t('Padrão · FTXM interior + MXM exterior');
-  const msTag = isSensira ? '💸 Budget' : '⭐ Padrão';
+  const msTag = isSensira ? `${ICO('wallet')} Budget` : `${ICO('star')} Padrão`;
   let msRows = '';
   (ms.indoorUnits || []).forEach(({ room, unit }) => {
     msRows += `<div class="sim-ms-row"><span>${escHtml(room.name)} — ${unit.model}</span></div>`;
@@ -1896,7 +1899,7 @@ function buildMultiSuggestBox(ms) {
   return `
 <div class="sim-multi-suggest${isSensira ? '' : ' standard'}">
   <div class="sim-multi-suggest__header">
-    <span class="sim-multi-suggest__icon">💡</span>
+    <span class="sim-multi-suggest__icon">${ICO('lightbulb')}</span>
     <div>
       <div class="sim-multi-suggest__title">${t('Alternativa Multisplit')} <span class="sim-ms-tag">${msTag}</span></div>
       <div class="sim-multi-suggest__sub">${t('Mesmo com modelos diferentes, pode instalar uma unidade exterior partilhada · ')}${msLabel}</div>
@@ -1992,11 +1995,11 @@ function getSeriesDescriptors(brand, key, isMulti = false) {
 function buildSpecInfoHTML(desc) {
   if (!desc) return '';
   const badges = [];
-  if (desc.energyCool) badges.push(`<span class="sim-spec-badge">❄️ ${desc.energyCool}</span>`);
-  if (desc.energyHeat) badges.push(`<span class="sim-spec-badge">🔥 ${desc.energyHeat}</span>`);
-  if (desc.noise) badges.push(`<span class="sim-spec-badge">🔈 ${desc.noise}</span>`);
-  if (desc.wifiStatus === 'builtin') badges.push(`<span class="sim-spec-badge">📶 ${t('WiFi incluído')}</span>`);
-  else if (desc.wifiStatus === 'optional') badges.push(`<span class="sim-spec-badge wifi-optional">📶 ${t('WiFi opcional (acessório)')}</span>`);
+  if (desc.energyCool) badges.push(`<span class="sim-spec-badge">${ICO('snowflake')} ${desc.energyCool}</span>`);
+  if (desc.energyHeat) badges.push(`<span class="sim-spec-badge">${ICO('flame')} ${desc.energyHeat}</span>`);
+  if (desc.noise) badges.push(`<span class="sim-spec-badge">${ICO('volume-1')} ${desc.noise}</span>`);
+  if (desc.wifiStatus === 'builtin') badges.push(`<span class="sim-spec-badge">${ICO('wifi')} ${t('WiFi incluído')}</span>`);
+  else if (desc.wifiStatus === 'optional') badges.push(`<span class="sim-spec-badge wifi-optional">${ICO('wifi')} ${t('WiFi opcional (acessório)')}</span>`);
   const badgesHtml = badges.length ? `<div class="sim-spec-badges">${badges.join('')}</div>` : '';
   const featsHtml = desc.features.length ? `<div class="sim-spec-feats">${desc.features.map(f => escHtml(t(f))).join(' · ')}</div>` : '';
   return badgesHtml + featsHtml;
@@ -2074,7 +2077,7 @@ function buildResultsHTML(config, monoAlt, cheapMultiAlt) {
     const multiNames = config.multiRooms.map(({ room }) => room.name).join(', ');
     rowsHtml += `
 <div class="sim-res-row sim-res-row--outdoor">
-  <div class="sim-res-row__img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background:#f3f4f6;border-radius:8px">🏠</div>
+  <div class="sim-res-row__img" style="display:flex;align-items:center;justify-content:center;font-size:2rem;background:#f3f4f6;border-radius:8px;color:var(--primary)">${ICO('house')}</div>
   <div class="sim-res-row__info">
     <div class="sim-res-row__label">${t('Unidade exterior partilhada')}</div>
     <div class="sim-res-row__model">${ou.model}</div>
@@ -2170,7 +2173,7 @@ function buildBrandCompareHTML(config) {
       const specInfoHtml = buildSpecInfoHTML(r.specInfo);
       return `<div class="sbc-card__row"><div class="sbc-card__row-title">${escHtml(r.name)} — ${escHtml(r.label)}</div>${specInfoHtml}</div>`;
     }).join('');
-    const badgeHtml = isCheapest ? `<div class="sbc-card__badge">💰 ${t('Melhor Preço')}</div>` : '';
+    const badgeHtml = isCheapest ? `<div class="sbc-card__badge">${ICO('wallet')} ${t('Melhor Preço')}</div>` : '';
     const actionHtml = isActive
       ? `<div class="sbc-card__selected">✓ ${t('Selecionada')}</div>`
       : `<button class="sbc-card__btn" onclick="changeBrand('${brand}')">${t('Ver esta opção →')}</button>`;
@@ -2404,7 +2407,7 @@ function generatePDF() {
     doc.setFontSize(9);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(80, 80, 80);
-    doc.text(`${entry.desc}  ·  ${btuLabel(entry.btu)}  ·  ${t(entry.badge)}`, margin + 4, y);
+    doc.text(`${entry.desc}  ·  ${btuLabel(entry.btu)}  ·  ${t(entry.badge).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '')}`, margin + 4, y);
     y += 9;
   });
 
