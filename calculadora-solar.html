@@ -243,9 +243,9 @@
       propane:  { efficiency: 0.85, pricePerKwh: 0.14 }
     };
     var SYSTEMS = [
-      { name: 'Bosch FCC 220 Kit 150L', price: 1859, min: 1, max: 3 },
-      { name: 'Bosch FCC 220 Kit 200L', price: 2019, min: 2, max: 4 },
-      { name: 'Bosch FCC 220 Kit 300L', price: 2649, min: 3, max: 99 }
+      { name: 'Bosch FCC 220 Kit 150L', min: 1, max: 3 },
+      { name: 'Bosch FCC 220 Kit 200L', min: 2, max: 4 },
+      { name: 'Bosch FCC 220 Kit 300L', min: 3, max: 99 }
     ];
 
     var answers = {};
@@ -424,9 +424,6 @@
       var savingsYear  = costCurrent - costSolar;
 
       var system  = SYSTEMS.filter(function(s) { return persons <= s.max; })[0] || SYSTEMS[SYSTEMS.length - 1];
-      var irs     = Math.min(system.price * 0.30, 700);
-      var netCost = system.price - irs;
-      var payback = netCost / savingsYear;
 
       var html =
         'Aqui estão os seus resultados! 🎉' +
@@ -449,7 +446,7 @@
             '<strong>Sistema recomendado</strong>' +
             system.name +
           '</div>' +
-          '<div class="r-badge">Em 25 anos (vida útil), poupança acumulada: <strong>' + fmt(savingsYear * 25) + ' €</strong>.</div>' +
+          '<div class="r-badge">Em 20 anos (vida útil), poupança acumulada: <strong>' + fmt(savingsYear * 20) + ' €</strong>.</div>' +
           '<a href="index.html#contacto" class="btn btn--primary">Solicitar Orçamento Personalizado →</a>' +
         '</div>';
 
