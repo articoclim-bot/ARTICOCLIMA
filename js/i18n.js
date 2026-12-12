@@ -162,8 +162,8 @@ const TRANSLATIONS = {
     'Vida útil estimada dos coletores solares, com manutenção regular': 'Estimated service life of solar collectors, with regular maintenance',
     'Melhora o certificado energético': 'Improves the energy certificate',
     'O aquecimento de água conta para a classe energética da casa': 'Water heating counts towards the home\'s energy rating',
-    '25+ anos de vida útil': '25+ year lifespan',
-    'Tecnologia durável com retorno do investimento garantido': 'Durable technology with guaranteed return on investment',
+    'Energia limpa': 'Clean energy',
+    'O sol aquece a água: menos eletricidade ou gás e menos emissões de CO₂': 'The sun heats your water: less electricity or gas and lower CO₂ emissions',
     '☀️ Ver Sistemas Solares →': '☀️ View Solar Systems →',
     '⚡ Ver Retorno Solar →': '⚡ See Solar Savings →',
 
@@ -512,8 +512,8 @@ const TRANSLATIONS = {
     'Vida útil estimada dos coletores solares, com manutenção regular': 'Durée de vie estimée des capteurs solaires, avec un entretien régulier',
     'Melhora o certificado energético': 'Améliore le certificat énergétique',
     'O aquecimento de água conta para a classe energética da casa': 'La production d\'eau chaude compte pour la classe énergétique du logement',
-    '25+ anos de vida útil': 'Durée de vie 25+ ans',
-    'Tecnologia durável com retorno do investimento garantido': 'Technologie durable avec retour sur investissement garanti',
+    'Energia limpa': 'Énergie propre',
+    'O sol aquece a água: menos eletricidade ou gás e menos emissões de CO₂': 'Le soleil chauffe votre eau : moins d\'électricité ou de gaz et moins d\'émissions de CO₂',
     '☀️ Ver Sistemas Solares →': '☀️ Voir les systèmes solaires →',
     '⚡ Ver Retorno Solar →': '⚡ Voir les économies solaires →',
 
@@ -860,8 +860,8 @@ const TRANSLATIONS = {
     'Vida útil estimada dos coletores solares, com manutenção regular': 'Vida útil estimada de los colectores solares, con un mantenimiento regular',
     'Melhora o certificado energético': 'Mejora el certificado energético',
     'O aquecimento de água conta para a classe energética da casa': 'El agua caliente cuenta para la calificación energética de la vivienda',
-    '25+ anos de vida útil': 'Más de 25 años de vida útil',
-    'Tecnologia durável com retorno do investimento garantido': 'Tecnología duradera con retorno de la inversión garantizado',
+    'Energia limpa': 'Energía limpia',
+    'O sol aquece a água: menos eletricidade ou gás e menos emissões de CO₂': 'El sol calienta el agua: menos electricidad o gas y menos emisiones de CO₂',
     '☀️ Ver Sistemas Solares →': '☀️ Ver sistemas solares →',
     '⚡ Ver Retorno Solar →': '⚡ Ver el ahorro solar →',
 
@@ -1208,8 +1208,8 @@ const TRANSLATIONS = {
     'Vida útil estimada dos coletores solares, com manutenção regular': 'Geschätzte Lebensdauer der Solarkollektoren bei regelmäßiger Wartung',
     'Melhora o certificado energético': 'Verbessert den Energieausweis',
     'O aquecimento de água conta para a classe energética da casa': 'Die Warmwasserbereitung zählt für die Energieeffizienzklasse des Hauses',
-    '25+ anos de vida útil': 'Über 25 Jahre Nutzungsdauer',
-    'Tecnologia durável com retorno do investimento garantido': 'Langlebige Technologie mit garantiertem Return on Investment',
+    'Energia limpa': 'Saubere Energie',
+    'O sol aquece a água: menos eletricidade ou gás e menos emissões de CO₂': 'Die Sonne erwärmt das Wasser: weniger Strom oder Gas und weniger CO₂-Emissionen',
     '☀️ Ver Sistemas Solares →': '☀️ Solarsysteme ansehen →',
     '⚡ Ver Retorno Solar →': '⚡ Solar-Ersparnis ansehen →',
 
